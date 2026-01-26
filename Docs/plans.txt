@@ -1,0 +1,64 @@
+Combat: 
+Attacks revolve around speed and power. Enemies can block attacks that have an attack speed lower than their block speed. Power on attacks greater than their defense erodes their "poise". Dodging their attacks reduces their block speed temporarily (getting hit as well but less), representing an opening for the player to exploit. Some attacks are faster, others are more powerful. Speed/power is also influenced by e.g. movement speed (fastest attack might be sprint -> sprint roll -> long thrust, v. fast -> but you'll have a long recovery maybe, if you attack one side their block will be focused that way, attack the other side will give a penalty to their speed. Maybe just IK the block if it occurs, calculations determine it in advance). jump attacks or even better wallrun and then targeted dash at them to push downwards off the wall gives more power.
+
+So if enemies are fast, use power attacks to smash through their defenses. If enemies are tanky, hit them before they can block.
+
+This is maybe not all enemies - fodder you can probably just smash, big bosses you gotta attack by their patterns.
+
+
+
+
+What about... LMB is attack, RMB is block; mouse gestures while holding to actions (push forward thrust, side is attack from that side). Block -> move for dodge direction? That'd be cool.
+----
+
+Story start you raise a lil sea critter -> timeskip -> reunite and now you can ride him
+	Sea serpent riding! Or sea friend whatever. Go to waters edge and summon your friend. Then you can ride him across the sea. Feel like riding the sandworm; he's super fast, blasting across the ocean while you hang on for dear life.
+
+
+Hardcore parkour
+(cliff grab, wall jump etc)
+
+MC: paladin knight elfish lady (malenia?) half-helm with jaw visible (sharp teeth)
+grill visor?
+yaknow what would be legit
+a leopard gecko in a big ol' helmet and robes and shit so you can only see like the snout and tail
+And when they take it off they're a super cute leopard gecko
+
+Floating islands; start of game is sword lessons. Matches with neighbouring island (father was champion, winners of matches get better positioning?). Neighbour sabotages island, it crashes, mc falls. Trying to find your people and doing stuff.
+
+NPC;
+
+	npc: idle movement, charcontroller, animation, interact, speech/menus
+	mob: idle movement, charcontroller, animation, combat AI, health, attacks
+	object: animation, interact, speech/menus, health (some)
+
+
+
+abilities; 
+charging attack - multiple options?
+down - defensive (can get knocked away easier but take no damage)
+up - knockup attack
+left - ranged attack
+right - knock away attack (deflect projectiles)
+air attack - slams down or grabs enemy in air then slams down (shatter armor)
+
+only certain areas are vulnerable; need to position correctly
+environment needed; lure into ?
+environment; knock onto damaging ground
+fewer enemies that are tougher! small numbers of grindables for loot?
+enemies have complex attack patterns
+
+enemy paradigm; dodge their telegraphed attacks and wait for the right moment to do the killing thing
+
+1. basic, just mash attack
+2. has ranged attack - bounce projectiles to make vulnerable
+3. armor, need to knockup + slam
+4. 
+5. 
+6. 
+7. 
+8. 
+9. 
+10. 
+
+------------

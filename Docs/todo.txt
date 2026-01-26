@@ -1,0 +1,235 @@
+= Bugs =
+
+= Todo =
+	Split velocity
+	Replace impulse system
+	Replace step up
+	Replace step down
+	Figure out virtual ledges - maybe fine as is?
+	Bugfix Stepping
+	Pretty up stepping (e.g. remove duplicate checks)
+	Hitting roof should set velocity = 0
+	Interactions
+	Interactions timer
+	Weapon Manager
+	dd forced motion/knockback system
+	Rotation
+	Action (attack)
+	Action (interface)
+	Volume interactions
+	Non-kinematic objects
+	Take stuff out of CharacterContext where possible
+	Interface up CharacterContext?
+	Comment everything
+	Check namespaces for everything
+	Renaming things (Interaction, interface?)
+	Reorganization and tidying up
+	Lint
+Documentation (systems and how things are set up, that isn't explained by checking xml tags)
+Demo level
+New repo
+
+Factory to spawn different entity types?
+
+Attack gapclosing/autotargeting
+Saving
+UI
+Level loading
+Resource loading
+Walls
+Animation
+Enemy AI
+Smooth motion
+
+=For now=
+CConfig; kinematics only uses radius and height. Everything else is used in behaviour and some actions
+
+Therefore all entities should have an EntityConfig
+
+
+Interface should have candidiate - every frame should check for candidate and set it. Then maybe installer could just do InterfaceTrigger & candidate != null for transition? Needed for highlight/animation/ui.
+
+Make everything in CharacterContext a property
+List the location where each thing is used
+Then reverse into each area and which thing they're using
+See if there's a useful split
+	Is there anything that could be shifted into input? (if it's just later modules talking backward)
+
+===
+
+Attack gapclosing/autotargeting
+check for valid target; an oval centred in front of the player. If there is one, set as target (in action state?). Then each frame the action state should produce a movement towards that target until they're in the weapon's swing. Need to ensure the weapon hitbox will guarantee a hit against them then.
+
+Actually, maybe make this based on attack. The player will have gapclose moves, regular swings do not target?
+
+The system will be required for gapclose attacks either way.
+
+- Only gapclose during startup frames?
+Helps because enemies can dodge too
+
+Basic attacks: slight auto-targeting, minimal movement
+Heavy attacks: manual positioning, big commitment
+Special attacks: explicit gap-closers
+Air attacks: magnetism only on hit-confirm
+Lock-on mode: optional stronger assist	
+
+===
+
+Once basic attacks are a go... maybe do some cleanup, then start new repo.
+Then walls, animation, enemies...
+
+(then I don't really need an ObjectContext for non-kinematic stuff)
+(IKinematicsContext for kinematics related things -> characterContext and whateverobjectcontext)
+
+Ideally I want context out of interactions. But it does use NextPosition for overlap checks, which is needed for moving objects...
+Or I could put it in Update after transform is updated?
+
+But then it still needs Up. Which I could still take out of context...
+
+
+Anything that moves intentionally gets kinematics. Other stuff just rigidbodies.
+Interaction cooldown (probably just make a field of InteractionEffect - or just don't clear processed, give it a timer of some sort)
+Then do sword swing object and see how that works - will need some kind of non-kinematic movement controller for objects.
+
+Smooth motion (interpolation) - lerping from start-next creates judder
+
+	HSM transitions
+	Player HSM states
+Reimplement Kinematics
+Get my architecture finalised
+Comment + XML + lint
+Critter Behaviour
+
+Could make State generic and PlayerState implementation, leaves open for later. Also PlayerStateMachine I suppose.
+
+State factory
+Interfaces for all modules/data structures
+
+
+
+========================
+
+Below for wall cling, run. X/XY/Y use interactions to trigger? 
+
+hasPenetratedWallThisFrame -> less gravity (for wallrunning) - only on jumpStages.Up?
+cling? apex of jump -> gravity zero and start timer instead before switching to down?
+
+So hit wall jumping up -> run up it & go further than normal jump, at apex you hang onto wall, then just fall
+cling length maybe based on normal apex time (so do "virtual" gravity and just don't apply it to velocity?)
+
+Class contains list of AnimationClips
+Has a big ol' evaluation function to set current animations; uses arrays for from/to/time. 
+At the conclusion of time (Coroutine), to -> from and evaluate a new to. Allows supplying an arbitrary number of clips.
+Set them all as inputs with froms as 0 weight, tos as 1 weight
+E.g. on ground + velocity = add run (getter method for the cycle), attacking = add attack.
+
+AnimationOutput <- Mixer (always on, made with max channels) <- multiple mixers as in ^
+
+Then IK in late update... how am I deciding the IKs? On sword when armed, sure. All needs to be manual I guess? SOs?
+
+-- Oof ^ --
+
+End or callback at conclusion of duration (remember not clip duration, set a timer in playeranimations).
+Maybe make a simple animation class or struct... cycles like walking will automatically supply the next frame when used
+
+----
+
+
+Want: 
+	Blend any animation into any animation
+	Weight blend on manual easing curve
+	Extrapolate weights <0 and >1
+
+i.e. newAnimation.BlendInto(float weight, EasingFunction ef)
+
+Playables!
+
+---
+
+2. When you start moving in a direction, tilt slightly that way
+When jumpstages.up && upwards velocity is 0 set yspeed to 0
+Dash towards/away from camera -> speeddamp speeds up considerably, whooshy lines
+
+Maybe replace pixel movement with some acceleration? Use velocity to calculate movement, use (high) forces for acceleration/decelerations?
+	If you aren't moving you can start moving any direction on a dime... but if you already have a velocity, changing direction has some delay + triggers animation for going low & bracing on ground or something?
+
+------------
+
+Rename namespace
+
+Destructable objects get collision methods. Basic states (idle, beingdestroyed?) -> check collisions each frame with virtual layer? (any attack or thing that can destroy objects needs an instantiated whatever on the virtual layer)
+
+Pickup objects simple state machine as well idle -> gotpickedup -> gone for animations (best way to remove ability to collide during the gotpickedup? put collisiontrigger on other stuff and the picking up is on player, that way the object can just disable its trigger when it changes state?)
+
+Or should T pass its gameobject to R and the R does whatever? After all when the player hits a pickup, currently all the player does is trigger it
+
+----------
+
+Tags class, holds a list of tags (serialized string[] array to set them, on initialization they're all hashed, then the tags item registers itself with a SceneManager.Dict<Hash??(object.getType()), int[] hashes>
+Tags define what components an object has, so check if an object has a hashed tag, if so then GetComponent.
+
+----------
+
++Game Manager
++Settings
++Input handler
++Basic character controller
++Camera controller
++Collision Interactions
++Moving platforms
++Character controller
+
+action states:
+	interact
+	attack
+	knockback
+	stun
+	die
+
+Prototype level
+Player animations
+
+Objects
+NPCs
+Enemies
+Do some sculpting/animating?
+
+----Possible things to do----
+
+Camera only follows after player has moved a certain distance? (once it starts it follows to end position)
+Disable camera tilt when player moves laterally?
+Cols should use ScriptableObjects to define behaviour right?
+CameraController if it's zoomed it needs a clear spherecast to zoom back out. But if zoomed out it only needs an occluded raycast to zoom in.
+some attacks generate a knockback cone; things with ColKnockbackableR respond to it (small enemies and some objects). Destructable objects too - maybe invisible health component?
+running off ledges/jumping - if you're in run you get full speed, if you're in idle you get zero, feels janky
+Jumping up onto platforms feels really janky when you clip the edge
+
+
+------------
+
+
+Input delays (jump, dash should be more responsive. But e.g. swim dive or ledge jump can require the button be held for like 0.2s to execute)
+
+		Gravity direction
+		Ground/wall may be moving
+
+	On ground
+		idle
+		move
+		jump (double jump?)
+		dash
+		pushing/interacting(winch, lever etc)
+	In air
+	Wall 
+		walk
+			idle
+			move (jump up at top, otherwise away)
+				ladder (vertical movement only, same)
+				ledge hang (lateral movement only - only jump up)
+		cling
+			Jump away (only if recent velocity towards wall)
+	Swim (gravity off) - super limited
+		idle
+		move
+		dive
+		Sea serpent riding!

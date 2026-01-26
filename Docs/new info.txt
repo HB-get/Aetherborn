@@ -1,0 +1,99 @@
+====Accommodations====
+Uneven flooring is just a bit janky
+
+====Velocity====
+
+input direction (inputForward)
+attempted movement (baseVelocity)
+
+current facing direction (faceForward)
+movement (realVelocity)
+
+inputForward updated every frame based on moveInput.
+baseVelocity controlled by states, passed to Tick (acceleration)
+
+faceForward based on realVelocity... but only changes if realVelocity's direction is sustained. Controls model rotation.
+realVelocity updated by Tick, used for faceFoward & ?
+
+Enter groundMove
+	start accelerating towards inputForward; if inputForward changes during this acceleration we need to resolve
+
+In groundMove, if inputForward = faceForward
+	keep accelerating in the faceForward direction (
+
+In groundMove, if inputForward != faceForward
+	Depends on realVelocity and the angle difference. If it's close to zero, do the same as on entry. 
+
+Exit groundMove
+	start decelerating (needs to be coroutine since leaving state... how do we handle e.g. move -> idle -> dash before coroutine finishes? Each state has its own baseVelocity, final baseVelocity is them summed together, exiting groundMove starts a coroutine that decelerates groundMove's baseVelocity to zero?)
+
+--
+
+So... each frame figure out the end direction & speed you want to be at + the time it will take to get there, then move towards it (using an easing curve)
+
+--
+
+groundMove & groundIdle -> only change bV in update.
+groundDash -> OnEnter set bV value.
+
+====KCC====
+set gravity direction
+move
+	adjusted on ledge
+	move smoothly up steps
+jump
+detect collisions;
+	wall jump, step up, ledge drop based on colliders
+	climbing - wall grab, ladder, ledge hang based on my collision components
+	ceiling impact when jumping - yspeed = 0
+detect ground accurately - don't detect it when jumping up
+	slide on steep angles
+clamp to ground
+wall jump
+Get movement from my collisions and apply to character
+	stick to moving surface (standing, climbing)
+	be pushed by moving surface
+
+=States=
+
+
+
+		Good builtin for delays...?
+		Gravity direction
+		Ground/wall may be moving
+
+		States being blocked - e.g. actionState prevents movement (getting hit)
+	On ground
+		idle
+		move
+		jump (double jump?)
+		dash
+		pushing/interacting(winch, lever etc)
+	In air
+	Wall 
+		climb
+			idle
+			move (jump up at top, otherwise away)
+				ladder (vertical movement only, same)
+				ledge hang (lateral movement only - only jump up)
+		not
+			Jump away (only if recent velocity towards wall)
+			wall run
+	Swim (gravity off) - super limited
+		idle
+		move
+		dive
+		Sea serpent riding!
+	Fly
+		move
+
+====Jumping====
+less gravity when in air & abs(yspeed) < somevalue (so at the jump peak)
+Higher gravity during jump fall
+cache jump key for short period if you aren't able to jump - if you become able to during this period then jump anyway
+If you jump during wall cling, jump up & away - reduce player movement input for short period so the initial velocity is kept (AirJustWallJumpedState)
+
+hit wall -> cling for a sec -> slide for a sec -> then just fall
+
+Coyote time - still grounded for a short period after running off ledge? Maybe not needed with this style of 3d platforming
+for longer jump when holding jump key, increase gravity when it's released

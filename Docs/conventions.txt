@@ -1,0 +1,50 @@
+=Interaction=
+Any collider on the interaction layer can be interacted with
+Will need a component to define ui effects
+
+=Entity types=
+Character: Entity with kinematics. Must use capsule collider.
+Prop: Non-kinematic entity. May have RB component.
+
+
+= Advice =
+Cache GetComponent when possible
+
+= Naming conventions =
+Script containers	@xxxx
+
+Directories and assets CamelCase
+
+Models centre at centre-base
+
+= Terms =
+Entity - player, mob, npc
+
+= Scene =
+@GameControllers - DontDestroy, persistent scripts gamewide (game status)
+@SceneControllers - Controllers only for the present scene
+Cameras
+	CameraPivot
+		PlayerCamera
+Lights
+	xx
+World
+	Environment
+	Objects
+	Entities
+		Player
+		Mobs
+		NPCs
+
+= Structure conventions = (revise)
+Empty (charController, state scripts)
+	Object (animator)
+		meshes
+		.
+		.
+
+= Collider/design rules =
+All levels made up of smaller modular tiles? That way floors can be convex ez
+
+
+	No object can contain a hollow big enough to fit the player (random triangles should be fine?)

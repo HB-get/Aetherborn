@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9e753d979ff6a44f87661154ca7d3a7, type: 3}
+  m_Name: Kinematics Config
+  m_EditorClassIdentifier: 
+  Tolerance: 0.05
+  SkinWidth: 0.01
+  MaxDepenetrationRecursions: 5
+  EarlyInputAllowance: 0.1
+  WallAngle: 80
+  SlideAngle: 60
+  RoofAngle: 60
+  GravityFall: 1
+  GravityJumpUp: 1
+  GravityJumpApex: 0.5
+  GravityJumpDown: 1
+  MaxFallSpeed: 30
+  JumpApexYSpeed: 2
+  GroundClampLimit: 0.1
+  VirtualLedgeWidthRatio: 0.5
+  PivotSpeed: 1
+  TurnFaceSpeed: 30
+  AirTurnFaceSpeed: 5
+  MaxAccelerationTilt: 20
+  MaxTiltSpeed: 16
+  MinTiltSpeed: 8
+  MaxStepUpHeightRatio: 0.3
+  MaxStepDownHeightRatio: 0.5
+  StepUpSpeed: 10
+  StepDownSpeed: 10
+  AirBrake: 0.3
+  GroundBrake: 2
+  VirtualMask: 8192
+  PenetrationMask: 8128
+  EnvironmentMask: 7680
+  TempMaskLayer: 13
+  WallLayer: 9
+  YLayer: 11
+  XyLayer: 12

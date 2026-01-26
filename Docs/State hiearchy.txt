@@ -1,0 +1,10 @@
+RootState
+	Grounded
+		Idle
+		Moving
+			Walking
+			Sprinting
+		StartJump
+	Airborne
+		AirIdle
+		AirMoving

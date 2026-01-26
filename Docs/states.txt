@@ -1,0 +1,91 @@
+Statemachine needs to be able to force states to e.g. have stateActionStun -> motionGround/AirIdle
+
+
+groundFlag
+	moveFlag (wasd held)
+jumpFlag (counter)
+dashFlag (counter)
+stateExitFlag
+Enum wallHold (None, X, Y, XY)
+
+WaterDepth (Surface, Underwater)
+
+GroundDash
+	AirIdleMove	stateExitFlag & !groundFlag
+	WallHoldMove	stateExitFlag & wallHold & moveFlag
+	WallHoldIdle	stateExitFlag & wallHold
+	GroundJump	stateExitFlag & jumpFlag
+	GroundMove	stateExitFlag & moveFlag
+	GroundIdle	stateExitFlag
+	
+
+GroundIdle
+	AirIdleMove	!groundFlag
+	GroundJump	jumpFlag
+	GroundMove	moveFlag
+
+GroundJump
+	AirIdleMove	stateExitFlag
+
+GroundMove
+	WaterMove	waterFlag
+	AirIdleMove	!groundFlag
+	WallHoldMove	wallHold
+	GroundDash	dashFlag
+	GroundJump	jumpFlag
+	GroundIdle	!moveFlag
+
+
+AirUnresponsive
+	AirIdleMove	stateExitFlag
+	??
+
+AirIdleMove
+	WaterMove	waterFlag & moveFlag
+	WaterIdle	waterFlag
+	GroundMove	groundFlag & moveFlag
+	GroundIdle	groundFlag
+	WallHoldMove	wallHold & moveFlag
+	WallHoldIdle	wallHold
+	WallLedge	ledgeFlag
+	WallCling	wallFlag
+
+
+WallHoldIdle
+	AirIdleMove	WallHold.None & !groundFlag
+	GroundIdle	WallHold.None & groundFlag
+	WallJump	jumpFlag
+	WallHoldMove	moveFlag
+
+WallHoldMove
+	AirIdleMove	WallHold.None
+	GroundMove	WallHold.None & groundFlag
+	WallLedge	ledgeFlag
+	WallHoldIdle	!moveFlag
+	WallJump	jumpFlag
+
+WallCling
+	AirIdleMove	stateExitFlag
+	WallJump	jumpFlag
+
+WallLedge
+	AirIdleMove	???
+	GroundIdle	groundFlag
+	WallJump	jumpFlag
+
+WallJump
+	AirUnresponsive	stateExitFlag
+
+WaterIdle
+	WaterMove	moveFlag
+	WaterDive	jumpFlag
+
+WaterMove
+	WaterIdle	!moveFlag
+	WaterDive	jumpFlag
+	GroundMove	!waterFlag & moveFlag
+	GroundIdle	!waterFlag
+	
+WaterDive
+	WaterMove	stateExitFlag & moveFlag
+	WaterIdle	stateExitFlag
