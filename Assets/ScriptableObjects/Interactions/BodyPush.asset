@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: BodyPush
   m_EditorClassIdentifier: 
   Type: 0
-  InteractionCooldown: 0
+  ContactCooldown: 0
   ValidTargets: 05000000
-  _pushForce: 1.5
+  _pushForce: 0.4

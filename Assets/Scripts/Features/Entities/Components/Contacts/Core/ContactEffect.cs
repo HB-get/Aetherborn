@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Aetherborn.Features.Entities
 {
@@ -10,9 +11,9 @@ namespace Aetherborn.Features.Entities
         public float ContactCooldown;
         public List<ContactSourceTypes> ValidTargets;
 
-        public virtual bool CanApply(ContactSourceTypes other)
+        public virtual bool CanApply(List<ContactSourceTypes> other)
         {
-            return ValidTargets != null && ValidTargets.Contains(other);
+            return ValidTargets != null && ValidTargets.Any(a => other.Contains(a));
         }
         public abstract void Apply(GameObject gameObject, ContactHit hit);
     }

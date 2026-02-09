@@ -1,5 +1,6 @@
 using Aetherborn.Core.Services;
 using Aetherborn.Core.Utilities;
+using System;
 using UnityEngine;
 
 namespace Aetherborn.Features.Entities
@@ -10,12 +11,14 @@ namespace Aetherborn.Features.Entities
     [RequireComponent(typeof(Collider))]
     [RequireComponent(typeof(PausableObject))]
     [RequireComponent(typeof(ContactResolver))]
-    public abstract class CharacterInstaller<TInput> : MonoBehaviour 
+    public abstract class CharacterInstaller<TInput, TPoses> : MonoBehaviour 
         where TInput : IInput
+        where TPoses : Enum
     {
         [SerializeField] protected CharacterConfig CConfig;
         [SerializeField] protected KinematicsConfig KConfig;
         [SerializeField] protected Animator Animator;
+        [SerializeField] protected PoseLibrary<TPoses> Poses;
 
         public IInputProvider<TInput> DecisionInputProvider { get; protected set; }
         public IBehaviourController<TInput> BehaviourController { get; protected set; }
@@ -49,6 +52,8 @@ namespace Aetherborn.Features.Entities
 
             root.Init(DecisionInputProvider, BehaviourController, Kinematics, Actions, Animation, contacts, context);
             pauser.Init(ServiceManager.GetService<PauseService>(), root);
+            Animator.runtimeAnimatorController = null;
+
         }
 
         /// <summary>
@@ -64,6 +69,16 @@ namespace Aetherborn.Features.Entities
             if (CConfig == null || KConfig == null)
             {
                 Debug.LogError($"{name}: Config missing");
+                return false;
+            }
+            if (Animator == null)
+            {
+                Debug.LogError($"{name}: Animator missing");
+                return false;
+            }
+            if (Poses == null)
+            {
+                Debug.LogError($"{name}: Pose Library missing");
                 return false;
             }
             if (DecisionInputProvider == null)

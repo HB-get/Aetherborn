@@ -8,7 +8,7 @@ namespace Aetherborn.Features.Entities
     [RequireComponent(typeof(PlayerRoot))]
     [RequireComponent(typeof(PlayerInputProvider))]
     [RequireComponent(typeof(PlayerActionController))]
-    public sealed class PlayerInstaller : CharacterInstaller<PlayerInput>
+    public sealed class PlayerInstaller : CharacterInstaller<PlayerInput, PlayerPoses>
     {
         protected override void InitializeComponents()
         {
@@ -23,8 +23,7 @@ namespace Aetherborn.Features.Entities
             Kinematics.AddModule(new RotationModule());
 
             Actions = GetComponent<IActionController>();
-
-            Animation = new PlayerAnimation(Animator);
+            Animation = new PlayerAnimation(Animator, Poses);
         }
 
         protected override IBehaviourController<PlayerInput> SetupController()

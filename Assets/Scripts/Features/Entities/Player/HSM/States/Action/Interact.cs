@@ -25,7 +25,7 @@ namespace Aetherborn.Features.Entities
             frame.Motion.TargetHorizontal = Vector3.zero;
             frame.Motion.OverrideVelocity = Vector3.zero;
             frame.Motion.VerticalImpulse = 0;
-            context.JumpStage = JumpStatus.None;
+            context.JumpState = JumpState.None;
 
             if (input.InteractTrigger && !EnteredThisFrame)
             {

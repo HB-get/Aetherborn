@@ -1,5 +1,4 @@
 using UnityEngine;
-using Aetherborn.Features.Animation;
 
 namespace Aetherborn.Features.Entities
 {
@@ -16,19 +15,7 @@ namespace Aetherborn.Features.Entities
         {
             _time = 0f;
 
-            frame.Animation.Triggers.Add(new AnimationTrigger()
-            {
-                Name = "Action",
-                Value = 1,
-                Trigger = true
-            });
-
-            frame.Animation.Triggers.Add(new AnimationTrigger()
-            {
-                Name = "TriggerNumber",
-                Value = 4,
-                Trigger = true
-            });
+            
 
             _attack = AttackRegistry<PlayerAttacks>.GetAttack(PlayerAttacks.Normal);
         }

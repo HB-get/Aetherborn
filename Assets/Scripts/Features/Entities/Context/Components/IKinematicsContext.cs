@@ -11,7 +11,8 @@ namespace Aetherborn.Features.Entities
         ICollisionContext,
         ICharacterConfigContext,
         IKinematicsConfigContext,
-        IJumpStateContext
+        IJumpStateContext,
+        ILedgeContext
     {
         // Velocity
         new Vector3 NextPosition { get; set; }
@@ -29,6 +30,11 @@ namespace Aetherborn.Features.Entities
         new bool IsGrounded { get; set; }
         new GroundInfo Ground { get; set; }
         new IMovingPlatform MovingPlatform { get; set; }
+
+        new LedgeStatus LedgeStatus { get; set; }
+        new bool HitLedge { get; set; }
+        new Vector3 LedgePoint { get; set; }
+        new float LedgeHeightDelta { get; set; }
     }
 
 }

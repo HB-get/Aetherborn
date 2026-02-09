@@ -10,11 +10,6 @@ namespace Aetherborn.Features.Entities
     {
         [SerializeField] private float _amount;
 
-        public override bool CanApply(ContactSourceTypes other)
-        {
-            return base.CanApply(other) && true;
-        }
-
         public override void Apply(GameObject gameObject, ContactHit hit)
         {
             if (gameObject.TryGetComponent<Health>(out var health))

@@ -10,7 +10,7 @@ namespace Aetherborn.Features.Entities
     /// </summary>
     public class ContactResolver : MonoBehaviour
     {
-        public ContactSourceTypes ContactSource;
+        public List<ContactSourceTypes> ContactSource;
 
         /// <summary>
         /// What this object does to others when they contact

@@ -33,7 +33,7 @@ namespace Aetherborn.Features.Entities
         /// </summary>
         private bool CheckStepUp(IKinematicsContext context)
         {
-            if (context.JumpStage is JumpStatus.Up || !context.IsGrounded)
+            if (context.JumpState is JumpState.Up || !context.IsGrounded)
             {
                 return false;
             }

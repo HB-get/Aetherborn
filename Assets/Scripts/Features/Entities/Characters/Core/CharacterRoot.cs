@@ -67,9 +67,9 @@ namespace Aetherborn.Features.Entities
             
             Actions.Tick(Context, frame.Action);
 
-            Animation.Tick(Context, frame.Animation);
-
             Contacts.ProcessContacts(Context);
+
+            Animation.Tick(Context, frame.Animation);
 
             Context.MotionPath.Clear();
             Context.ContactHits.Clear();

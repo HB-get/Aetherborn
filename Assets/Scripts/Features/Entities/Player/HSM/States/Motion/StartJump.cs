@@ -16,7 +16,7 @@ namespace Aetherborn.Features.Entities
 
         protected override void OnExit(IBehaviourContext context, PlayerInput input, ref BehaviourFrame frame)
         {
-            context.JumpStage = JumpStatus.Up;
+            context.JumpState = JumpState.Up;
             frame.Motion.VerticalImpulse = context.CConfig.JumpImpulse;
             
         }

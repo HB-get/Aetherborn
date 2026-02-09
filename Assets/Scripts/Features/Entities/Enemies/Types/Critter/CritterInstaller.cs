@@ -6,11 +6,11 @@ namespace Aetherborn.Features.Entities
     /// Initialize the Critter enemy type
     /// </summary>
     [RequireComponent(typeof(EnemyRoot))]
-    public sealed class CritterInstaller : EnemyInstaller
+    public sealed class CritterInstaller : EnemyInstaller<CritterPoses>
     {
         protected override void InitializeComponents()
         {
-            Animation = new CritterAnimation();
+            Animation = new CritterAnimation(Animator, Poses);
             Actions = null;
         }
 

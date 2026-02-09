@@ -39,8 +39,14 @@ namespace Aetherborn.Features.Entities
         public GroundInfo Ground { get; set; } = GroundInfo.Default;
         public IMovingPlatform MovingPlatform { get; set; }
 
+        // --- Wall ---
         public WallStatus WallStatus { get; set; } = WallStatus.None;
+
+        // --- Ledge ---
         public LedgeStatus LedgeStatus { get; set; } = LedgeStatus.None;
+        public bool HitLedge { get; set; }
+        public Vector3 LedgePoint { get; set; }
+        public float LedgeHeightDelta { get; set; }
 
         // --- Motion / collisions ---
         public List<MotionSegment> MotionPath { get; } = new List<MotionSegment>();
@@ -51,7 +57,7 @@ namespace Aetherborn.Features.Entities
         public KinematicsConfig KConfig { get; }
 
         // --- Gameplay state ---
-        public JumpStatus JumpStage { get; set; } = JumpStatus.None;
+        public JumpState JumpState { get; set; } = JumpState.None;
         public InteractStatus InteractStatus { get; set; } = InteractStatus.Inactive;
         public GameObject InteractTarget { get; set; }
         public GameObject InteractCandidate { get; set; }

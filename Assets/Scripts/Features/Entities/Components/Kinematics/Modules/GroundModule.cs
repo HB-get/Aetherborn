@@ -25,7 +25,7 @@ namespace Aetherborn.Features.Entities
         void ProbeGround(IKinematicsContext context)
         {
             // No ground when jumping
-            if (context.JumpStage is JumpStatus.Up or JumpStatus.Apex)
+            if (context.JumpState is JumpState.Up or JumpState.Apex)
             {
                 context.Ground.SetGround(context);
                 return;

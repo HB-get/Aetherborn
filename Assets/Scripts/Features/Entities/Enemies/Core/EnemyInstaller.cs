@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace Aetherborn.Features.Entities
@@ -8,7 +9,8 @@ namespace Aetherborn.Features.Entities
     /// </summary>
     [RequireComponent(typeof(EnemyRoot))]
     [RequireComponent(typeof(EnemyInputProvider))]
-    public abstract class EnemyInstaller : CharacterInstaller<EnemyInput>
+    public abstract class EnemyInstaller<TPoses> : CharacterInstaller<EnemyInput, TPoses>
+        where TPoses : Enum
     {
         protected override void Awake()
         {

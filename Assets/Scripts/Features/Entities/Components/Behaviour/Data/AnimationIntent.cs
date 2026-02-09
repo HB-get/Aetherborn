@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using Aetherborn.Features.Animation;
+using UnityEngine;
 
 namespace Aetherborn.Features.Entities
 {
@@ -10,9 +10,19 @@ namespace Aetherborn.Features.Entities
     {
         public static AnimationIntent Default => new AnimationIntent()
         {
-            Triggers = new()
+            Locomotion = LocomotionMode.Idle,
+            LocomotionSpeed = 0,
+            Urgency = 0,
+
+            UpperBodyLocked = false,
+            AllowStepping = false,
         };
 
-        public List<AnimationTrigger> Triggers;
+        public LocomotionMode Locomotion;
+        public float LocomotionSpeed;
+        public float Urgency;
+
+        public bool UpperBodyLocked;
+        public bool AllowStepping;
     }
 }

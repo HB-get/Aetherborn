@@ -22,6 +22,8 @@ namespace Aetherborn.Features.Entities
         {
             frame.Motion.TargetHorizontal *= context.CConfig.MaxSprintSpeed;
             frame.Motion.MaxAccel = context.CConfig.SprintAccel;
+
+            frame.Animation.LocomotionSpeed = context.CConfig.MaxSprintSpeed;
         }
     }
 }

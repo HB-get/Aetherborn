@@ -16,7 +16,7 @@ namespace Aetherborn.Features.Entities
         {
             if (context.LedgeStatus == LedgeStatus.None)
             {
-                HandleRoofHit(context);
+                //HandleRoofHit(context);
             }
 
             Depenetrate(context, context.NextPosition);
@@ -48,7 +48,8 @@ namespace Aetherborn.Features.Entities
                 }
 
                 context.VVelocity = Vector3.zero;
-                context.NextPosition = segment.Start;
+                context.NextPosition = Vector3.ProjectOnPlane(context.NextPosition, context.Up)
+                    + Vector3.Project(context.StartPosition, context.Up);
                 return;
             }
         }

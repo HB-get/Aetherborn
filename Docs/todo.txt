@@ -1,4 +1,5 @@
 = Bugs =
+Jumping lets you phase through slanted roof
 
 = Todo =
 	Split velocity
@@ -12,14 +13,13 @@
 	Interactions
 	Interactions timer
 	Weapon Manager
-	dd forced motion/knockback system
+	forced motion/knockback system
 	Rotation
 	Action (attack)
 	Action (interface)
 	Volume interactions
 	Non-kinematic objects
-	Take stuff out of CharacterContext where possible
-	Interface up CharacterContext?
+	Interface up CharacterContext
 	Comment everything
 	Check namespaces for everything
 	Renaming things (Interaction, interface?)
@@ -27,35 +27,41 @@
 	Lint
 Documentation (systems and how things are set up, that isn't explained by checking xml tags)
 Demo level
-New repo
+	New repo
 
 Factory to spawn different entity types?
+
+Acceleration tilt
+Level
+Animation
+Enemy AI
+Walls
 
 Attack gapclosing/autotargeting
 Saving
 UI
 Level loading
 Resource loading
-Walls
-Animation
-Enemy AI
 Smooth motion
+Other level content
 
 =For now=
-CConfig; kinematics only uses radius and height. Everything else is used in behaviour and some actions
 
-Therefore all entities should have an EntityConfig
+Animation
+Do 2 identical frames (0/1). Duplicate base, pose, set the two frames, export with apply transform ticked.
+Walk pass/contact l/r (so 4)
+jump start, up, apex, down, land
+attack?
 
+Integrate curves. SetLayerTarget should call GetCurve (animation, current, target). Use static curve repo?
 
-Interface should have candidiate - every frame should check for candidate and set it. Then maybe installer could just do InterfaceTrigger & candidate != null for transition? Needed for highlight/animation/ui.
+Animation
+Queue of "animations" (start, end, curve, t).
+Run through, complete when it finishes.
+Determines new animation from intent/context, if it isn't already in the queue, add it.
+Uses an Enum for what it's affecting (whole body, legs etc). Only need to resolve conflict if there's already an animation in the queue affecting the same thing. If so, figure out priority/transition to the new one (blend them together with a progressive weighting)
 
-Make everything in CharacterContext a property
-List the location where each thing is used
-Then reverse into each area and which thing they're using
-See if there's a useful split
-	Is there anything that could be shifted into input? (if it's just later modules talking backward)
-
-===
+---
 
 Attack gapclosing/autotargeting
 check for valid target; an oval centred in front of the player. If there is one, set as target (in action state?). Then each frame the action state should produce a movement towards that target until they're in the weapon's swing. Need to ensure the weapon hitbox will guarantee a hit against them then.
