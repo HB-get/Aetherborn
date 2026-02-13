@@ -1,8 +1,5 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using Unity.VisualScripting;
+﻿using Aetherborn.Features.Animation;
 using UnityEngine;
-using static UnityEditor.Experimental.GraphView.GraphView;
 
 namespace Aetherborn.Features.Entities
 {
@@ -20,40 +17,28 @@ namespace Aetherborn.Features.Entities
         {
             SolveLocomotion(context, intent);
             //SolveJump(context, intent);
-            //SolveAttack(context, intent);
-            Debug.Log($"{Layers[0].Current} -> {Layers[0].Target}");
+            SolveAttack(context, intent);
+            //Debug.Log($"{Layers[0].Current} -> {Layers[0].Target}");
         }
-
-        /*public void OnAnimatorIK(int layerIndex)
-        {
-            UpdateAttackIK(currentContext, currentAttack);
-        }*/
-
         void SolveLocomotion(IAnimationContext context, AnimationIntent intent)
         {
             UpdateLocomotionType(intent);
-            
+
             if (Locomotion.LocomotionType == LocomotionType.Idle)
             {
-                Locomotion.Phase = 0;
-
-                if (Layers[0].T == 0)
-                {
-                    Locomotion.Phase = 1;
-                }
-
-                var clip = Locomotion.Phase == 0 ?
+                UpdateIdlePhase();
+                var clip = (int)Locomotion.Phase == 0 ?
                     PoseLibrary.Get(PlayerPoses.Idle).Pose :
                     PoseLibrary.Get(PlayerPoses.Idle2).Pose;
-                
+
                 SetLayerTarget(0, clip, CurveLibrary.Instance.linear);
-                return;
             }
             else if (Locomotion.LocomotionType == LocomotionType.Walk)
             {
                 UpdateStridePhase(context.HVelocity.magnitude, context.IsGrounded, intent.LocomotionSpeed);
+                AnimationClip clip;
 
-                var clip1 = Locomotion.Phase switch
+                clip = (int)Locomotion.Phase switch
                 {
                     0 => PoseLibrary.Get(PlayerPoses.Walk1).Pose,
                     1 => PoseLibrary.Get(PlayerPoses.Walk2).Pose,
@@ -61,50 +46,57 @@ namespace Aetherborn.Features.Entities
                     3 => PoseLibrary.Get(PlayerPoses.Walk4).Pose,
                 };
 
-                var clip2 = Locomotion.Phase switch
-                {
-                    0 => PoseLibrary.Get(PlayerPoses.Walk2).Pose,
-                    1 => PoseLibrary.Get(PlayerPoses.Walk3).Pose,
-                    2 => PoseLibrary.Get(PlayerPoses.Walk4).Pose,
-                    3 => PoseLibrary.Get(PlayerPoses.Walk1).Pose,
-                };
-                SetLayerTarget(0, clip2, CurveLibrary.Instance.linear, clip1);
+                SetLayerTarget(0, clip, CurveLibrary.Instance.linear);
             }
+        }
 
             void UpdateLocomotionType(AnimationIntent intent)
             {
                 Locomotion.Speed = intent.LocomotionSpeed;
+                LocomotionType newType;
 
                 if (Locomotion.Speed == 0)
                 {
-                    Locomotion.LocomotionType = LocomotionType.Idle;
+                    newType = LocomotionType.Idle;
                 }
                 else
                 {
-                    Locomotion.LocomotionType = LocomotionType.Walk;
+                    newType = LocomotionType.Walk;
                 }
+
+                if (Locomotion.LocomotionType != newType)
+                {
+                    Locomotion.LocomotionType = newType;
+                    Locomotion.Phase = 0;
+                }
+            }
+
+            void UpdateIdlePhase()
+            {
+                float frequency = 3f;
+                var increment = Time.deltaTime * frequency;
+
+                Locomotion.Phase += increment;
+                if (Locomotion.Phase > 2)
+                {
+                    Locomotion.Phase -= 2;
+                }
+
+                UpdateT(0, increment);
             }
 
             void UpdateStridePhase(float speed, bool grounded, float maxRunSpeed)
             {
-                float frequency = 0;
-                if (speed < 0.1f)
+                var frequency = Mathf.Lerp(2f, 4f, speed / maxRunSpeed);
+                var increment = Time.deltaTime * frequency;
+
+                Locomotion.Phase += increment;
+                if (Locomotion.Phase > 4)
                 {
-                    frequency = 1f;
-                }
-                else
-                {
-                    frequency = Mathf.Lerp(2f, 4f, speed / maxRunSpeed);
+                    Locomotion.Phase -= 4;
                 }
 
-                var t = (Layers[0].T + Time.deltaTime * frequency);
-                if (t > 1)
-                {
-                    t %= 1f;
-                    Locomotion.Phase = (Locomotion.Phase + 1) % 4;
-                }
-
-                Layers[0].T = t;
+                UpdateT(0, increment);
             }
 
 
@@ -177,39 +169,38 @@ namespace Aetherborn.Features.Entities
                 */
             }
 
-            void UpdateAttackIK(IAnimationContext context)
+        void UpdateAttackIK(IAnimationContext context)
+        {
+            /*
+            if (attack == null)
             {
-                /*
-                if (attack == null)
-                {
-                    return;
-                }
-
-                // Compute normalized attack progress
-                float t = Mathf.Clamp01(context.AttackTimer / attack.Duration);
-
-                // Local offsets from the attack
-                Vector3 localPos = attack.GetWeaponLocalOffset(t);
-                Quaternion localRot = attack.GetWeaponLocalRotation(t);
-
-                // Convert to world space
-                Transform handTransform = Animator.GetBoneTransform(HumanBodyBones.RightHand);
-                Transform weaponRoot = Animator.transform; // or weapon parent
-
-                Vector3 targetPosition = weaponRoot.TransformPoint(localPos);
-                Quaternion targetRotation = weaponRoot.rotation * localRot;
-
-                // Optional: scale IK weight using MotionCurve
-                float ikWeight = attack.MotionCurve.Evaluate(t);
-
-                // Apply IK
-                Animator.SetIKPositionWeight(AvatarIKGoal.RightHand, ikWeight);
-                Animator.SetIKRotationWeight(AvatarIKGoal.RightHand, ikWeight);
-                Animator.SetIKPosition(AvatarIKGoal.RightHand, targetPosition);
-                Animator.SetIKRotation(AvatarIKGoal.RightHand, targetRotation);
+                return;
             }
-                */
-            }
+
+            // Compute normalized attack progress
+            float t = Mathf.Clamp01(context.AttackTimer / attack.Duration);
+
+            // Local offsets from the attack
+            Vector3 localPos = attack.GetWeaponLocalOffset(t);
+            Quaternion localRot = attack.GetWeaponLocalRotation(t);
+
+            // Convert to world space
+            Transform handTransform = Animator.GetBoneTransform(HumanBodyBones.RightHand);
+            Transform weaponRoot = Animator.transform; // or weapon parent
+
+            Vector3 targetPosition = weaponRoot.TransformPoint(localPos);
+            Quaternion targetRotation = weaponRoot.rotation * localRot;
+
+            // Optional: scale IK weight using MotionCurve
+            float ikWeight = attack.MotionCurve.Evaluate(t);
+
+            // Apply IK
+            Animator.SetIKPositionWeight(AvatarIKGoal.RightHand, ikWeight);
+            Animator.SetIKRotationWeight(AvatarIKGoal.RightHand, ikWeight);
+            Animator.SetIKPosition(AvatarIKGoal.RightHand, targetPosition);
+            Animator.SetIKRotation(AvatarIKGoal.RightHand, targetRotation);
+        }
+            */
         }
     }
 }

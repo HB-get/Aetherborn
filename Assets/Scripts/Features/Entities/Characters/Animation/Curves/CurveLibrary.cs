@@ -1,7 +1,10 @@
 using UnityEngine;
 
-namespace Aetherborn
+namespace Aetherborn.Features.Animation
 {
+    /// <summary>
+    /// Static singleton class to set animation curves in the inspector
+    /// </summary>
     public class CurveLibrary : MonoBehaviour
     {
         public static CurveLibrary Instance;
@@ -25,6 +28,7 @@ namespace Aetherborn
                 Destroy(gameObject);
                 return;
             }
+
             Instance = this;
             DontDestroyOnLoad(gameObject);
         }

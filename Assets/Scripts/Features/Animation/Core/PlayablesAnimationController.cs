@@ -1,7 +1,5 @@
-using Aetherborn.Features.Animation;
 using UnityEngine;
 using UnityEngine.Animations;
-using UnityEngine.InputSystem.XR;
 using UnityEngine.Playables;
 
 /*
@@ -32,45 +30,38 @@ namespace Aetherborn.Features.Animation
         private PlayableGraph _graph;
         private AnimationPlayableOutput _output;
         private AnimationLayerMixerPlayable _layerMixer;
-
         private AnimationMixerPlayable[] _mixers;
 
         public PlayablesAnimationController(Animator animator, int maxLayers)
         {
             _graph = PlayableGraph.Create("Playables Animation Controller");
             _graph.SetTimeUpdateMode(DirectorUpdateMode.GameTime);
-
             _layerMixer = AnimationLayerMixerPlayable.Create(_graph, maxLayers);
-
             _output = AnimationPlayableOutput.Create(_graph, "Animation Output", animator);
             _output.SetSourcePlayable(_layerMixer);
-
             _mixers = new AnimationMixerPlayable[maxLayers];
-
             for (int i = 0; i < maxLayers; i++)
             {
                 var mixer = AnimationMixerPlayable.Create(_graph, 2);
                 _mixers[i] = mixer;
-
                 _layerMixer.ConnectInput(i, mixer, 0);
                 _layerMixer.SetInputWeight(i, 0);
             }
 
-            // Default: layer 0 is base locomotion
             _layerMixer.SetInputWeight(0, 1f);
-
             _graph.Play();
         }
 
-        public void Destroy()
+        /// <summary>
+        /// Clean up playables graph on destruction
+        /// </summary>
+        public void OnDestroy()
         {
             if (_graph.IsValid())
+            {
                 _graph.Destroy();
+            }
         }
-
-        // -----------------------------
-        // Layer configuration
-        // -----------------------------
 
         public void SetLayerWeight(int layer, float weight)
         {
@@ -90,64 +81,131 @@ namespace Aetherborn.Features.Animation
             }
         }
 
-        // -----------------------------
-        // Transitions
-        // -----------------------------
-
-        public void SetTransition(
-            int layer,
-            AnimationClip from,
-            AnimationClip to,
-            bool applyFootIK = true)
+        /// <summary>
+        /// Assign a single/initial pose to the playable graph
+        /// </summary>
+        public void SetLayerClipImmediate(int layer, AnimationClip clip, bool applyFootIK = true)
         {
             var mixer = _mixers[layer];
+            _layerMixer.DisconnectInput(layer);
+            DestroyPlayableRecursive(mixer);
 
-            // Destroy previous inputs (avoid leaks)
-            DestroyInputPlayable(mixer, 0);
-            DestroyInputPlayable(mixer, 1);
-
-            mixer.DisconnectInput(0);
-            mixer.DisconnectInput(1);
-
-            if (from != null)
+            if (clip == null)
             {
-                var fromPlayable = AnimationClipPlayable.Create(_graph, from);
-                fromPlayable.SetApplyFootIK(applyFootIK);
-                mixer.ConnectInput(0, fromPlayable, 0);
-                mixer.SetInputWeight(0, 1);
+                _layerMixer.SetInputWeight(layer, 0f);
+                return;
             }
 
-            if (to != null)
-            {
-                var toPlayable = AnimationClipPlayable.Create(_graph, to);
-                toPlayable.SetApplyFootIK(applyFootIK);
-                mixer.ConnectInput(1, toPlayable, 0);
-                mixer.SetInputWeight(1, 0);
-            }
+            var newPlayable = AnimationClipPlayable.Create(_graph, clip);
+            newPlayable.SetApplyFootIK(applyFootIK);
+
+            var newMixer = AnimationMixerPlayable.Create(_graph, 2);
+            newMixer.ConnectInput(0, newPlayable, 0);
+            newMixer.SetInputWeight(0, 1f);
+            newMixer.SetInputWeight(1, 0f);
+
+            _layerMixer.ConnectInput(layer, newMixer, 0);
+            _mixers[layer] = newMixer;
         }
 
+        /// <summary>
+        /// Set the current pose to the first input and a new target to the second input
+        /// of the given layer
+        /// </summary>
+        public void StartBlendTo(int layer, AnimationClip target, bool applyFootIK = true)
+        {
+            var mixer = _mixers[layer];
+            if (target == null)
+            {
+                return;
+            }
+
+            var oldInput0 = mixer.GetInput(0);
+            var oldInput1 = mixer.GetInput(1);
+            float oldWeight0 = mixer.GetInputWeight(0);
+            float oldWeight1 = mixer.GetInputWeight(1);
+
+            if (!oldInput0.IsValid() && !oldInput1.IsValid())
+            {
+                SetLayerClipImmediate(layer, target, applyFootIK);
+                return;
+            }
+
+            var newPlayable = AnimationClipPlayable.Create(_graph, target);
+            newPlayable.SetApplyFootIK(applyFootIK);
+
+            var transitionMixer = AnimationMixerPlayable.Create(_graph, 2);
+
+            if (oldInput0.IsValid())
+            {
+                mixer.DisconnectInput(0);
+                transitionMixer.ConnectInput(0, oldInput0, 0);
+                transitionMixer.SetInputWeight(0, oldWeight0);
+            }
+            if (oldInput1.IsValid())
+            {
+                mixer.DisconnectInput(1);
+                transitionMixer.ConnectInput(1, oldInput1, 0);
+                transitionMixer.SetInputWeight(1, oldWeight1);
+            }
+
+            mixer.ConnectInput(0, transitionMixer, 0);
+            mixer.ConnectInput(1, newPlayable, 0);
+
+            mixer.SetInputWeight(0, 1f);
+            mixer.SetInputWeight(1, 0f);
+        }
+
+        /// <summary>
+        /// Update the transition for the current blend on the provided layer
+        /// </summary>
         public void SetTransitionWeight(int layer, float t)
         {
             t = Mathf.Clamp01(t);
-
             var mixer = _mixers[layer];
-
             mixer.SetInputWeight(0, 1f - t);
             mixer.SetInputWeight(1, t);
         }
 
-        // -----------------------------
-        // Utilities
-        // -----------------------------
-
-        private static void DestroyInputPlayable(AnimationMixerPlayable mixer, int index)
+        /// <summary>
+        /// Clear the current first input for the provided layer and set it to the current second layer
+        /// </summary>
+        public void CompleteBlend(int layer)
         {
-            if (index >= mixer.GetInputCount())
-                return;
+            var mixer = _mixers[layer];
+            var oldPlayable = mixer.GetInput(0);
+            var newPlayable = mixer.GetInput(1);
 
-            var playable = mixer.GetInput(index);
-            if (playable.IsValid())
-                playable.Destroy();
+            if (!newPlayable.IsValid())
+            {
+                return;
+            }
+
+            mixer.DisconnectInput(0);
+            mixer.DisconnectInput(1);
+
+            DestroyPlayableRecursive(oldPlayable);
+
+            mixer.ConnectInput(0, newPlayable, 0);
+            mixer.SetInputWeight(0, 1f);
+            mixer.SetInputWeight(1, 0f);
+        }
+
+        /// <summary>
+        /// Clear nested mixers
+        /// </summary>
+        private void DestroyPlayableRecursive(Playable playable)
+        {
+            if (!playable.IsValid()) return;
+
+            int count = playable.GetInputCount();
+            for (int i = 0; i < count; i++)
+            {
+                var input = playable.GetInput(i);
+                DestroyPlayableRecursive(input);
+            }
+
+            playable.Destroy();
         }
     }
 }

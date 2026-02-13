@@ -1,12 +1,13 @@
 using UnityEngine;
 
-namespace Aetherborn
+namespace Aetherborn.Features.Animation
 {
-    public struct AnimationTransition
+    /// <summary>
+    /// Represents a pose to transition to
+    /// </summary>
+    public struct PoseTarget
     {
-        public AnimationClip Current;
         public AnimationClip Target;
-
         public AnimationCurve Curve;
         public float T { get; set; }
         public bool Active;

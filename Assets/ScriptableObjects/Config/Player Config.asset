@@ -16,7 +16,7 @@ MonoBehaviour:
   Height: 2
   JumpImpulse: 20
   WallJumpYPower: 12
-  WalkAccel: 1.5
+  WalkAccel: 1
   SprintAccel: 3
   AirAccel: 0.4
   MaxWalkSpeed: 4

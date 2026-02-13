@@ -3,6 +3,10 @@ using UnityEngine;
 
 namespace Aetherborn.Features.Entities
 {
+    /// <summary>
+    /// Generic scriptable object where animationclip poses can be assigned and
+    /// set to a given Poses enum value in the inspector
+    /// </summary>
     [Serializable]
     public class PoseDefinition<TPoses> : ScriptableObject
         where TPoses : Enum

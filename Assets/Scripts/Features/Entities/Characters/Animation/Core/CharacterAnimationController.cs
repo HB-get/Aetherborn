@@ -8,14 +8,14 @@ namespace Aetherborn.Features.Entities
     {
         protected readonly PoseLibrary<TPoses> PoseLibrary;
         protected readonly PlayablesAnimationController Playables;
-        protected readonly AnimationTransition[] Layers;
+        protected readonly PoseTarget[] Layers;
 
 
         public CharacterAnimationController(Animator animator, PoseLibrary<TPoses> poseLibrary, int maxLayers = 4)
         {
             PoseLibrary = poseLibrary;
             Playables = new PlayablesAnimationController(animator, maxLayers);
-            Layers = new AnimationTransition[maxLayers];
+            Layers = new PoseTarget[maxLayers];
         }
 
         public void Tick(IAnimationContext context, AnimationIntent intent)
@@ -26,19 +26,20 @@ namespace Aetherborn.Features.Entities
 
         protected abstract void SolvePose(IAnimationContext context, AnimationIntent intent);
 
-        protected void SetInitialPose(int layer, AnimationClip current)
+        protected void UpdateT(int layer, float value = 0)
         {
-            ref var state = ref Layers[layer];
+            Layers[layer].T += value;
 
-            state.Current = current;
+            if (Layers[layer].T > 1)
+            {
+                Layers[layer].T -= 1;
+                Playables.CompleteBlend(layer);
+                Layers[layer].Active = false;
+            }
         }
 
-        protected void SetLayerTarget(
-            int layer,
-            AnimationClip target,
-            AnimationCurve curve,
-            AnimationClip initial = null,
-            bool applyFootIK = true)
+        protected void SetLayerTarget(int layer, AnimationClip target, 
+            AnimationCurve curve, bool applyFootIK = true)
         {
             ref var state = ref Layers[layer];
 
@@ -46,23 +47,13 @@ namespace Aetherborn.Features.Entities
             {
                 return;
             }
-            
-            state.Current = state.Target;
-            if (initial != null)
-            {
-                state.Current = initial;
-            }
-            if (state.Current == null)
-            {
-                state.Current = target;
-            }
 
             state.Target = target;
             state.Curve = curve;
             state.T = 0f;
             state.Active = true;
 
-            Playables.SetTransition(layer, state.Current, target, applyFootIK);
+            Playables.StartBlendTo(layer, target, applyFootIK);
         }
 
 
@@ -72,7 +63,7 @@ namespace Aetherborn.Features.Entities
             {
                 ref var layer = ref Layers[i];
 
-                if (!layer.Active || layer.Target == null || layer.Current == null)
+                if (!layer.Active || layer.Target == null)
                 {
                     Playables.SetLayerWeight(i, 0f);
                     continue;

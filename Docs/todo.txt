@@ -1,5 +1,5 @@
 = Bugs =
-Jumping lets you phase through slanted roof
+Jumping lets you phase through slanted roof (only if HandleRootHit on)
 
 = Todo =
 	Split velocity
@@ -25,15 +25,16 @@ Jumping lets you phase through slanted roof
 	Renaming things (Interaction, interface?)
 	Reorganization and tidying up
 	Lint
-Documentation (systems and how things are set up, that isn't explained by checking xml tags)
+Documentation
 Demo level
 	New repo
+	Animation system
 
 Factory to spawn different entity types?
 
 Acceleration tilt
+Attack Animation
 Level
-Animation
 Enemy AI
 Walls
 
@@ -46,8 +47,31 @@ Smooth motion
 Other level content
 
 =For now=
+Animation needs to be in Update
+
+I have IK rigging set up in an old project somewhere... find that. Make an IK controller (again, some of this is in an old project hopefully).
+
+All rigs/animations need hand/foot.
+
+Foot IK
+Attack IK
+
+When transition updates, current needs to be what it currently is, not the target; otherwise starting a new transition halfway through an existing transition will jump the character to the end of the original transition.
+
+
+In air: do flailing as 2 keyframes back and forth, but add some mild ragdolling so arms rotate
+running: have a walk and a run, blend between them based on speed for the final clip
+
+Jump
+In air
+Land
+idle/Walk/run
+attack
+
 
 Animation
+Probably better to only change target when phase changes, rather than setting target and current each frame. Just need to detect starting movement for initial running (current way also doesn't let you blend into running from another frame)
+
 Do 2 identical frames (0/1). Duplicate base, pose, set the two frames, export with apply transform ticked.
 Walk pass/contact l/r (so 4)
 jump start, up, apex, down, land
@@ -160,8 +184,6 @@ Maybe replace pixel movement with some acceleration? Use velocity to calculate m
 	If you aren't moving you can start moving any direction on a dime... but if you already have a velocity, changing direction has some delay + triggers animation for going low & bracing on ground or something?
 
 ------------
-
-Rename namespace
 
 Destructable objects get collision methods. Basic states (idle, beingdestroyed?) -> check collisions each frame with virtual layer? (any attack or thing that can destroy objects needs an instantiated whatever on the virtual layer)
 

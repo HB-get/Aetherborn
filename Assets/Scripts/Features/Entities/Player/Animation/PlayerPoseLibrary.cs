@@ -1,7 +1,6 @@
-using Aetherborn.Features.Entities;
 using UnityEngine;
 
-namespace Aetherborn
+namespace Aetherborn.Features.Entities
 {
     public class PlayerPoseLibrary : PoseLibrary<PlayerPoses>
     {

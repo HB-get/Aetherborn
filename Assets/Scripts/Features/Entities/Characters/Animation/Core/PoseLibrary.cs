@@ -5,6 +5,9 @@ using UnityEngine;
 
 namespace Aetherborn.Features.Entities
 {
+    /// <summary>
+    /// Monobehaviour to assign a list of pose scriptableobjects to a character
+    /// </summary>
     public class PoseLibrary<TPoses> : MonoBehaviour
         where TPoses : Enum
     {

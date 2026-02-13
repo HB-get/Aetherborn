@@ -22,6 +22,8 @@ namespace Aetherborn.Features.Entities
         public float LocomotionSpeed;
         public float Urgency;
 
+        
+
         public bool UpperBodyLocked;
         public bool AllowStepping;
     }

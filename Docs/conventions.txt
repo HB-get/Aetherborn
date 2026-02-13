@@ -17,9 +17,6 @@ Directories and assets CamelCase
 
 Models centre at centre-base
 
-= Terms =
-Entity - player, mob, npc
-
 = Scene =
 @GameControllers - DontDestroy, persistent scripts gamewide (game status)
 @SceneControllers - Controllers only for the present scene
