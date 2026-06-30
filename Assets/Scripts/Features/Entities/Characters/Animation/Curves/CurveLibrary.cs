@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Aetherborn.Features.Animation
+namespace Aetherborn.Features.Entities
 {
     /// <summary>
     /// Static singleton class to set animation curves in the inspector

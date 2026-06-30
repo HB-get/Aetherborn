@@ -45,6 +45,11 @@ namespace Aetherborn.Core.Utilities
             }
         }
 
+        private void OnDestroy()
+        {
+            OnDisable();
+        }
+
         /// <summary>
         /// Event that occurs when the game is paused or unpaused
         /// </summary>

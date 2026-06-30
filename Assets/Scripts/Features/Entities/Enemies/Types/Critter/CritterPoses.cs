@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Aetherborn
+namespace Aetherborn.Features.Entities
 {
     public enum CritterPoses
     {

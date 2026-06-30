@@ -11,13 +11,7 @@ namespace Aetherborn.Features.Entities
         public State ActiveChild { get; set; }
         public bool RequestExit { get; protected set; }
 
-        protected virtual ControlPriority LockedInterruptPriority { get; } = ControlPriority.None;
-        protected virtual ControlPriority DefaultInterruptPriority { get; } = ControlPriority.None;
-        public bool IsLocked { get; private set; }
-
         protected bool EnteredThisFrame = false;
-
-        public ControlPriority InterruptPriority => IsLocked ? LockedInterruptPriority : DefaultInterruptPriority;
 
         /// <summary>
         /// Configure state with its place in the hierarchy
@@ -41,6 +35,8 @@ namespace Aetherborn.Features.Entities
         {
             OnEnter(context, input, ref frame);
             EnteredThisFrame = true;
+            WindupTimer = 0f;
+            RecoverTimer = 0f;
         }
 
         /// <summary>
@@ -82,6 +78,22 @@ namespace Aetherborn.Features.Entities
         /// internal Update method for logic to run when this state is updated
         /// </summary>
         protected abstract void OnUpdate(IBehaviourContext context, PlayerInput input, ref BehaviourFrame frame);
+
+        protected float WindupTimer;
+        protected float RecoverTimer;
+        protected virtual bool Windup()
+        {
+            return true;
+        }
+        protected virtual bool Recover()
+        {
+            return true;
+        }
+
+        protected virtual ControlPriority LockedInterruptPriority { get; } = ControlPriority.None;
+        protected virtual ControlPriority DefaultInterruptPriority { get; } = ControlPriority.None;
+        public bool IsLocked { get; private set; }
+        public ControlPriority InterruptPriority => IsLocked ? LockedInterruptPriority : DefaultInterruptPriority;
 
         protected virtual void LockState()
         {

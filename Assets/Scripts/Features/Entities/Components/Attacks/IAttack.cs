@@ -10,6 +10,8 @@ namespace Aetherborn.Features.Entities
     {
         List<ContactEffect> Effects { get; }
         int InstanceId { get; set; }
+        float WindupTime { get; }
+        float RecoverTime { get; }
         float Duration { get; }
         float Force { get; }
         AnimationCurve MotionCurve { get; }

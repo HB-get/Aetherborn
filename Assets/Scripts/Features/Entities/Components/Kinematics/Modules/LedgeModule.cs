@@ -162,12 +162,19 @@ namespace Aetherborn.Features.Entities
                 + context.Up * (maxStepUpHeight + context.CConfig.Radius);
 
             var originalLayer = segment.Hit.collider.gameObject.layer;
-            segment.Hit.collider.gameObject.layer = GameLayers.TempMaskLayer;
+            bool hit = false;
 
-            bool hit = Physics.SphereCast(new Ray(castPoint, -context.Up), context.CConfig.Radius, 
-                out castHit, Mathf.Infinity, GameLayers.TempMask);
+            try
+            {
+                segment.Hit.collider.gameObject.layer = GameLayers.TempMaskLayer;
 
-            segment.Hit.collider.gameObject.layer = originalLayer;
+                hit = Physics.SphereCast(new Ray(castPoint, -context.Up), context.CConfig.Radius,
+                    out castHit, Mathf.Infinity, GameLayers.TempMask);
+            }
+            finally
+            {
+                segment.Hit.collider.gameObject.layer = originalLayer;
+            }
 
             if (!hit)
             {

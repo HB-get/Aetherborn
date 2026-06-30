@@ -13,6 +13,12 @@ namespace Aetherborn.Features.Entities
 
         public int InstanceId { get; set; }
 
+        public float WindupTime => _windupTime;
+        [SerializeField] private float _windupTime;
+
+        public float RecoverTime => _recoverTime;
+        [SerializeField] private float _recoverTime;
+
         public float Duration => _duration;
         [SerializeField] private float _duration;
 

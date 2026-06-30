@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Aetherborn.Features.Animation
+namespace Aetherborn.Features.Entities
 {
     /// <summary>
     /// Used by animation controllers to control pose targets depending on the character's locomotion type

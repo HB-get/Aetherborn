@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 
 namespace Aetherborn.Features.Entities
@@ -10,7 +9,7 @@ namespace Aetherborn.Features.Entities
     /// </summary>
     public class TransitionManager
     {
-        private List<StateTransition> _transitions = new List<StateTransition>();
+        private Dictionary<State, List<StateTransition>> _transitions = new();
 
         /// <summary>
         /// Create a new transition between two states that will occur when the condition is true
@@ -18,9 +17,13 @@ namespace Aetherborn.Features.Entities
         public void AddTransition(State from, State to, 
             Func<IBehaviourContext, PlayerInput, State, bool> condition, int weight = 0)
         {
-            _transitions.Add(new StateTransition
+            if (!_transitions.ContainsKey(from))
             {
-                FromState = from,
+                _transitions.Add(from, new List<StateTransition>());
+            }
+
+            _transitions[from].Add(new StateTransition
+            {
                 ToState = to,
                 Condition = condition,
                 TransitionWeight = weight
@@ -39,15 +42,26 @@ namespace Aetherborn.Features.Entities
             {
                 resolved = current;
                 // Check for transitions from the current state
-                var applicableTransitions = _transitions
-                    .Where(t => t.FromState == current && t.Condition(context, input, current))
-                    .OrderByDescending(t => t.TransitionWeight)
-                    .ToList();
-
-                if (applicableTransitions.Any())
+                if (_transitions.ContainsKey(current))
                 {
-                    // If there are transitions, return the first one (highest weight)
-                    return applicableTransitions.First().ToState;
+                    State bestState = null;
+                    int bestWeight = 0;
+
+                    foreach (var transition in _transitions[current])
+                    {
+                        if (transition.Condition(context, input, current)
+                            && (transition.TransitionWeight > bestWeight || bestWeight == 0))
+                        {
+                            bestState = transition.ToState;
+                            bestWeight = transition.TransitionWeight;
+                        }
+                    }
+
+                    if (bestState != null)
+                    {
+                        // If there are transitions, return the highest weight one
+                        return bestState;
+                    }
                 }
 
                 // If no transitions, try to go deeper in the hierarchy

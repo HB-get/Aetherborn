@@ -1,5 +1,6 @@
 using Aetherborn.Core.Constants;
 using Aetherborn.Core.Services;
+using Aetherborn.Core.Utilities;
 using UnityEngine;
 
 namespace Aetherborn.Features.Entities
@@ -23,12 +24,6 @@ namespace Aetherborn.Features.Entities
             _inputBuffer = new InputBuffer();
 
             _playerInputs = ServiceManager.GetService<InputService>().Player;
-            _playerInputs.Move += OnMoveInput;
-            _playerInputs.Sprint += OnSprintInput;
-            _playerInputs.Jump += OnJumpInput;
-            _playerInputs.Dash += OnDashInput;
-            _playerInputs.Attack += OnAttackInput;
-            _playerInputs.Interact += OnInteractInput;
         }
 
         void Update()
@@ -52,6 +47,8 @@ namespace Aetherborn.Features.Entities
             _playerInputs.Sprint += OnSprintInput;
             _playerInputs.Jump += OnJumpInput;
             _playerInputs.Dash += OnDashInput;
+            _playerInputs.Attack += OnAttackInput;
+            _playerInputs.Interact += OnInteractInput;
         }
 
         void OnDisable()
@@ -67,13 +64,18 @@ namespace Aetherborn.Features.Entities
             _playerInputs.Dash -= OnDashInput;
         }
 
+        void OnDestroy()
+        {
+            OnDisable();
+        }
+
         public PlayerInput Collect()
         {
             if (_inputBuffer == null)
             {
                 return new PlayerInput();
             }
-
+            
             var input = new PlayerInput()
             {
                 Impulse = Impulse,

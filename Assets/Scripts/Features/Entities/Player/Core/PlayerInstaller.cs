@@ -87,6 +87,7 @@ namespace Aetherborn.Features.Entities
                 (context, input, state) => context.IsGrounded);
 
             // Layer 2
+            // airborne
             airIdle.Configure(motion, airborne, null);
             airMoving.Configure(motion, airborne, null);
             motion.TransitionManager.AddTransition(airIdle, airMoving,
@@ -94,7 +95,7 @@ namespace Aetherborn.Features.Entities
             motion.TransitionManager.AddTransition(airMoving, airIdle,
                 (context, input, state) => input.InputDirection == Vector2.zero);
 
-            // Layer 3
+            // grounded
             idle.Configure(motion, grounded, null);
             moving.Configure(motion, grounded, walking);
             startJump.Configure(motion, grounded, null);
@@ -109,7 +110,8 @@ namespace Aetherborn.Features.Entities
             motion.TransitionManager.AddTransition(startJump, idle,
                 (context, input, state) => !input.JumpTrigger);
 
-            // Layer 4
+            // Layer 3
+            // moving
             walking.Configure(motion, moving, null);
             sprinting.Configure(motion, moving, null);
             motion.TransitionManager.AddTransition(walking, sprinting,

@@ -48,7 +48,8 @@ namespace Aetherborn.Features.Entities
         }
         
         /// <summary>
-        /// Attempt to apply contact effects for this and/or the contacted object depending on the contact type
+        /// Attempt to apply contact effects for this and/or the contacted object
+        /// depending on the contact type
         /// </summary>
         private void RaiseContact(ContactHit hit)
         {

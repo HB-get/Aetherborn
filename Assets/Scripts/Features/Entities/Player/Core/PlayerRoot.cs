@@ -10,10 +10,10 @@ namespace Aetherborn.Features.Entities
     {
 
         // Dev code
+#if UNITY_EDITOR
         [SerializeField] public string Motion = "";
         [SerializeField] public string Action = "";
         [SerializeField] public string Reaction = "";
-
 
         private void LateUpdate()
         {
@@ -22,4 +22,5 @@ namespace Aetherborn.Features.Entities
             Reaction = ((PlayerBehaviourController)BehaviourController).Reaction.GetHSMStack();
         }
     }
+#endif
 }

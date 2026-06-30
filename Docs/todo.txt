@@ -25,6 +25,9 @@ Jumping lets you phase through slanted roof (only if HandleRootHit on)
 	Renaming things (Interaction, interface?)
 	Reorganization and tidying up
 	Lint
+Fix InputBuffer
+	Do the Context fixes
+Rework Installers (data driven behaviour?)
 Documentation
 Demo level
 	New repo
@@ -261,3 +264,4 @@ Input delays (jump, dash should be more responsive. But e.g. swim dive or ledge 
 		move
 		dive
 		Sea serpent riding!
+

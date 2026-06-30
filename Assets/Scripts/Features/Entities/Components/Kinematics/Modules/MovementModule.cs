@@ -19,7 +19,6 @@ namespace Aetherborn.Features.Entities
         public void Tick(IKinematicsContext context, MotionIntent motion)
         {
             SetVelocity(context, motion);
-            
 
             UpdateForwardDirection(context);
 
@@ -73,6 +72,7 @@ namespace Aetherborn.Features.Entities
             
             context.FrameVelocity = Vector3.Lerp(context.Velocity, motion.OverrideVelocity, 
                 motion.OverrideVelocityLerp) * Time.deltaTime;
+
         }
 
         /// <summary>

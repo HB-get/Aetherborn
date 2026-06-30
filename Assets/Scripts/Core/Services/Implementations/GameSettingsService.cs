@@ -11,6 +11,6 @@ namespace Aetherborn.Core.Services
     /// </summary>
     public sealed class GameSettingsService : IService
     {
-        public float CameraInvertedY = -1f;
+        public float CameraInvertedY { get; private set; } = -1f;
     }
 }

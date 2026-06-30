@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Aetherborn.Features.Animation
+namespace Aetherborn.Features.Entities
 {
     /// <summary>
     /// Represents a pose to transition to

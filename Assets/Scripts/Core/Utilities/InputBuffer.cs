@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Aetherborn.Core.Services
+namespace Aetherborn.Core.Utilities
 { 
     /// <summary>
     /// Buffers input commands for a short time to allow for input queuing and timing-based flags

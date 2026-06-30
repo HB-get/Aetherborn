@@ -1,7 +1,7 @@
 using Aetherborn.Features.Entities;
 using UnityEngine;
 
-namespace Aetherborn
+namespace Aetherborn.Features.Entities
 {
     /// <summary>
     /// Interface for behaviour elements that can interrupt each other, used to define the rules of doing so

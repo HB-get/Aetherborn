@@ -14,7 +14,7 @@ namespace Aetherborn.Features.Entities
         {
             if (gameObject.TryGetComponent<Rigidbody>(out var rb))
             {
-                if (hit.Velocity == null)
+                if (hit.Velocity == Vector3.zero)
                 {
                     Debug.Log("No velocity");
                     return;
