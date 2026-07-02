@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Player Config
   m_EditorClassIdentifier: 
   Radius: 0.5
-  Height: 2
+  Height: 1.6
   JumpImpulse: 20
   WallJumpYPower: 12
   WalkAccel: 1

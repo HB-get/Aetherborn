@@ -15,12 +15,14 @@ namespace Aetherborn.Features.Entities
             DecisionInputProvider = GetComponent<PlayerInputProvider>();
 
             Kinematics = new CharacterKinematics();
-            Kinematics.AddModule(new MovementModule());
-            Kinematics.AddModule(new LedgeModule());
-            Kinematics.AddModule(new WallModule());
-            Kinematics.AddModule(new GroundModule());
-            Kinematics.AddModule(new CollisionModule());
-            Kinematics.AddModule(new RotationModule());
+            Kinematics.AddModules(
+                new MovementModule(),
+                new LedgeModule(),
+                new WallModule(),
+                new GroundModule(),
+                new CollisionModule(),
+                new RotationModule()
+                );
 
             Actions = GetComponent<IActionController>();
             Animation = new PlayerAnimation(Animator, Poses);

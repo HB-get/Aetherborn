@@ -1,5 +1,4 @@
 = Bugs =
-Jumping lets you phase through slanted roof (only if HandleRootHit on)
 
 = Todo =
 	Split velocity
@@ -25,9 +24,14 @@ Jumping lets you phase through slanted roof (only if HandleRootHit on)
 	Renaming things (Interaction, interface?)
 	Reorganization and tidying up
 	Lint
-Fix InputBuffer
 	Do the Context fixes
-Rework Installers (data driven behaviour?)
+	Fix InputBuffer
+	Fix roof bug
+Rework Installers (data driven behaviour? State stack doesn't have a context/blank input to Enter with initially)
+	
+Reorganize files
+Tune up
+
 Documentation
 Demo level
 	New repo

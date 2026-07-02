@@ -13,9 +13,13 @@ namespace Aetherborn.Features.Entities
     {
         private List<IKinematicsModule> _modules = new List<IKinematicsModule>();
 
-        public void AddModule(IKinematicsModule module)
+        public void AddModules(params IKinematicsModule[] modules)
         {
-            _modules.Add(module);
+            foreach (IKinematicsModule module in modules)
+            {
+                _modules.Add(module);
+            }
+            
             _modules.Sort((a, b) => a.Priority.CompareTo(b.Priority));
         }
 

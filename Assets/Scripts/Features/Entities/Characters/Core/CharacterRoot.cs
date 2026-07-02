@@ -87,8 +87,8 @@ namespace Aetherborn.Features.Entities
                 {
                     var end = segment.Equals(Context.MotionPath.Last()) ?
                         segment.End : segment.Start + segment.Direction;
-
-                    Debug.DrawLine(segment.Start, segment.End, colors[i]);
+                    
+                    Debug.DrawLine(segment.Start, segment.End, colors[i], 1f);
                     if (++i == 4)
                     {
                         break;

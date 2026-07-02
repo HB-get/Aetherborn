@@ -14,18 +14,9 @@ namespace Aetherborn.Core.Utilities
             public float TimeStamp;
         }
 
-        private readonly Queue<BufferedInput> _buffer = new();
         private readonly Dictionary<string, BufferedInput> _activeInputs = new();
+        private readonly List<string> _expiredInput = new();
         private float _bufferTime = 0.1f;
-
-        /// <summary>
-        /// The time window for buffered inputs (in seconds)
-        /// </summary>
-        public float BufferTime
-        {
-            get => _bufferTime;
-            set => _bufferTime = Mathf.Max(0f, value);
-        }
 
         /// <summary>
         /// Add an input to the buffer with current timestamp
@@ -38,7 +29,6 @@ namespace Aetherborn.Core.Utilities
                 TimeStamp = Time.time
             };
 
-            _buffer.Enqueue(bufferedInput);
             _activeInputs[inputName] = bufferedInput;
         }
 
@@ -69,17 +59,6 @@ namespace Aetherborn.Core.Utilities
 
             _activeInputs.Remove(inputName);
 
-            // Rebuild queue without the consumed input
-            int bufferCount = _buffer.Count;
-            for (int i = 0; i < bufferCount; i++)
-            {
-                var item = _buffer.Dequeue();
-                if (item.InputName != inputName)
-                {
-                    _buffer.Enqueue(item);
-                }
-            }
-
             return true;
         }
 
@@ -96,7 +75,6 @@ namespace Aetherborn.Core.Utilities
         /// </summary>
         public void Clear()
         {
-            _buffer.Clear();
             _activeInputs.Clear();
         }
 
@@ -105,19 +83,21 @@ namespace Aetherborn.Core.Utilities
         /// </summary>
         private void RemoveExpiredInputs()
         {
+            _expiredInput.Clear();
             float currentTime = Time.time;
 
-            // Remove expired items from the front of the queue
-            while (_buffer.Count > 0 && currentTime - _buffer.Peek().TimeStamp > _bufferTime)
+            foreach (var input in _activeInputs.Keys)
             {
-                var expired = _buffer.Dequeue();
-
-                // Remove from active inputs if it matches
-                if (_activeInputs.TryGetValue(expired.InputName, out var active) &&
-                    active.TimeStamp == expired.TimeStamp)
+                if (_activeInputs.TryGetValue(input, out var active) 
+                    && !IsInputActive(input))
                 {
-                    _activeInputs.Remove(expired.InputName);
+                    _expiredInput.Add(input);
                 }
+            }
+
+            foreach (var input in _expiredInput)
+            {
+                _activeInputs.Remove(input);
             }
         }
     }

@@ -45,7 +45,6 @@ namespace Aetherborn.Features.Entities
                 _currentStateStack.Push(state);
                 var frame = new BehaviourFrame();
                 state.Enter(default, default, ref frame);
-                Debug.Log(state);
             }
         }
 

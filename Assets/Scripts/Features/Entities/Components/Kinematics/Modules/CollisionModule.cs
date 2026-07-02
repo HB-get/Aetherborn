@@ -1,4 +1,5 @@
 using Aetherborn.Core.Constants;
+using Unity.VisualScripting;
 using UnityEngine;
 
 namespace Aetherborn.Features.Entities
@@ -16,7 +17,7 @@ namespace Aetherborn.Features.Entities
         {
             if (context.LedgeStatus == LedgeStatus.None)
             {
-                //HandleRoofHit(context);
+                HandleRoofHit(context);
             }
 
             Depenetrate(context, context.NextPosition);
@@ -36,20 +37,27 @@ namespace Aetherborn.Features.Entities
                     continue;
                 }
 
+                // Ignore if the slope is steep enough - entity should just skate up it
                 if (Vector3.Angle(segment.Hit.normal, -context.Up) > context.KConfig.RoofAngle)
                 {
                     continue;
                 }
 
+                // Ignore if the point where the entity hit is below their center
                 Vector3 center = context.StartPosition + context.Up * (context.CConfig.Height / 2);
-                if (Vector3.Dot(segment.End - center, context.Up) > 0)
+                if (Vector3.Dot(segment.Hit.point - center, context.Up) < 0)
                 {
                     continue;
                 }
 
+                // Get collision surface normal and its horizontal component
+                var roofNormal = segment.Hit.normal;
+                var horizontalNormal = Vector3.ProjectOnPlane(roofNormal, context.Up);
+
+                // Stop velocity into the roof
                 context.VVelocity = Vector3.zero;
-                context.NextPosition = Vector3.ProjectOnPlane(context.NextPosition, context.Up)
-                    + Vector3.Project(context.StartPosition, context.Up);
+                context.HVelocity = Vector3.ProjectOnPlane(context.HVelocity, horizontalNormal);
+
                 return;
             }
         }
