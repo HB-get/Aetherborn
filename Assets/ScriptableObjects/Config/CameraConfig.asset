@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 38686ecafcad81747b420a7997e3da5c, type: 3}
+  m_Script: {fileID: 11500000, guid: be15f4fa2966f89409ef172192646640, type: 3}
   m_Name: CameraConfig
   m_EditorClassIdentifier: 
   ZoomSpeed: 120

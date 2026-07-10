@@ -1,3 +1,7 @@
+Reorganize files
+Check for bugs
+Check for more improvements
+
 = Bugs =
 
 = Todo =

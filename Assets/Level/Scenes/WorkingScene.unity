@@ -586,8 +586,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89cc76f2b52371141a95a5dc43860ea8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Attacks:
-  - {fileID: 11400000, guid: f5672b1b8446e794593109d46670c0c0, type: 2}
 --- !u!114 &178372649
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2866,11 +2864,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1220079249}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2f6564b3dc00ca24090f316620f1427d, type: 3}
+  m_Script: {fileID: 11500000, guid: a7cbfb72a07e4694cb9bd4c2ebd7d32c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   follow: {fileID: 1573606411}
-  player: {fileID: 0}
+  player: {fileID: 178372659}
   myCollider: {fileID: 1593355308}
   cameraConfig: {fileID: 11400000, guid: 05316d54f201d644e9f01406193dd5d7, type: 2}
   distanceAway: 6
