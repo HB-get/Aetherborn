@@ -25,7 +25,7 @@ namespace Aetherborn.Entities.Player
             return string.Join("/", _currentStateStack.Select(s => s.ToString().Split('.')[^1]));
         }
 
-        public StateMachine(State root, CharacterConfig config, Transform transform)
+        public StateMachine(State root, Transform transform)
         {
             TransitionManager = new TransitionManager();
             Root = root ?? throw new ArgumentNullException("Root state cannot be null");

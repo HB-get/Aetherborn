@@ -47,12 +47,19 @@ namespace Aetherborn.Core.Services
         /// </summary>
         public void Unregister(IService service)
         {
+            if (service == null)
+            {
+                return;
+            }
+
             lock (_lock)
             {
-                System.Type t = service.GetType();
-                if (_services.ContainsKey(t))
+                foreach (var key in _services.Keys.ToList())
                 {
-                    _services.Remove(t);
+                    if (_services[key] == service)
+                    {
+                        _services.Remove(key);
+                    }
                 }
             }
         }
@@ -60,7 +67,8 @@ namespace Aetherborn.Core.Services
         /// <summary>
         /// Retrieves a service instance.
         /// </summary>
-        public TService Get<TService>() where TService : class
+        public TService Get<TService>() 
+            where TService : class
         {
             if (!_registrationPhaseCompleted)
             {
@@ -85,14 +93,6 @@ namespace Aetherborn.Core.Services
         public bool Contains<TService>()
         {
             return _services.ContainsKey(typeof(TService));
-        }
-
-        /// <summary>
-        /// Retrieves a collection of all registered services
-        /// </summary>
-        public IReadOnlyCollection<IService> GetAllTypes()
-        {
-            return new ReadOnlyCollection<IService>(_services.Values.ToList());
         }
 
         /// <summary>

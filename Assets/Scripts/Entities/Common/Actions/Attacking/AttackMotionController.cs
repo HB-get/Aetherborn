@@ -46,6 +46,12 @@ namespace Aetherborn.Entities.Common
         public void ProgressAttack(IActionContext context, GameObject attackParent)
         {
             _time += Time.deltaTime;
+            if (_currentAttack.Duration <= 0)
+            {
+                _currentAttack = null;
+                return;
+            }
+            
             float t = Mathf.Clamp01(_time / _currentAttack.Duration);
 
             if (t >= 1)

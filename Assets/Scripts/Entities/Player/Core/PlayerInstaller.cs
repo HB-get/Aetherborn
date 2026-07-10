@@ -45,7 +45,7 @@ namespace Aetherborn.Entities.Player
             var noReaction = new NoReaction();
             var knockbackState = new KnockbackState();
 
-            var reaction = new StateMachine(reactionRoot, CConfig, transform);
+            var reaction = new StateMachine(reactionRoot, transform);
 
             // Root
             reactionRoot.Configure(reaction, null, noReaction);
@@ -76,7 +76,7 @@ namespace Aetherborn.Entities.Player
             var walking = new Walking();
             var sprinting = new Sprinting();
 
-            var motion = new StateMachine(motionRoot, CConfig, transform);
+            var motion = new StateMachine(motionRoot, transform);
 
             // Root
             motionRoot.Configure(motion, null, grounded);
@@ -135,7 +135,7 @@ namespace Aetherborn.Entities.Player
             var normalAttack = new NormalAttack();
             var interact = new Interact();
 
-            var action = new StateMachine(actionRoot, CConfig, transform);
+            var action = new StateMachine(actionRoot, transform);
 
             // Root
             actionRoot.Configure(action, null, noAction);

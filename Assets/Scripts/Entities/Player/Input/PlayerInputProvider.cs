@@ -63,6 +63,8 @@ namespace Aetherborn.Entities.Player
             _playerInputs.Sprint -= OnSprintInput;
             _playerInputs.Jump -= OnJumpInput;
             _playerInputs.Dash -= OnDashInput;
+            _playerInputs.Attack -= OnAttackInput;
+            _playerInputs.Interact -= OnInteractInput;
         }
 
         void OnDestroy()

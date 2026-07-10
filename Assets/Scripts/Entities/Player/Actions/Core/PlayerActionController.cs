@@ -23,8 +23,6 @@ namespace Aetherborn.Entities.Player
 
         public void Tick(IActionContext context, ActionIntent action)
         {
-            _interacter.Tick(context);
-
             switch (action.Type)
             {
                 case ActionType.Attack:
@@ -33,7 +31,7 @@ namespace Aetherborn.Entities.Player
                 case ActionType.InteractionRequest:
                     _interacter.TryStartInteract(context);
                     break;
-                case ActionType.Interacting:
+                default:
                     _interacter.Tick(context);
                     break;
             }

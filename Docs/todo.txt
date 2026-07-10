@@ -1,4 +1,3 @@
-Reorganize files
 Check for bugs
 Check for more improvements
 
@@ -31,11 +30,12 @@ Check for more improvements
 	Do the Context fixes
 	Fix InputBuffer
 	Fix roof bug
-Rework Installers (data driven behaviour? State stack doesn't have a context/blank input to Enter with initially)
-	
-Reorganize files
+	Reorganize files
 Tune up
-
+Rework Installers (data driven behaviour? State stack doesn't have a context/blank input to Enter with initially)
+Rework attack registry
+Rework pose library
+More animation
 Documentation
 Demo level
 	New repo
