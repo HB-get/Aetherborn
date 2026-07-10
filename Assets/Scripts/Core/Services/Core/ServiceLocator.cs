@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 
-namespace Aetherborn.Core.Services
+namespace Aetherborn.Core.Services 
 {
     /// <summary>
     /// Implementation of a class that stores retrievable references to singleton services

@@ -1,0 +1,16 @@
+{
+    "name": "Aetherborn.Entities.Props",
+    "rootNamespace": "Aetherborn.Entities.Props",
+    "references": [
+        "Aetherborn.Entities.Common"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

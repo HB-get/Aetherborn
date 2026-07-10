@@ -583,9 +583,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 178372646}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 89cc76f2b52371141a95a5dc43860ea8, type: 3}
+  m_Script: {fileID: 11500000, guid: 54f9109cca7571641a66d302f63d3bfa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Attacks:
+  - {fileID: 11400000, guid: f5672b1b8446e794593109d46670c0c0, type: 2}
 --- !u!114 &178372649
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -1,0 +1,17 @@
+{
+    "name": "Aetherborn.Entities.Common",
+    "rootNamespace": "Aetherborn.Entities.Common",
+    "references": [
+        "Aetherborn.Core",
+        "Aetherborn.Systems.Animation"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

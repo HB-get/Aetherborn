@@ -1,0 +1,17 @@
+{
+    "name": "Aetherborn.Entities.Enemies",
+    "rootNamespace": "Aetherborn.Entities.Enemies",
+    "references": [
+        "Aetherborn.Entities.Common",
+        "Aetherborn.Systems.Animation"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

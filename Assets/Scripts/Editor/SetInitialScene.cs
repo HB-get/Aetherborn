@@ -6,66 +6,69 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-[InitializeOnLoad]
-public static class SetInitialScene
+namespace Aetherborn.Editor
 {
-    const string playFromFirstMenuStr = "Edit/Always Start From Scene 0 &p";
-
-    static bool playFromFirstScene
+    [InitializeOnLoad]
+    public static class SetInitialScene
     {
-        get { return EditorPrefs.HasKey(playFromFirstMenuStr) && EditorPrefs.GetBool(playFromFirstMenuStr); }
-        set { EditorPrefs.SetBool(playFromFirstMenuStr, value); }
-    }
+        const string playFromFirstMenuStr = "Edit/Always Start From Scene 0 &p";
 
-    [MenuItem(playFromFirstMenuStr, false, 150)]
-    static void PlayFromFirstSceneCheckMenu()
-    {
-        playFromFirstScene = !playFromFirstScene;
-        Menu.SetChecked(playFromFirstMenuStr, playFromFirstScene);
-
-        ShowNotifyOrLog(playFromFirstScene ? "Play from scene 0" : "Play from current scene");
-    }
-
-    // The menu won't be gray out, we use this validate method for update check state
-    [MenuItem(playFromFirstMenuStr, true)]
-    static bool PlayFromFirstSceneCheckMenuValidate()
-    {
-        Menu.SetChecked(playFromFirstMenuStr, playFromFirstScene);
-        return true;
-    }
-
-    // This method is called before any Awake. It's the perfect callback for this feature
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
-    static void LoadFirstSceneAtGameBegins()
-    {
-        if (!playFromFirstScene)
+        static bool playFromFirstScene
         {
-            return;
+            get { return EditorPrefs.HasKey(playFromFirstMenuStr) && EditorPrefs.GetBool(playFromFirstMenuStr); }
+            set { EditorPrefs.SetBool(playFromFirstMenuStr, value); }
         }
 
-        if (EditorBuildSettings.scenes.Length == 0)
+        [MenuItem(playFromFirstMenuStr, false, 150)]
+        static void PlayFromFirstSceneCheckMenu()
         {
-            Debug.LogWarning("The scene build list is empty. Can't play from first scene.");
-            return;
+            playFromFirstScene = !playFromFirstScene;
+            Menu.SetChecked(playFromFirstMenuStr, playFromFirstScene);
+
+            ShowNotifyOrLog(playFromFirstScene ? "Play from scene 0" : "Play from current scene");
         }
 
-        foreach (GameObject go in Object.FindObjectsByType<GameObject>(FindObjectsSortMode.None))
+        // The menu won't be gray out, we use this validate method for update check state
+        [MenuItem(playFromFirstMenuStr, true)]
+        static bool PlayFromFirstSceneCheckMenuValidate()
         {
-            go.SetActive(false);
+            Menu.SetChecked(playFromFirstMenuStr, playFromFirstScene);
+            return true;
         }
 
-        SceneManager.LoadScene(0);
-    }
+        // This method is called before any Awake. It's the perfect callback for this feature
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        static void LoadFirstSceneAtGameBegins()
+        {
+            if (!playFromFirstScene)
+            {
+                return;
+            }
 
-    static void ShowNotifyOrLog(string msg)
-    {
-        if (Resources.FindObjectsOfTypeAll<SceneView>().Length > 0)
-        {
-            EditorWindow.GetWindow<SceneView>().ShowNotification(new GUIContent(msg));
+            if (EditorBuildSettings.scenes.Length == 0)
+            {
+                Debug.LogWarning("The scene build list is empty. Can't play from first scene.");
+                return;
+            }
+
+            foreach (GameObject go in Object.FindObjectsByType<GameObject>(FindObjectsSortMode.None))
+            {
+                go.SetActive(false);
+            }
+
+            SceneManager.LoadScene(0);
         }
-        else
+
+        static void ShowNotifyOrLog(string msg)
         {
-            Debug.Log(msg); // When there's no scene view opened, we just print a log
+            if (Resources.FindObjectsOfTypeAll<SceneView>().Length > 0)
+            {
+                EditorWindow.GetWindow<SceneView>().ShowNotification(new GUIContent(msg));
+            }
+            else
+            {
+                Debug.Log(msg); // When there's no scene view opened, we just print a log
+            }
         }
     }
 }

@@ -8,7 +8,7 @@ namespace Aetherborn.Core.Bootstrap
     /// <summary>
     /// Initialize the game services and load the initial level
     /// </summary>
-    public class Bootstrapper : MonoBehaviour
+    public class Bootstrapper : MonoBehaviour 
     {
         [SerializeField] private string _initialSceneName = "WorkingScene";
 

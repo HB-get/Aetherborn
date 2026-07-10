@@ -1,0 +1,16 @@
+{
+    "name": "Aetherborn.Systems.Cameras",
+    "rootNamespace": "Aetherborn.Systems.Cameras",
+    "references": [
+        "Aetherborn.Core"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
