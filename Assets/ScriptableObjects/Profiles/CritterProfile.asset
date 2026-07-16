@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce43248e9c4c4d96b6eeac78494af2f4, type: 3}
+  m_Name: CritterProfile
+  m_EditorClassIdentifier: 
+  CharacterConfig: {fileID: 11400000, guid: 6e093a77e87af6e4d91a52fbdac16fbb, type: 2}
+  KinematicsConfig: {fileID: 11400000, guid: 09bb46f2c5527cc47aea503c1447a988, type: 2}

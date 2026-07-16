@@ -563,7 +563,6 @@ GameObject:
   - component: {fileID: 178372653}
   - component: {fileID: 178372652}
   - component: {fileID: 178372651}
-  - component: {fileID: 178372650}
   - component: {fileID: 178372649}
   - component: {fileID: 178372648}
   - component: {fileID: 178372660}
@@ -597,25 +596,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 178372646}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 75a8beae57842744eabf3175a11b65a6, type: 3}
+  m_Script: {fileID: 11500000, guid: 89b9a0fbf1304e87bfb1f469f1517acc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  CConfig: {fileID: 11400000, guid: 6e093a77e87af6e4d91a52fbdac16fbb, type: 2}
-  KConfig: {fileID: 11400000, guid: 09bb46f2c5527cc47aea503c1447a988, type: 2}
+  CConfig: {fileID: 0}
+  KConfig: {fileID: 0}
+  Profile: {fileID: 11400000, guid: 12b3dcbc98be710448b27ff6a2231840, type: 2}
   Animator: {fileID: 396349313}
   Poses: {fileID: 178372660}
---- !u!114 &178372650
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 178372646}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1c2cbe1d27e1e964faa21d647ee2eabd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
   Motion: 
   Action: 
   Reaction: 
@@ -3194,7 +3182,6 @@ GameObject:
   - component: {fileID: 2017068838}
   - component: {fileID: 2017068837}
   - component: {fileID: 2017068842}
-  - component: {fileID: 2017068843}
   - component: {fileID: 2017068846}
   - component: {fileID: 2017068847}
   - component: {fileID: 2017068848}
@@ -3309,22 +3296,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _target: {fileID: 0}
---- !u!114 &2017068843
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2017068831}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 732b1eff3b6ca6f448bdce4594ecfc9a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  CConfig: {fileID: 0}
-  KConfig: {fileID: 11400000, guid: 09bb46f2c5527cc47aea503c1447a988, type: 2}
-  Animator: {fileID: 0}
-  Poses: {fileID: 0}
 --- !u!114 &2017068846
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3360,9 +3331,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 2017068831}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e1f49a911b95bee48b78abd29bcd054e, type: 3}
+  m_Script: {fileID: 11500000, guid: 1b2a76e76e98431185684072f1487dca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  CConfig: {fileID: 0}
+  KConfig: {fileID: 0}
+  Profile: {fileID: 11400000, guid: 7c6aadb402fbcb944916917e9151af45, type: 2}
+  Animator: {fileID: 0}
+  Poses: {fileID: 0}
 --- !u!1 &2032899386
 GameObject:
   m_ObjectHideFlags: 0
