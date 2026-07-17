@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Aetherborn.Core.Constants;
 using UnityEngine;
 
 namespace Aetherborn.Core.Utilities
@@ -8,66 +9,43 @@ namespace Aetherborn.Core.Utilities
     /// </summary>
     public sealed class InputBuffer
     {
-        private struct BufferedInput
-        {
-            public string InputName;
-            public float TimeStamp;
-        }
-
-        private readonly Dictionary<string, BufferedInput> _activeInputs = new();
-        private readonly List<string> _expiredInput = new();
-        private float _bufferTime = 0.1f;
+        private readonly Dictionary<InputTypes, float> _bufferedInputs = new();
+        private readonly List<InputTypes> _expiredInputs = new();
+        private const float BufferTime = 0.1f;
 
         /// <summary>
         /// Add an input to the buffer with current timestamp
         /// </summary>
-        public void AddInput(string inputName)
+        public void AddInput(InputTypes inputName)
         {
-            var bufferedInput = new BufferedInput
-            {
-                InputName = inputName,
-                TimeStamp = Time.time
-            };
-
-            _activeInputs[inputName] = bufferedInput;
+            _bufferedInputs[inputName] = Time.time;
+            
+            RemoveExpiredInputs();
         }
 
         /// <summary>
         /// Check if an input is currently active (within buffer time)
         /// </summary>
-        public bool IsInputActive(string inputName)
+        public bool IsInputActive(InputTypes inputType)
         {
-            if (!_activeInputs.TryGetValue(inputName, out var input))
+            RemoveExpiredInputs();
+            
+            if (!_bufferedInputs.TryGetValue(inputType, out float inputTime))
             {
                 return false;
             }
 
-            return Time.time - input.TimeStamp <= _bufferTime;
+            return (Time.time - inputTime) <= BufferTime;
         }
 
         /// <summary>
         /// Consume an input from the buffer (removes it and returns true if found and valid)
         /// </summary>
-        public bool ConsumeInput(string inputName)
+        public bool ConsumeInput(InputTypes inputType)
         {
             RemoveExpiredInputs();
 
-            if (!_activeInputs.TryGetValue(inputName, out var input))
-            {
-                return false;
-            }
-
-            _activeInputs.Remove(inputName);
-
-            return true;
-        }
-
-        /// <summary>
-        /// Update the buffer, removing expired inputs
-        /// </summary>
-        public void Tick()
-        {
-            RemoveExpiredInputs();
+            return _bufferedInputs.Remove(inputType);
         }
 
         /// <summary>
@@ -75,7 +53,7 @@ namespace Aetherborn.Core.Utilities
         /// </summary>
         public void Clear()
         {
-            _activeInputs.Clear();
+            _bufferedInputs.Clear();
         }
 
         /// <summary>
@@ -83,21 +61,20 @@ namespace Aetherborn.Core.Utilities
         /// </summary>
         private void RemoveExpiredInputs()
         {
-            _expiredInput.Clear();
+            _expiredInputs.Clear();
             float currentTime = Time.time;
-
-            foreach (var input in _activeInputs.Keys)
+            
+            foreach (KeyValuePair<InputTypes, float> pair in _bufferedInputs)
             {
-                if (_activeInputs.TryGetValue(input, out var active) 
-                    && !IsInputActive(input))
+                if (currentTime - pair.Value > BufferTime)
                 {
-                    _expiredInput.Add(input);
+                    _expiredInputs.Add(pair.Key);
                 }
             }
 
-            foreach (var input in _expiredInput)
+            foreach (InputTypes input in _expiredInputs)
             {
-                _activeInputs.Remove(input);
+                _bufferedInputs.Remove(input);
             }
         }
     }

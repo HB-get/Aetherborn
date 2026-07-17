@@ -366,7 +366,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad13a863a1a4d9945937910c14fd3f20, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ContactSource: 05000000
+  ContactSource: 
   ContactEffects: []
 --- !u!1001 &127157586
 PrefabInstance:
@@ -585,8 +585,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 54f9109cca7571641a66d302f63d3bfa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Attacks:
-  - {fileID: 11400000, guid: f5672b1b8446e794593109d46670c0c0, type: 2}
+  Attacks: []
 --- !u!114 &178372649
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -646,9 +645,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad13a863a1a4d9945937910c14fd3f20, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ContactSource: 00000000
-  ContactEffects:
-  - {fileID: 11400000, guid: ad76ed21f3c344b48a05094e481885e9, type: 2}
+  ContactSource: 
+  ContactEffects: []
 --- !u!114 &178372654
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -797,9 +795,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad13a863a1a4d9945937910c14fd3f20, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ContactSource: 04000000
-  ContactEffects:
-  - {fileID: 11400000, guid: 171760357dfb17a44bbc5f2266b87ac1, type: 2}
+  ContactSource: 
+  ContactEffects: []
 --- !u!114 &441782351
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1557,7 +1554,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad13a863a1a4d9945937910c14fd3f20, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ContactSource: 06000000
+  ContactSource: 
   ContactEffects: []
 --- !u!114 &923675298
 MonoBehaviour:
@@ -2323,9 +2320,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad13a863a1a4d9945937910c14fd3f20, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ContactSource: 04000000
-  ContactEffects:
-  - {fileID: 11400000, guid: f82632e5033c66b458086d27f7dcc312, type: 2}
+  ContactSource: 
+  ContactEffects: []
 --- !u!65 &1323340914
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -3336,7 +3332,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   CConfig: {fileID: 0}
   KConfig: {fileID: 0}
-  Profile: {fileID: 11400000, guid: 7c6aadb402fbcb944916917e9151af45, type: 2}
+  Profile: {fileID: 0}
   Animator: {fileID: 0}
   Poses: {fileID: 0}
 --- !u!1 &2032899386
@@ -3387,7 +3383,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad13a863a1a4d9945937910c14fd3f20, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ContactSource: 05000000
+  ContactSource: 
   ContactEffects: []
 --- !u!65 &2032899389
 BoxCollider:

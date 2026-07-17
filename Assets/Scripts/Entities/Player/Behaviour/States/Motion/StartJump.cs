@@ -12,7 +12,7 @@ namespace Aetherborn.Entities.Player
 
         protected override void OnEnter(IBehaviourContext context, PlayerInput input, ref BehaviourFrame frame)
         {
-            input.Buffer?.ConsumeInput(InputNames.Jump);
+            input.Buffer?.ConsumeInput(InputTypes.Jump);
         }
 
         protected override void OnExit(IBehaviourContext context, PlayerInput input, ref BehaviourFrame frame)

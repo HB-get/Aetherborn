@@ -11,14 +11,14 @@ namespace Aetherborn.Entities.Player
     {
         protected override void OnEnter(IBehaviourContext context, PlayerInput input, ref BehaviourFrame frame)
         {
-            input.Buffer.ConsumeInput(InputNames.Interact);
+            input.Buffer.ConsumeInput(InputTypes.Interact);
         }
 
         protected override void OnExit(IBehaviourContext context, PlayerInput input, ref BehaviourFrame frame)
         {
             context.InteractStatus = InteractStatus.Inactive;
             context.InteractTarget = null;
-            input.Buffer.ConsumeInput(InputNames.Interact);
+            input.Buffer.ConsumeInput(InputTypes.Interact);
         }
 
         protected override void OnUpdate(IBehaviourContext context, PlayerInput input, ref BehaviourFrame frame)

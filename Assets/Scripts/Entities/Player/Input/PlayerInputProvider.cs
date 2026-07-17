@@ -33,8 +33,6 @@ namespace Aetherborn.Entities.Player
             {
                 return;
             }
-
-            _inputBuffer.Tick();
         }
 
         void OnEnable()
@@ -86,10 +84,10 @@ namespace Aetherborn.Entities.Player
                 InputDirection = _inputDirection,
                 CameraTransform = _cameraTransform,
                 Sprinting = _sprinting,
-                JumpTrigger = _inputBuffer.IsInputActive(InputNames.Jump),
-                DashTrigger = _inputBuffer.IsInputActive(InputNames.Dash),
-                AttackTrigger = _inputBuffer.IsInputActive(InputNames.Attack),
-                InteractTrigger = _inputBuffer.IsInputActive(InputNames.Interact),
+                JumpTrigger = _inputBuffer.IsInputActive(InputTypes.Jump),
+                DashTrigger = _inputBuffer.IsInputActive(InputTypes.Dash),
+                AttackTrigger = _inputBuffer.IsInputActive(InputTypes.Attack),
+                InteractTrigger = _inputBuffer.IsInputActive(InputTypes.Interact),
             };
 
             Impulse = Impulse.Default;
@@ -109,22 +107,22 @@ namespace Aetherborn.Entities.Player
 
         void OnJumpInput()
         {
-            _inputBuffer?.AddInput(InputNames.Jump);
+            _inputBuffer?.AddInput(InputTypes.Jump);
         }
 
         void OnDashInput()
         {
-            _inputBuffer?.AddInput(InputNames.Dash);
+            _inputBuffer?.AddInput(InputTypes.Dash);
         }
 
         void OnAttackInput()
         {
-            _inputBuffer?.AddInput(InputNames.Attack);
+            _inputBuffer?.AddInput(InputTypes.Attack);
         }
 
         void OnInteractInput()
         {
-            _inputBuffer?.AddInput(InputNames.Interact);
+            _inputBuffer?.AddInput(InputTypes.Interact);
         }
     }
 }
