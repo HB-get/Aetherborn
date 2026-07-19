@@ -1,4 +1,3 @@
-using UnityEngine;
 using Aetherborn.Entities.Common;
 
 namespace Aetherborn.Entities.Player

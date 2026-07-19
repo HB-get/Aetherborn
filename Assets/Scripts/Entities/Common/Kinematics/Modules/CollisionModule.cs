@@ -1,5 +1,4 @@
 using Aetherborn.Core.Constants;
-using Unity.VisualScripting;
 using UnityEngine;
 
 namespace Aetherborn.Entities.Common
@@ -101,11 +100,13 @@ namespace Aetherborn.Entities.Common
                 }
 
                 // Exit checks if the last overlap check has resulted in no movement
-                if (!hasMoved)
+                if (hasMoved)
                 {
-                    context.NextPosition = finalPosition;
-                    return;
+                    continue;
                 }
+
+                context.NextPosition = finalPosition;
+                return;
             }
         }
 
@@ -118,7 +119,7 @@ namespace Aetherborn.Entities.Common
             {
                 if (segment.Hit.collider)
                 {
-                    context.ContactHits.Add(new ContactHit()
+                    context.ContactHits.Add(new ContactHit
                     {
                         col = segment.Hit.collider,
                         point = segment.Hit.point,

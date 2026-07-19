@@ -1,5 +1,3 @@
-using UnityEngine;
-
 namespace Aetherborn.Entities.Common
 {
     /// <summary>
@@ -10,6 +8,6 @@ namespace Aetherborn.Entities.Common
         None,
         X,
         Y,
-        XY
+        XY,
     }
 }

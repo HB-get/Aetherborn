@@ -35,7 +35,7 @@ namespace Aetherborn.Core.Utilities
                 return false;
             }
 
-            return (Time.time - inputTime) <= BufferTime;
+            return Time.time - inputTime <= BufferTime;
         }
 
         /// <summary>

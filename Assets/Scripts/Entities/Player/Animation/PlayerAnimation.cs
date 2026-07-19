@@ -49,7 +49,7 @@ namespace Aetherborn.Entities.Player
                         1 => poseLibrary.Get(PlayerPoses.Walk2).pose,
                         2 => poseLibrary.Get(PlayerPoses.Walk3).pose,
                         3 => poseLibrary.Get(PlayerPoses.Walk4).pose,
-                        _ => throw new ArgumentOutOfRangeException()
+                        _ => throw new ArgumentOutOfRangeException(),
                     };
 
                     SetLayerTarget(0, clip, CurveLibrary.Instance.linear);
@@ -79,8 +79,9 @@ namespace Aetherborn.Entities.Player
 
         private void UpdateIdlePhase()
         {
-            float frequency = 3f;
-            var increment = Time.deltaTime * frequency;
+            const float frequency = 3f;
+            
+            float increment = Time.deltaTime * frequency;
 
             _locomotion.phase += increment;
             if (_locomotion.phase > 2)

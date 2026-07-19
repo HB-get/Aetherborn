@@ -5,7 +5,7 @@ namespace Aetherborn.Entities.Common
     /// </summary>
     public struct ActionIntent
     {
-        public static ActionIntent Default => new ActionIntent()
+        public static ActionIntent Default => new ()
         {
             attack = null,
             type = default,

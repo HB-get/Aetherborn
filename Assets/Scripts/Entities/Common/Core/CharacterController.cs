@@ -143,12 +143,9 @@ namespace Aetherborn.Entities.Common
             TInput input = InputProvider.Collect();
             BehaviourFrame frame = BehaviourController.Tick(Context, input);
             KinematicsController.Tick(Context, frame.motion);
-            
-            if (Actions != null)
-            {
-                Actions.Tick(Context, frame.action);
-            }
-            
+
+            Actions?.Tick(Context, frame.action);
+
             Contacts.ProcessContacts(Context);
 
             AnimationController?.Tick(Context, frame.animation);
@@ -159,10 +156,12 @@ namespace Aetherborn.Entities.Common
         
         private void Update()
         {
-            if (Context == null) return;
-            
-            float alpha = (Time.time - Time.fixedTime) / Time.fixedDeltaTime;
-            alpha = Mathf.Clamp01(alpha);
+            if (Context == null)
+            {
+                return;
+            }
+
+            //float alpha = Mathf.Clamp01(Time.time - Time.fixedTime) / Time.deltaTime;
             
             transform.SetPositionAndRotation(Context.NextPosition, Quaternion.Slerp(
                 transform.rotation, Context.NextRotation, 

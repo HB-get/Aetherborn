@@ -1,5 +1,3 @@
-using UnityEngine;
-
 namespace Aetherborn.Entities.Common
 {
     /// <summary>
@@ -8,7 +6,6 @@ namespace Aetherborn.Entities.Common
     public interface IInputProvider
     {
         public Impulse Impulse { get; set; }
-        
     }
 
     /// <summary>

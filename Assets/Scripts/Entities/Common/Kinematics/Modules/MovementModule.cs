@@ -176,7 +176,7 @@ namespace Aetherborn.Entities.Common
         {
             if (surfaceAngle > context.KConfig.slideAngle)
             {
-                return (context.IsGrounded && !gravityPass)
+                return context.IsGrounded && !gravityPass
                     ? Vector3.ProjectOnPlane(Vector3.ProjectOnPlane(remainingVelocity, context.Up),
                         Vector3.ProjectOnPlane(hitNormal, context.Up))
                     : Vector3.ProjectOnPlane(remainingVelocity, hitNormal);

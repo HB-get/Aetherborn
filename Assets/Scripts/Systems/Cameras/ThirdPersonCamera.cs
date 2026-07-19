@@ -11,7 +11,7 @@ namespace Aetherborn.Systems.Cameras
         LockedOn,
         Fixed,
         Follow,
-        Free
+        Free,
     }
     /// <summary>
     /// Main camera that follows the player
@@ -164,6 +164,8 @@ namespace Aetherborn.Systems.Cameras
                 case CameraModes.Free:
                     FreeMovementUpdate();
                     break;
+                default:
+                    throw new ArgumentOutOfRangeException();
             }
         }
 

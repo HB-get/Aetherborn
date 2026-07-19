@@ -52,7 +52,7 @@ namespace Aetherborn.Entities.Common
                 Vector3 downWallVector = Vector3.Cross(acrossWallVector, groundHit.normal);
                 if (Physics.Raycast(context.NextPosition - downWallVector * context.KConfig.tolerance, downWallVector,
                         out RaycastHit slopeBaseHit, Mathf.Infinity, GameLayers.EnvironmentMask) &&
-                    (slopeBaseHit.distance - context.KConfig.tolerance) < context.KConfig.groundClampLimit)
+                    slopeBaseHit.distance - context.KConfig.tolerance < context.KConfig.groundClampLimit)
                 {
                     context.Ground.SetGround(context, slopeBaseHit.collider,
                         Mathf.Max(context.KConfig.skinWidth, slopeBaseHit.distance - context.KConfig.tolerance),

@@ -1,6 +1,5 @@
 using Aetherborn.Entities.Common;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 namespace Aetherborn.Entities.Player
 {

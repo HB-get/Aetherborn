@@ -1,5 +1,3 @@
-using UnityEngine;
-
 namespace Aetherborn.Entities.Common
 {
     public enum LocomotionMode
@@ -7,6 +5,6 @@ namespace Aetherborn.Entities.Common
         Idle,
         Walk,
         Run,
-        Climb
+        Climb,
     }
 }

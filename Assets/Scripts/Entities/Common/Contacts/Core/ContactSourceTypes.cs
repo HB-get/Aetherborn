@@ -1,5 +1,3 @@
-using UnityEngine;
-
 namespace Aetherborn.Entities.Common
 {
     /// <summary>
@@ -14,7 +12,7 @@ namespace Aetherborn.Entities.Common
         EnemyAttack,
         Environment,
         Pushable,
-        Destructible
+        Destructible,
     }
 
 }

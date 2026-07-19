@@ -1,5 +1,3 @@
-using UnityEngine;
-
 namespace Aetherborn.Entities.Common
 {
     /// <summary>
@@ -12,6 +10,6 @@ namespace Aetherborn.Entities.Common
         Wall = 30,
         Ground = 40,
         Collision = 50,
-        Rotation = 60
+        Rotation = 60,
     }
 }

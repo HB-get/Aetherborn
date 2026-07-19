@@ -51,9 +51,9 @@ namespace Aetherborn.Entities.Player
         {
             frame.motion.gravity = context.JumpState switch
             {
-                (JumpState.Up) => context.KConfig.gravityJumpUp,
-                (JumpState.Apex) => context.KConfig.gravityJumpApex,
-                (JumpState.Down) => context.KConfig.gravityJumpDown,
+                JumpState.Up => context.KConfig.gravityJumpUp,
+                JumpState.Apex => context.KConfig.gravityJumpApex,
+                JumpState.Down => context.KConfig.gravityJumpDown,
                 _ => context.KConfig.gravityFall
             };
         }

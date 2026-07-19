@@ -1,5 +1,4 @@
 using System;
-using UnityEngine;
 using Aetherborn.Entities.Common;
 
 namespace Aetherborn.Entities.Player
@@ -12,12 +11,12 @@ namespace Aetherborn.Entities.Player
         public State ActiveChild { get; set; }
         public bool RequestExit { get; protected set; }
 
-        protected bool enteredThisFrame = false;
+        protected bool enteredThisFrame;
 
         /// <summary>
         /// Configure state with its place in the hierarchy
         /// </summary>
-        public void Configure(StateMachine sm, State parent, State defaultChild = null)
+        public void Configure(StateMachine sm, State parent, State defaultChild)
         {
             machine = sm ?? throw new ArgumentNullException(nameof(sm), "StateMachine cannot be null");
             
@@ -90,8 +89,8 @@ namespace Aetherborn.Entities.Player
         }
 
         // Locking
-        protected virtual ControlPriority LockedInterruptPriority { get; } = ControlPriority.None;
-        protected virtual ControlPriority DefaultInterruptPriority { get; } = ControlPriority.None;
+        protected virtual ControlPriority LockedInterruptPriority => ControlPriority.None;
+        protected virtual ControlPriority DefaultInterruptPriority => ControlPriority.None;
         private bool IsLocked { get; set; }
         public ControlPriority InterruptPriority => IsLocked ? LockedInterruptPriority : DefaultInterruptPriority;
 

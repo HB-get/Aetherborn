@@ -1,6 +1,3 @@
-using System.Collections.Generic;
-using UnityEngine;
-
 namespace Aetherborn.Entities.Props
 {
     /// <summary>

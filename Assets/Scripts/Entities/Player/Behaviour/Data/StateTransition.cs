@@ -10,6 +10,6 @@ namespace Aetherborn.Entities.Player
     {
         public State ToState { get; set; }
         public Func<IBehaviourContext, PlayerInput, State, bool> Condition { get; set; }
-        public int TransitionWeight { get; set; } = 0;
+        public int TransitionWeight { get; set; }
     }
 }

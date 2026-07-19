@@ -1,4 +1,3 @@
-using UnityEngine;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -13,7 +12,7 @@ namespace Aetherborn.Core.Services
     {
         private readonly Dictionary<Type, IService> _services = new();
         private readonly object _lock = new();
-        private bool _registrationPhaseCompleted = false;
+        private bool _registrationPhaseCompleted;
 
         /// <summary>
         /// Registers a singleton service
@@ -75,7 +74,7 @@ namespace Aetherborn.Core.Services
                 throw new InvalidOperationException($"Cannot retrieve {typeof(TService).Name}: Registration phase not completed");
             }
 
-            if (_services.TryGetValue(typeof(TService), out var service))
+            if (_services.TryGetValue(typeof(TService), out IService service))
             {
                 return (TService)service;
             }

@@ -1,5 +1,3 @@
-using UnityEngine;
-
 namespace Aetherborn.Entities.Common
 {
     /// <summary>
@@ -12,6 +10,6 @@ namespace Aetherborn.Entities.Common
         Up,
         Apex,
         Down,
-        Land
+        Land,
     }
 }

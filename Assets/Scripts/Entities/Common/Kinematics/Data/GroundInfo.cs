@@ -7,7 +7,7 @@ namespace Aetherborn.Entities.Common
     /// </summary>
     public struct GroundInfo
     {
-        public static GroundInfo Default => new GroundInfo(null, 0, Vector3.zero, Vector3.zero);
+        public static GroundInfo Default => new (null, 0, Vector3.zero, Vector3.zero);
 
         public Collider Collider { get; }
         public float Distance { get; }
@@ -22,13 +22,13 @@ namespace Aetherborn.Entities.Common
             ClampDirection = clampDirection;
         }
         
-        public void SetGround(IKinematicsContext context, Collider collider = default, float distance = default,
+        public void SetGround(IKinematicsContext context, Collider collider = null, float distance = 0f,
             Vector3 normal = default, Vector3 clampDirection = default)
         {
             if (!collider)
             {
                 context.IsGrounded = false;
-                context.Ground = GroundInfo.Default;
+                context.Ground = Default;
                 context.MovingPlatform = null;
             }
             else

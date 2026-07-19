@@ -71,7 +71,7 @@ namespace Aetherborn.Entities.Player
         /// </summary>
         private List<State> GetPathToState(State targetState)
         {
-            List<State> path = new List<State>();
+            List<State> path = new ();
             for (State s = targetState; s != Root && s != null; s = s.Parent)
             {
                 path.Add(s);
@@ -85,18 +85,13 @@ namespace Aetherborn.Entities.Player
         /// </summary>
         private bool CanTransition(State newState)
         {
-            if (newState == null)
+            if (newState != null)
             {
-                Debug.LogWarning("Cannot transition to null state");
-                return false;
+                return newState.InterruptPriority >= CurrentState.InterruptPriority;
             }
 
-            if (newState.InterruptPriority < CurrentState.InterruptPriority) 
-            {
-                return false;
-            }
-
-            return true;
+            Debug.LogWarning("Cannot transition to null state");
+            return false;
         }
 
         /// <summary>
@@ -104,7 +99,7 @@ namespace Aetherborn.Entities.Player
         /// </summary>
         private void ChangeState(State newState, IBehaviourContext context, PlayerInput input, ref BehaviourFrame frame)
         {
-            var lca = FindCommonAncestor(CurrentState, newState);
+            State lca = FindCommonAncestor(CurrentState, newState);
 
             // OnExit called leaf -> root
             while (_currentStateStack.Peek() != lca)

@@ -1,5 +1,3 @@
-using System.Collections.Generic;
-using UnityEngine;
 using Aetherborn.Entities.Common;
 
 namespace Aetherborn.Entities.Player

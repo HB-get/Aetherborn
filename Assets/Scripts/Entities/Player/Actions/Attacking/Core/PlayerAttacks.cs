@@ -1,6 +1,3 @@
-using UnityEngine;
-using Aetherborn.Entities.Common;
-
 namespace Aetherborn.Entities.Player
 {
     /// <summary>
@@ -8,6 +5,6 @@ namespace Aetherborn.Entities.Player
     /// </summary>
     public enum PlayerAttacks
     {
-        Normal,
+        Normal
     }
 }

@@ -5,7 +5,7 @@ namespace Aetherborn.Entities.Common
     /// </summary>
     public struct AnimationIntent
     {
-        public static AnimationIntent Default => new AnimationIntent()
+        public static AnimationIntent Default => new ()
         {
             locomotion = LocomotionMode.Idle,
             locomotionSpeed = 0,

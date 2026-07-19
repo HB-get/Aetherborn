@@ -1,6 +1,5 @@
 using Aetherborn.Core.Constants;
 using UnityEngine;
-using System;
 
 namespace Aetherborn.Entities.Common
 {
@@ -9,7 +8,7 @@ namespace Aetherborn.Entities.Common
     /// </summary>
     public class AttackMotionController
     {
-        private Collider[] _sweepResults = new Collider[10];
+        private readonly Collider[] _sweepResults = new Collider[10];
         private IAttack _currentAttack;
         private float _time;
 
@@ -88,14 +87,14 @@ namespace Aetherborn.Entities.Common
                     continue;
                 }
                 
-                context.ContactHits.Add(new ContactHit()
+                context.ContactHits.Add(new ContactHit
                 {
                     col = col,
                     point = Vector3.zero,
                     velocity = context.Forward.normalized,
                     normal = Vector3.zero,
                     type = ContactType.AttackEvent,
-                    attack = _currentAttack,
+                    attack = _currentAttack
                 });
             }
         }

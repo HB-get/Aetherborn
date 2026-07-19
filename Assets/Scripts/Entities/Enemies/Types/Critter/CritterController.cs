@@ -1,5 +1,4 @@
 using Aetherborn.Entities.Common;
-using UnityEngine;
 
 namespace Aetherborn.Entities.Enemies
 {

@@ -1,10 +1,9 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Aetherborn.Entities.Common
 {
-    using System.Collections.Generic;
-    using UnityEngine;
-
     /// <summary>
     /// Executes the effects of contacts for this frame
     /// </summary>
@@ -70,7 +69,9 @@ namespace Aetherborn.Entities.Common
                         other.ApplyEffects(hit, hit.attack.Effects);
                     }
                     break;
-                
+
+                default:
+                    throw new ArgumentOutOfRangeException();
             }
         }
 

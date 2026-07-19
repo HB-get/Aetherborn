@@ -1,4 +1,3 @@
-using UnityEngine;
 using Aetherborn.Entities.Common;
 
 namespace Aetherborn.Entities.Player
@@ -8,7 +7,7 @@ namespace Aetherborn.Entities.Player
     /// </summary>
     public class Attacking : State
     {
-        protected override ControlPriority LockedInterruptPriority { get; } = ControlPriority.Medium;
+        protected override ControlPriority LockedInterruptPriority => ControlPriority.Medium;
         protected override void OnEnter(IBehaviourContext context, PlayerInput input, ref BehaviourFrame frame)
         {
             frame.action.beginningAttack = true;

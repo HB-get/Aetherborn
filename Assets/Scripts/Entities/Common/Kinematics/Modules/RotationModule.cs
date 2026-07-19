@@ -42,7 +42,7 @@ namespace Aetherborn.Entities.Common
 
             Vector3 movement = Vector3.ProjectOnPlane(context.NextPosition - context.StartPosition, context.Up);
             float tilt = context.KConfig.maxAccelerationTilt * Mathf.Clamp01(
-                ((movement.magnitude - context.KConfig.minTiltSpeed) / context.KConfig.maxTiltSpeed));
+                (movement.magnitude - context.KConfig.minTiltSpeed) / context.KConfig.maxTiltSpeed);
             Quaternion accelerationTilt = Quaternion.AngleAxis(tilt, Vector3.Cross(context.Up, context.Forward));
             context.NextRotation = accelerationTilt * targetRotation;
         }

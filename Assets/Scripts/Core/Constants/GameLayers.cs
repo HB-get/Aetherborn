@@ -1,5 +1,3 @@
-using UnityEngine;
-
 namespace Aetherborn.Core.Constants
 {
     /// <summary>

@@ -22,7 +22,7 @@ namespace Aetherborn.Entities.Common
             overrideVelocity = Vector3.zero,
             overrideVelocityLerp = 0,
             maxAccel = 0,
-            maxDecel = 0
+            maxDecel = 0,
         };
 
         public bool ignoreCollisions;

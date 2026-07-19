@@ -12,7 +12,7 @@ namespace Aetherborn.Entities.Common
 
         public override void Apply(GameObject gameObject, ContactHit hit)
         {
-            if (gameObject.TryGetComponent<Health>(out var health))
+            if (gameObject.TryGetComponent(out Health health))
             {
                 health.TakeDamage(amount);
             }

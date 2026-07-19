@@ -9,7 +9,7 @@ namespace Aetherborn.Entities.Common
         public AnimationIntent animation;
         public ActionIntent action;
 
-        public static BehaviourFrame Default => new BehaviourFrame()
+        public static BehaviourFrame Default => new ()
         {
             motion = MotionIntent.Default,
             animation = AnimationIntent.Default,

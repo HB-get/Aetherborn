@@ -49,8 +49,8 @@ namespace Aetherborn.Entities.Common
         public float LedgeHeightDelta { get; set; }
 
         // --- Motion / collisions ---
-        public List<MotionSegment> MotionPath { get; } = new List<MotionSegment>();
-        public List<ContactHit> ContactHits { get; } = new List<ContactHit>();
+        public List<MotionSegment> MotionPath { get; } = new ();
+        public List<ContactHit> ContactHits { get; } = new ();
 
         // --- Config ---
         public CharacterConfig CConfig { get; }

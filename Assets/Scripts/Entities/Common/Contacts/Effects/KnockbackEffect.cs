@@ -22,7 +22,7 @@ namespace Aetherborn.Entities.Common
 
         public override void Apply(GameObject gameObject, ContactHit hit)
         {
-            if (!gameObject.TryGetComponent<IInputProvider>(out IInputProvider inputProvider))
+            if (!gameObject.TryGetComponent(out IInputProvider inputProvider))
             {
                 return;
             }

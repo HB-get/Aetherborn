@@ -1,5 +1,3 @@
-using Aetherborn.Systems.Animation;
-
 namespace Aetherborn.Entities.Common
 {
     /// <summary>

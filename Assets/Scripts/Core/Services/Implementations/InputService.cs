@@ -53,7 +53,7 @@ namespace Aetherborn.Core.Services
         /// </summary>
         public void EnableChannel<T>(T channel)
         {
-            if (_channelMap.TryGetValue(typeof(T), out var map))
+            if (_channelMap.TryGetValue(typeof(T), out InputActionMap map))
             {
                 map.Enable();
             }
@@ -69,7 +69,7 @@ namespace Aetherborn.Core.Services
         /// </summary>
         public void DisableChannel<T>(T channel)
         {
-            if (_channelMap.TryGetValue(typeof(T), out var map))
+            if (_channelMap.TryGetValue(typeof(T), out InputActionMap map))
             {
                 map.Disable();
             }
@@ -87,7 +87,7 @@ namespace Aetherborn.Core.Services
         /// <summary>
         /// Enable the default gameplay action maps (player, camera, game).
         /// </summary>
-        public void EnableGameplayControls()
+        private void EnableGameplayControls()
         {
             _input.Player.Enable();
             _input.Camera.Enable();
