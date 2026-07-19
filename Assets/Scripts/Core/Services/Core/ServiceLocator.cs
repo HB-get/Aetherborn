@@ -54,7 +54,7 @@ namespace Aetherborn.Core.Services
 
             lock (_lock)
             {
-                foreach (var key in _services.Keys.ToList())
+                foreach (Type key in _services.Keys.ToList())
                 {
                     if (_services[key] == service)
                     {
@@ -80,9 +80,9 @@ namespace Aetherborn.Core.Services
                 return (TService)service;
             }
 
-            var allRegisteredServices = string.Join(", ", _services.Keys.Select(t => t.Name));
-            var errorMessage = $"Service of type {typeof(TService).Name} has not been registered. " +
-                              $"Available services: [{allRegisteredServices}]";
+            string allRegisteredServices = string.Join(", ", _services.Keys.Select(t => t.Name));
+            string errorMessage = $"Service of type {typeof(TService).Name} has not been registered. " +
+                                  $"Available services: [{allRegisteredServices}]";
 
             throw new InvalidOperationException(errorMessage);
         }

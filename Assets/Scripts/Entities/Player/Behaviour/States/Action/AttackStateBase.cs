@@ -8,9 +8,9 @@ namespace Aetherborn.Entities.Player
     /// </summary>
     public class AttackStateBase : State
     {
-        protected float AttackTime;
+        protected float attackTime;
 
-        protected IAttack Attack;
+        protected IAttack attack;
 
         protected override void OnEnter(IBehaviourContext context, PlayerInput input, ref BehaviourFrame frame)
         {
@@ -29,14 +29,14 @@ namespace Aetherborn.Entities.Player
 
         protected override bool Windup()
         {
-            WindupTimer += Time.deltaTime;
-            return WindupTimer > Attack.WindupTime;
+            windupTimer += Time.deltaTime;
+            return windupTimer > attack.WindupTime;
         }
 
         protected override bool Recover()
         {
-            RecoverTimer += Time.deltaTime;
-            return RecoverTimer > Attack.RecoverTime;
+            recoverTimer += Time.deltaTime;
+            return recoverTimer > attack.RecoverTime;
         }
     }
 }

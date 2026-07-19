@@ -12,9 +12,9 @@ namespace Aetherborn.Entities.Player
 
         protected override void OnEnter(IBehaviourContext context, PlayerInput input, ref BehaviourFrame frame)
         {
-            AttackTime = 0f;
-
-            Attack = AttackRegistry<PlayerAttacks>.GetAttack(PlayerAttacks.Normal);
+            attackTime = 0f;
+            
+            attack = AttackRegistry<PlayerAttacks>.GetAttack(PlayerAttacks.Normal);
         }
 
         protected override void OnExit(IBehaviourContext context, PlayerInput input, ref BehaviourFrame frame)
@@ -26,7 +26,7 @@ namespace Aetherborn.Entities.Player
         {
             if (!Windup())
             {
-                //frame.Animation.
+                //frame.AnimationController.
                 // Wind up animation
                 return;
             }
@@ -37,14 +37,14 @@ namespace Aetherborn.Entities.Player
                 return;
             }
 
-            AttackTime += Time.deltaTime;
-            if (Attack == null || AttackTime >= Attack.Duration)
+            attackTime += Time.deltaTime;
+            if (attack == null || attackTime >= attack.Duration)
             {
                 RequestExit = true;
                 return;
             }
-
-            frame.Action.Attack = Attack;
+            
+            frame.action.attack = attack;
 
             // Attack animation
         }

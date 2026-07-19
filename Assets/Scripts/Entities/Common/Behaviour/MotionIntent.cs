@@ -7,37 +7,37 @@ namespace Aetherborn.Entities.Common
     /// </summary>
     public struct MotionIntent
     {
-        public static MotionIntent Default => new MotionIntent()
+        public static MotionIntent Default => new ()
         {
-            IgnoreCollisions = false,
-            IgnoreContacts = false,
-            IgnoreGravity = false,
-            IgnoreRotation = false,
+            ignoreCollisions = false,
+            ignoreContacts = false,
+            ignoreGravity = false,
+            ignoreRotation = false,
             
-            Gravity = 0,
-            VerticalImpulse = 0,
-            TargetHorizontal = Vector3.zero,
-            TargetRotation = Vector3.zero,
+            gravity = 0,
+            verticalImpulse = 0,
+            targetHorizontal = Vector3.zero,
+            targetRotation = Vector3.zero,
 
-            OverrideVelocity = Vector3.zero,
-            OverrideVelocityLerp = 0,
-            MaxAccel = 0,
-            MaxDecel = 0
+            overrideVelocity = Vector3.zero,
+            overrideVelocityLerp = 0,
+            maxAccel = 0,
+            maxDecel = 0
         };
 
-        public bool IgnoreCollisions;
-        public bool IgnoreContacts;
-        public bool IgnoreGravity;
-        public bool IgnoreRotation;
+        public bool ignoreCollisions;
+        public bool ignoreContacts;
+        public bool ignoreGravity;
+        public bool ignoreRotation;
 
-        public float Gravity;
-        public float VerticalImpulse;
-        public Vector3 TargetHorizontal;
-        public Vector3 TargetRotation;
+        public float gravity;
+        public float verticalImpulse;
+        public Vector3 targetHorizontal;
+        public Vector3 targetRotation;
 
-        public float MaxAccel;
-        public float MaxDecel;
-        public Vector3 OverrideVelocity;
-        public float OverrideVelocityLerp;
+        public float maxAccel;
+        public float maxDecel;
+        public Vector3 overrideVelocity;
+        public float overrideVelocityLerp;
     }
 }

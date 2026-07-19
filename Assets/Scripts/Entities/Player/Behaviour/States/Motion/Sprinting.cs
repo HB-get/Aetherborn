@@ -21,10 +21,10 @@ namespace Aetherborn.Entities.Player
 
         protected override void OnUpdate(IBehaviourContext context, PlayerInput input, ref BehaviourFrame frame)
         {
-            frame.Motion.TargetHorizontal *= context.CConfig.MaxSprintSpeed;
-            frame.Motion.MaxAccel = context.CConfig.SprintAccel;
+            frame.motion.targetHorizontal *= context.CConfig.maxSprintSpeed;
+            frame.motion.maxAccel = context.CConfig.sprintAccel;
 
-            frame.Animation.LocomotionSpeed = context.CConfig.MaxSprintSpeed;
+            frame.animation.locomotionSpeed = context.CConfig.maxSprintSpeed;
         }
     }
 }

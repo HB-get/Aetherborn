@@ -11,7 +11,7 @@ namespace Aetherborn.Entities.Player
     {
         protected override void OnEnter(IBehaviourContext context, PlayerInput input, ref BehaviourFrame frame)
         {
-            EnteredThisFrame = true;
+            enteredThisFrame = true;
         }
 
         protected override void OnExit(IBehaviourContext context, PlayerInput input, ref BehaviourFrame frame)
@@ -21,9 +21,9 @@ namespace Aetherborn.Entities.Player
 
         protected override void OnUpdate(IBehaviourContext context, PlayerInput input, ref BehaviourFrame frame)
         {
-            if (input.InteractTrigger && !EnteredThisFrame)
+            if (input.interactTrigger && !enteredThisFrame)
             {
-                frame.Action.Type = ActionType.InteractionRequest;
+                frame.action.type = ActionType.InteractionRequest;
             }
         }
     }

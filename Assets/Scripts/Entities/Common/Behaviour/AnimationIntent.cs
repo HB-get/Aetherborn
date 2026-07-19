@@ -1,6 +1,3 @@
-using System.Collections.Generic;
-using UnityEngine;
-
 namespace Aetherborn.Entities.Common
 {
     /// <summary>
@@ -10,21 +7,21 @@ namespace Aetherborn.Entities.Common
     {
         public static AnimationIntent Default => new AnimationIntent()
         {
-            Locomotion = LocomotionMode.Idle,
-            LocomotionSpeed = 0,
-            Urgency = 0,
+            locomotion = LocomotionMode.Idle,
+            locomotionSpeed = 0,
+            urgency = 0,
 
-            UpperBodyLocked = false,
-            AllowStepping = false,
+            upperBodyLocked = false,
+            allowStepping = false,
         };
 
-        public LocomotionMode Locomotion;
-        public float LocomotionSpeed;
-        public float Urgency;
+        public LocomotionMode locomotion;
+        public float locomotionSpeed;
+        public float urgency;
 
         
 
-        public bool UpperBodyLocked;
-        public bool AllowStepping;
+        public bool upperBodyLocked;
+        public bool allowStepping;
     }
 }

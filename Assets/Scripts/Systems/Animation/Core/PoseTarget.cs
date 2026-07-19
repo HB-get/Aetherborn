@@ -7,11 +7,11 @@ namespace Aetherborn.Systems.Animation
     /// </summary>
     public struct PoseTarget
     {
-        public AnimationClip Target;
-        public AnimationCurve Curve;
+        public AnimationClip target;
+        public AnimationCurve curve;
         public float T { get; set; }
-        public bool Active;
+        public bool active;
 
-        public float Weight => Curve.Evaluate(T);
+        public float Weight => curve.Evaluate(T);
     }
 }

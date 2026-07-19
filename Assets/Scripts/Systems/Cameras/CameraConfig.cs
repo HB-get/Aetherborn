@@ -8,19 +8,19 @@ namespace Aetherborn.Systems.Cameras
     [CreateAssetMenu(fileName = "CameraConfig", menuName = "Config/CameraConfig", order = 0)]
     public class CameraConfig : ScriptableObject
     {
-        public float ZoomSpeed = 120f;
-        public float MinZoom = 4f;
-        public float MaxZoom = 10f;
-        public float MovementSpeedV = 8f;
-        public float MovementSpeedH = 20f;
-        public float MinHeight = 0f;
-        public float MaxHeight = 10f;
-        public float FollowClearRotationAdjustment = 2f;
-        public float ObstructionCheckRadius = 2f;
-        public float ObstructionCheckStartDistance = 2f;
-        public float CollisionRadius = 1f;
-        public int MaxCollisionDepth = 2;
-        public float FreeSmoothTime = 0.2f;
-        public float FollowSmoothTime = 0.5f;
+        public float zoomSpeed = 120f;
+        public float minZoom = 4f;
+        public float maxZoom = 10f;
+        public float movementSpeedV = 8f;
+        public float movementSpeedH = 20f;
+        public float minHeight = 0f;
+        public float maxHeight = 10f;
+        public float followClearRotationAdjustment = 2f;
+        public float obstructionCheckRadius = 2f;
+        public float obstructionCheckStartDistance = 2f;
+        public float collisionRadius = 1f;
+        public int maxCollisionDepth = 2;
+        public float freeSmoothTime = 0.2f;
+        public float followSmoothTime = 0.5f;
     }
 }

@@ -10,6 +10,6 @@ namespace Aetherborn.Entities.Enemies
     public struct EnemyInput : IInput
     {
         public Impulse Impulse { get; set; }
-        public Vector3 PlayerLocation;
+        public Vector3 playerLocation;
     }
 }

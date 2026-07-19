@@ -9,29 +9,22 @@ namespace Aetherborn.Entities.Common
     /// </summary>
     public abstract class Attack<TAttack> : ScriptableObject, IAttack where TAttack : Enum
     {
-        [SerializeField] public TAttack AttackKey;
+        public TAttack attackKey;
 
         public int InstanceId { get; set; }
 
-        public float WindupTime => _windupTime;
-        [SerializeField] private float _windupTime;
+        [field: SerializeField] public float WindupTime { get; private set; }
 
-        public float RecoverTime => _recoverTime;
-        [SerializeField] private float _recoverTime;
+        [field: SerializeField] public float RecoverTime { get; private set; }
 
-        public float Duration => _duration;
-        [SerializeField] private float _duration;
+        [field: SerializeField] public float Duration { get; private set; }
 
-        public float Force => _force;
-        [SerializeField] private float _force;
+        [field: SerializeField] public AnimationCurve MotionCurve { get; private set; }
 
-        public AnimationCurve MotionCurve { get => _motionCurve; set { _motionCurve = value; } }
-        [SerializeField] private AnimationCurve _motionCurve;
-
-        public List<ContactEffect> Effects => _effects;
-        [SerializeField] private List<ContactEffect> _effects;
-
+        [field: SerializeField] public List<ContactEffect> Effects { get; private set; }
+        
         public abstract Vector3 GetWeaponLocalOffset(float t);
+        
         public abstract Quaternion GetWeaponLocalRotation(float t);
 
         public abstract Vector3 GetHitboxSize(float t);

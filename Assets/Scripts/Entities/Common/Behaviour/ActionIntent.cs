@@ -1,5 +1,3 @@
-using UnityEngine;
-
 namespace Aetherborn.Entities.Common
 {
     /// <summary>
@@ -9,13 +7,13 @@ namespace Aetherborn.Entities.Common
     {
         public static ActionIntent Default => new ActionIntent()
         {
-            Attack = default,
-            Type = default,
+            attack = null,
+            type = default,
         };
 
-        public ActionType Type;
+        public ActionType type;
 
-        public IAttack Attack;
-        public bool BeginningAttack;
+        public IAttack attack;
+        public bool beginningAttack;
     }
 }

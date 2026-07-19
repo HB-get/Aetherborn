@@ -12,10 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8c2255e4ebda80947af42669c8877e14, type: 3}
   m_Name: Attack1
   m_EditorClassIdentifier: 
-  AttackKey: 0
-  _duration: 0.4
-  _force: 8
-  _motionCurve:
+  attackKey: 0
+  <WindupTime>k__BackingField: 0
+  <RecoverTime>k__BackingField: 0
+  <Duration>k__BackingField: 0.5
+  <MotionCurve>k__BackingField:
     serializedVersion: 2
     m_Curve:
     - serializedVersion: 3
@@ -39,6 +40,6 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  _effects:
+  <Effects>k__BackingField:
   - {fileID: 11400000, guid: e87e3a2b9028b9f43837ea4c6565a102, type: 2}
   - {fileID: 11400000, guid: 9f26b8777b468c94cbc0b6fcd2c02909, type: 2}

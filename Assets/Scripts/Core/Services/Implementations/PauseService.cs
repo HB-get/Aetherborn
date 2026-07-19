@@ -10,26 +10,25 @@ namespace Aetherborn.Core.Services
     public sealed class PauseService : IService
     {
         private InputService.GameInputChannel _gameChannel;
-        private InputService.UIInputChannel _UIChannel;
+        private InputService.UIInputChannel _uiChannel;
 
         public bool IsPaused { get; private set; }
 
         public event Action<bool> PauseChanged = delegate { };
 
-
         public void Configure(InputService inputService)
         {
             _gameChannel = inputService.Game;
-            _UIChannel = inputService.UI;
+            _uiChannel = inputService.UI;
 
             _gameChannel.Pause += Toggle;
-            _UIChannel.Pause += Toggle;
+            _uiChannel.Pause += Toggle;
         }
 
         /// <summary>
         /// Set whether the game is currently paused or not
         /// </summary>
-        public void SetPaused(bool paused)
+        private void SetPaused(bool paused)
         {
             if (IsPaused == paused)
             {
@@ -45,6 +44,6 @@ namespace Aetherborn.Core.Services
         /// <summary>
         /// Toggle the current paused status (true -> false or false -> true)
         /// </summary>
-        public void Toggle() => SetPaused(!IsPaused);
+        private void Toggle() => SetPaused(!IsPaused);
     }
 }

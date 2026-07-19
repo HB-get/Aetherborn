@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 using Aetherborn.Entities.Common;
 using Aetherborn.Systems.Animation;
 
@@ -9,7 +10,7 @@ namespace Aetherborn.Entities.Player
     /// </summary>
     public class PlayerAnimation : CharacterAnimationController<PlayerPoses>, ICharacterAnimationController
     {
-        protected LocomotionState Locomotion;
+        private LocomotionState _locomotion;
 
         public PlayerAnimation(Animator animator, PoseLibrary<PlayerPoses> poseLibrary) 
             : base(animator, poseLibrary) { }
@@ -21,156 +22,160 @@ namespace Aetherborn.Entities.Player
             SolveAttack(context, intent);
             //Debug.Log($"{Layers[0].Current} -> {Layers[0].Target}");
         }
-        void SolveLocomotion(IAnimationContext context, AnimationIntent intent)
+        
+        private void SolveLocomotion(IAnimationContext context, AnimationIntent intent)
         {
             UpdateLocomotionType(intent);
 
-            if (Locomotion.LocomotionType == LocomotionType.Idle)
+            switch (_locomotion.locomotionType)
             {
-                UpdateIdlePhase();
-                var clip = (int)Locomotion.Phase == 0 ?
-                    PoseLibrary.Get(PlayerPoses.Idle).Pose :
-                    PoseLibrary.Get(PlayerPoses.Idle2).Pose;
-
-                SetLayerTarget(0, clip, CurveLibrary.Instance.linear);
-            }
-            else if (Locomotion.LocomotionType == LocomotionType.Walk)
-            {
-                UpdateStridePhase(context.HVelocity.magnitude, context.IsGrounded, intent.LocomotionSpeed);
-                AnimationClip clip;
-
-                clip = (int)Locomotion.Phase switch
+                case LocomotionType.Idle:
                 {
-                    0 => PoseLibrary.Get(PlayerPoses.Walk1).Pose,
-                    1 => PoseLibrary.Get(PlayerPoses.Walk2).Pose,
-                    2 => PoseLibrary.Get(PlayerPoses.Walk3).Pose,
-                    3 => PoseLibrary.Get(PlayerPoses.Walk4).Pose,
-                };
+                    UpdateIdlePhase();
+                    AnimationClip clip = (int)_locomotion.phase == 0 ?
+                        poseLibrary.Get(PlayerPoses.Idle).pose :
+                        poseLibrary.Get(PlayerPoses.Idle2).pose;
 
-                SetLayerTarget(0, clip, CurveLibrary.Instance.linear);
+                    SetLayerTarget(0, clip, CurveLibrary.Instance.linear);
+                    break;
+                }
+                case LocomotionType.Walk:
+                {
+                    UpdateStridePhase(context.HVelocity.magnitude, context.IsGrounded, intent.locomotionSpeed);
+
+                    AnimationClip clip = (int)_locomotion.phase switch
+                    {
+                        0 => poseLibrary.Get(PlayerPoses.Walk1).pose,
+                        1 => poseLibrary.Get(PlayerPoses.Walk2).pose,
+                        2 => poseLibrary.Get(PlayerPoses.Walk3).pose,
+                        3 => poseLibrary.Get(PlayerPoses.Walk4).pose,
+                        _ => throw new ArgumentOutOfRangeException()
+                    };
+
+                    SetLayerTarget(0, clip, CurveLibrary.Instance.linear);
+                    break;
+                }
+                case LocomotionType.Air:
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException();
             }
         }
 
-            void UpdateLocomotionType(AnimationIntent intent)
+        private void UpdateLocomotionType(AnimationIntent intent)
+        {
+            _locomotion.speed = intent.locomotionSpeed;
+
+            LocomotionType newType = _locomotion.speed == 0 ? LocomotionType.Idle : LocomotionType.Walk;
+
+            if (_locomotion.locomotionType == newType)
             {
-                Locomotion.Speed = intent.LocomotionSpeed;
-                LocomotionType newType;
-
-                if (Locomotion.Speed == 0)
-                {
-                    newType = LocomotionType.Idle;
-                }
-                else
-                {
-                    newType = LocomotionType.Walk;
-                }
-
-                if (Locomotion.LocomotionType != newType)
-                {
-                    Locomotion.LocomotionType = newType;
-                    Locomotion.Phase = 0;
-                }
+                return;
             }
 
-            void UpdateIdlePhase()
+            _locomotion.locomotionType = newType;
+            _locomotion.phase = 0;
+        }
+
+        private void UpdateIdlePhase()
+        {
+            float frequency = 3f;
+            var increment = Time.deltaTime * frequency;
+
+            _locomotion.phase += increment;
+            if (_locomotion.phase > 2)
             {
-                float frequency = 3f;
-                var increment = Time.deltaTime * frequency;
-
-                Locomotion.Phase += increment;
-                if (Locomotion.Phase > 2)
-                {
-                    Locomotion.Phase -= 2;
-                }
-
-                UpdateT(0, increment);
+                _locomotion.phase -= 2;
             }
 
-            void UpdateStridePhase(float speed, bool grounded, float maxRunSpeed)
+            UpdateT(0, increment);
+        }
+
+        private void UpdateStridePhase(float speed, bool grounded, float maxRunSpeed)
+        {
+            float frequency = Mathf.Lerp(2f, 4f, speed / maxRunSpeed);
+            float increment = Time.deltaTime * frequency;
+
+            _locomotion.phase += increment;
+            if (_locomotion.phase > 4)
             {
-                var frequency = Mathf.Lerp(2f, 4f, speed / maxRunSpeed);
-                var increment = Time.deltaTime * frequency;
-
-                Locomotion.Phase += increment;
-                if (Locomotion.Phase > 4)
-                {
-                    Locomotion.Phase -= 4;
-                }
-
-                UpdateT(0, increment);
+                _locomotion.phase -= 4;
             }
 
+            UpdateT(0, increment);
+        }
 
-            void SolveJump(IAnimationContext context, AnimationIntent intent)
+
+        private void SolveJump(IAnimationContext context, AnimationIntent intent)
+        {
+            /*
+            AnimationClip target = null;
+
+            switch (intent.JumpState)
             {
-                /*
-                AnimationClip target = null;
-
-                switch (intent.JumpState)
-                {
-                    case JumpState.Start:
-                        target = PoseLibrary.Get(PlayerPoses.JumpStart);
-                        break;
-                    case JumpState.Up:
-                        target = PoseLibrary.Get(PlayerPoses.JumpUp);
-                        break;
-                    case JumpState.Apex:
-                        target = PoseLibrary.Get(PlayerPoses.JumpApex);
-                        break;
-                    case JumpState.Down:
-                        target = PoseLibrary.Get(PlayerPoses.JumpLand);
-                        break;
-                    case JumpState.Down:
-                        target = PoseLibrary.Get(PlayerPoses.JumpLand);
-                        break;
-                }
-
-                if (target == null)
-                {
-                    Layers[1].Active = false;
-                    return;
-                }
-
-                SetLayerTarget(
-                    layer: 1,
-                    target: target,
-                    blendSpeed: 8f,
-                    applyFootIK: false
-                );
-                */
+                case JumpState.Start:
+                    target = PoseLibrary.Get(PlayerPoses.JumpStart);
+                    break;
+                case JumpState.Up:
+                    target = PoseLibrary.Get(PlayerPoses.JumpUp);
+                    break;
+                case JumpState.Apex:
+                    target = PoseLibrary.Get(PlayerPoses.JumpApex);
+                    break;
+                case JumpState.Down:
+                    target = PoseLibrary.Get(PlayerPoses.JumpLand);
+                    break;
+                case JumpState.Down:
+                    target = PoseLibrary.Get(PlayerPoses.JumpLand);
+                    break;
             }
 
-
-            void SolveAttack(IAnimationContext context, AnimationIntent intent)
+            if (target == null)
             {
-                /*
-                if (intent.AttackPhase == AttackPhase.None)
-                {
-                    Layers[2].Active = false;
-                    return;
-                }
-
-                AnimationClip target = intent.AttackPhase switch
-                {
-                    AttackPhase.Windup => PoseLibrary.Get(PlayerPoses.AttackWindup),
-                    AttackPhase.Strike => PoseLibrary.Get(PlayerPoses.AttackStrike),
-                    AttackPhase.Recover => PoseLibrary.Get(PlayerPoses.AttackRecover),
-                    _ => null
-                };
-
-                if (target == null)
-                    return;
-
-                SetLayerTarget(
-                    layer: 2,
-                    target: target,
-                    blendSpeed: 10f,
-                    applyFootIK: false
-                );
-                */
+                Layers[1].Active = false;
+                return;
             }
 
-        void UpdateAttackIK(IAnimationContext context)
+            SetLayerTarget(
+                layer: 1,
+                target: target,
+                blendSpeed: 8f,
+                applyFootIK: false
+            );
+            */
+        }
+
+
+        private void SolveAttack(IAnimationContext context, AnimationIntent intent)
+        {
+            /*
+            if (intent.AttackPhase == AttackPhase.None)
+            {
+                Layers[2].Active = false;
+                return;
+            }
+
+            AnimationClip target = intent.AttackPhase switch
+            {
+                AttackPhase.Windup => PoseLibrary.Get(PlayerPoses.AttackWindup),
+                AttackPhase.Strike => PoseLibrary.Get(PlayerPoses.AttackStrike),
+                AttackPhase.Recover => PoseLibrary.Get(PlayerPoses.AttackRecover),
+                _ => null
+            };
+
+            if (target == null)
+                return;
+
+            SetLayerTarget(
+                layer: 2,
+                target: target,
+                blendSpeed: 10f,
+                applyFootIK: false
+            );
+            */
+        }
+
+        private void UpdateAttackIK(IAnimationContext context)
         {
             /*
             if (attack == null)

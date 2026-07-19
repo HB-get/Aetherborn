@@ -8,25 +8,27 @@ namespace Aetherborn.Entities.Common
     [CreateAssetMenu(fileName = "Knockback", menuName = "Contact Effects/Knockback", order = 0)]
     public class KnockbackEffect : ContactEffect
     {
-        [SerializeField] private float _power;
-        [SerializeField] private float _duration;
-        [SerializeField] private Vector3 _direction;
-        [SerializeField] private float _cooldown;
+        [SerializeField] private float power;
+        [SerializeField] private float duration;
+        [SerializeField] private Vector3 direction;
+        [SerializeField] private float cooldown;
 
         public KnockbackEffect(float power, float duration, Vector3 direction)
         {
-            _power = power;
-            _duration = duration;
-            _direction = direction;
+            this.power = power;
+            this.duration = duration;
+            this.direction = direction;
         }
 
         public override void Apply(GameObject gameObject, ContactHit hit)
         {
-            if (gameObject.TryGetComponent<IInputProvider>(out var inputProvider))
+            if (!gameObject.TryGetComponent<IInputProvider>(out IInputProvider inputProvider))
             {
-                var dir = _direction == Vector3.zero ? hit.Normal : _direction;
-                inputProvider.Impulse = new Impulse(_power, dir, _duration);
+                return;
             }
+
+            Vector3 dir = direction == Vector3.zero ? hit.normal : direction;
+            inputProvider.Impulse = new Impulse(power, dir, duration);
         }
     }
 }

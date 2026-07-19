@@ -11,7 +11,7 @@ namespace Aetherborn.Entities.Player
         protected override ControlPriority LockedInterruptPriority { get; } = ControlPriority.Medium;
         protected override void OnEnter(IBehaviourContext context, PlayerInput input, ref BehaviourFrame frame)
         {
-            frame.Action.BeginningAttack = true;
+            frame.action.beginningAttack = true;
             LockState();
         }
 
@@ -22,7 +22,7 @@ namespace Aetherborn.Entities.Player
 
         protected override void OnUpdate(IBehaviourContext context, PlayerInput input, ref BehaviourFrame frame)
         {
-            frame.Action.Type = ActionType.Attack;
+            frame.action.type = ActionType.Attack;
         }
     }
 }

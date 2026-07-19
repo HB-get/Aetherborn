@@ -5,11 +5,11 @@ using UnityEngine;
 namespace Aetherborn.Entities.Common
 {
     /// <summary>
-    /// Kinematics module to determine velocity and perform a collide and slide sweep to find the new position
+    /// KinematicsController module to determine velocity and perform a collide and slide sweep to find the new position
     /// </summary>
     public class MovementModule : IKinematicsModule
     {
-        public ModulePriority Priority { get; } = ModulePriority.Movement;
+        public ModulePriority Priority => ModulePriority.Movement;
 
         public bool ShouldExecute(IKinematicsContext context, MotionIntent motion)
         {
@@ -22,10 +22,10 @@ namespace Aetherborn.Entities.Common
 
             UpdateForwardDirection(context);
 
-            if (motion.IgnoreCollisions)
+            if (motion.ignoreCollisions)
             {
                 context.NextPosition = context.StartPosition + context.FrameVelocity;
-                context.MotionPath.Add(new(context.StartPosition, context.NextPosition, default));
+                context.MotionPath.Add(new MotionSegment(context.StartPosition, context.NextPosition, default));
                 return;
             }
             
@@ -52,26 +52,26 @@ namespace Aetherborn.Entities.Common
         /// </summary>
         private void SetVelocity(IKinematicsContext context, MotionIntent motion)
         {
-            Vector3 velocityDelta = motion.TargetHorizontal - context.HVelocity;
-            var maxDelta = motion.TargetHorizontal.sqrMagnitude >= context.HVelocity.sqrMagnitude
-                ? motion.MaxAccel : motion.MaxDecel;
+            Vector3 velocityDelta = motion.targetHorizontal - context.HVelocity;
+            float maxDelta = motion.targetHorizontal.sqrMagnitude >= context.HVelocity.sqrMagnitude
+                ? motion.maxAccel : motion.maxDecel;
 
             Vector3 acceleration = Vector3.ClampMagnitude(velocityDelta, maxDelta);
             
-            context.HVelocity = context.HVelocity + acceleration;
+            context.HVelocity += acceleration;
 
             // Apply vertical impulse
-            if (motion.VerticalImpulse != 0)
+            if (motion.verticalImpulse != 0)
             {
-                context.VVelocity += context.Up * motion.VerticalImpulse;
+                context.VVelocity += context.Up * motion.verticalImpulse;
             }
-            else if (!motion.IgnoreGravity)
+            else if (!motion.ignoreGravity)
             {
                 context.VVelocity = ApplyGravity(context, motion);
             }
             
-            context.FrameVelocity = Vector3.Lerp(context.Velocity, motion.OverrideVelocity, 
-                motion.OverrideVelocityLerp) * Time.deltaTime;
+            context.FrameVelocity = Vector3.Lerp(context.Velocity, motion.overrideVelocity, 
+                motion.overrideVelocityLerp) * Time.deltaTime;
 
         }
 
@@ -85,11 +85,11 @@ namespace Aetherborn.Entities.Common
                 return Vector3.zero;
             }
 
-            var newVVelocity = context.VVelocity - context.Up * motion.Gravity;
+            Vector3 newVVelocity = context.VVelocity - context.Up * motion.gravity;
             
-            if (newVVelocity.magnitude > context.KConfig.MaxFallSpeed)
+            if (newVVelocity.magnitude > context.KConfig.maxFallSpeed)
             {
-                newVVelocity = -context.Up * context.KConfig.MaxFallSpeed;
+                newVVelocity = -context.Up * context.KConfig.maxFallSpeed;
             }
 
             return newVVelocity;
@@ -111,25 +111,25 @@ namespace Aetherborn.Entities.Common
         /// <summary>
         /// Takes a velocity and updates context with a list of points hit through "Collide and Slide" 
         /// </summary>
-        Vector3 EvaluateMovement(IKinematicsContext context,
+        private Vector3 EvaluateMovement(IKinematicsContext context,
             Vector3 position, Vector3 currentVelocity, bool gravityPass, int depth = 0)
         {
-            if (depth == context.KConfig.MaxDepenetrationRecursions)
+            if (depth == context.KConfig.maxDepenetrationRecursions)
             {
                 return Vector3.zero;
             }
 
-            float dist = currentVelocity.magnitude + context.KConfig.SkinWidth;
+            float dist = currentVelocity.magnitude + context.KConfig.skinWidth;
 
-            Vector3 point1 = position + context.Up * context.CConfig.Radius;
-            Vector3 point2 = position + context.Up * (context.CConfig.Height - context.CConfig.Radius);
-            if (Physics.CapsuleCast(point1, point2, context.CConfig.Radius, currentVelocity.normalized,
+            Vector3 point1 = position + context.Up * context.CConfig.radius;
+            Vector3 point2 = position + context.Up * (context.CConfig.height - context.CConfig.radius);
+            if (Physics.CapsuleCast(point1, point2, context.CConfig.radius, currentVelocity.normalized,
                     out RaycastHit hit, dist, GameLayers.PenetrationMask))
             {
-                Vector3 toSurface = currentVelocity.normalized * (hit.distance - context.KConfig.SkinWidth);
+                Vector3 toSurface = currentVelocity.normalized * (hit.distance - context.KConfig.skinWidth);
 
                 // If entity is within skinWidth of the surface it's hitting, treat it as touching
-                if (toSurface.magnitude <= context.KConfig.SkinWidth)
+                if (toSurface.magnitude <= context.KConfig.skinWidth)
                 {
                     toSurface = Vector3.zero;
                 }
@@ -145,7 +145,7 @@ namespace Aetherborn.Entities.Common
                 float surfaceAngle = Vector3.Angle(context.Up, hit.normal);
                 
                 // For the gravity pass; if the surface is shallow enough to stand on, move to its surface and don't slide
-                if (gravityPass && context.IsGrounded && surfaceAngle <= context.KConfig.SlideAngle)
+                if (gravityPass && context.IsGrounded && surfaceAngle <= context.KConfig.slideAngle)
                 {
                     return toSurface;
                 }
@@ -156,33 +156,35 @@ namespace Aetherborn.Entities.Common
             }
 
             // If remaining velocity is not blocked, move the rest of the way
-            if (Vector3.Dot(currentVelocity, context.FrameVelocity) > 0)
+            if (Vector3.Dot(currentVelocity, context.FrameVelocity) <= 0)
             {
-                context.MotionPath.Add(new MotionSegment(position, position + currentVelocity, default));
-                
-                return currentVelocity;
+                return Vector3.zero;
             }
 
+            context.MotionPath.Add(new MotionSegment(position, position + currentVelocity, default));
+                
+            return currentVelocity;
+
             // Not moving
-            return Vector3.zero;
         }
 
         /// <summary>
         /// Returns the remaining movement to use for the next step of the Collide & Slide check
         /// </summary>
-        Vector3 GetRemainingVelocity(IKinematicsContext context, float surfaceAngle, 
+        private Vector3 GetRemainingVelocity(IKinematicsContext context, float surfaceAngle, 
             Vector3 remainingVelocity, Vector3 hitNormal, bool gravityPass)
         {
-            if (surfaceAngle <= context.KConfig.SlideAngle)
+            if (surfaceAngle > context.KConfig.slideAngle)
             {
-                float remainingDistance = remainingVelocity.magnitude;
-                return Vector3.ProjectOnPlane(remainingVelocity, hitNormal).normalized * remainingDistance;
+                return (context.IsGrounded && !gravityPass)
+                    ? Vector3.ProjectOnPlane(Vector3.ProjectOnPlane(remainingVelocity, context.Up),
+                        Vector3.ProjectOnPlane(hitNormal, context.Up))
+                    : Vector3.ProjectOnPlane(remainingVelocity, hitNormal);
             }
 
-            return (context.IsGrounded && !gravityPass)
-                ? Vector3.ProjectOnPlane(Vector3.ProjectOnPlane(remainingVelocity, context.Up),
-                                         Vector3.ProjectOnPlane(hitNormal, context.Up))
-                : Vector3.ProjectOnPlane(remainingVelocity, hitNormal);
+            float remainingDistance = remainingVelocity.magnitude;
+            return Vector3.ProjectOnPlane(remainingVelocity, hitNormal).normalized * remainingDistance;
+
         }
     }
 }

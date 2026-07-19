@@ -7,13 +7,13 @@ namespace Aetherborn.Entities.Common
     /// </summary>
     public struct ContactHit
     {
-        public Collider Col;
+        public Collider col;
 
-        public Vector3 Point;
-        public Vector3 Normal;
-        public Vector3 Velocity;
+        public Vector3 point;
+        public Vector3 normal;
+        public Vector3 velocity;
 
-        public ContactType Type;
-        public IAttack Attack;
+        public ContactType type;
+        public IAttack attack;
     }
 }

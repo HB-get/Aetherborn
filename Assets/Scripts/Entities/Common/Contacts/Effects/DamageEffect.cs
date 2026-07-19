@@ -8,13 +8,13 @@ namespace Aetherborn.Entities.Common
     [CreateAssetMenu(fileName = "Damage", menuName = "Contact Effects/Damage", order = 0)]
     public class DamageEffect : ContactEffect
     {
-        [SerializeField] private float _amount;
+        [SerializeField] private float amount;
 
         public override void Apply(GameObject gameObject, ContactHit hit)
         {
             if (gameObject.TryGetComponent<Health>(out var health))
             {
-                health.TakeDamage(_amount);
+                health.TakeDamage(amount);
             }
         }
     }

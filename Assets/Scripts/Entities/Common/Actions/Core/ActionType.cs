@@ -1,5 +1,3 @@
-using UnityEngine;
-
 namespace Aetherborn.Entities.Common
 {
     /// <summary>

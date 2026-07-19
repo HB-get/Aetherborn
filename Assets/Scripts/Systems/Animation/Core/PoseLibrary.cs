@@ -11,23 +11,24 @@ namespace Aetherborn.Systems.Animation
     public class PoseLibrary<TPoses> : MonoBehaviour
         where TPoses : Enum
     {
-        [SerializeField] private List<PoseDefinition<TPoses>> _poseList = new();
+        [SerializeField] private List<PoseDefinition<TPoses>> poseList = new();
 
         private Dictionary<TPoses, PoseDefinition<TPoses>> _poses;
 
         void Awake()
         {
-            _poses = _poseList.ToDictionary(a => a.PoseName);
+            _poses = poseList.ToDictionary(a => a.poseName);
         }
 
         public PoseDefinition<TPoses> Get(TPoses pose)
         {
-            if (!_poses.ContainsKey(pose))
+            if (_poses.TryGetValue(pose, out PoseDefinition<TPoses> pose1))
             {
-                Debug.LogError($"Pose {pose} not found.");
-                return null;
+                return pose1;
             }
-            return _poses[pose];
+
+            Debug.LogError($"Pose {pose} not found.");
+            return null;
         }
     }
 

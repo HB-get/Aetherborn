@@ -8,13 +8,12 @@ namespace Aetherborn.Entities.Common
     /// </summary>
     public interface IAttack
     {
-        List<ContactEffect> Effects { get; }
         int InstanceId { get; set; }
         float WindupTime { get; }
         float RecoverTime { get; }
         float Duration { get; }
-        float Force { get; }
         AnimationCurve MotionCurve { get; }
+        List<ContactEffect> Effects { get; }
 
         /// <summary>
         /// Get the origin position for the attack at the given time

@@ -5,16 +5,16 @@ namespace Aetherborn.Entities.Player
 {
     public class PlayerActionController : MonoBehaviour, IActionController
     {
-        [SerializeField] private GameObject _attackParent;
+        [SerializeField] private GameObject attackParent;
 
         private AttackMotionController _attacks;
         private InteractController _interacter;
 
-        void Awake()
+        private void Awake()
         {
-            if (_attackParent == null)
+            if (!attackParent)
             {
-                _attackParent = gameObject;
+                attackParent = gameObject;
             }
 
             _attacks = new AttackMotionController();
@@ -23,14 +23,16 @@ namespace Aetherborn.Entities.Player
 
         public void Tick(IActionContext context, ActionIntent action)
         {
-            switch (action.Type)
+            switch (action.type)
             {
                 case ActionType.Attack:
-                    _attacks.Tick(context, action, _attackParent);
+                    _attacks.Tick(context, action, attackParent);
                     break;
                 case ActionType.InteractionRequest:
                     _interacter.TryStartInteract(context);
                     break;
+                case ActionType.None:
+                case ActionType.Interacting:
                 default:
                     _interacter.Tick(context);
                     break;

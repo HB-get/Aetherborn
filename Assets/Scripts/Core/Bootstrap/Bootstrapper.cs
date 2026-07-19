@@ -1,5 +1,6 @@
 using Aetherborn.Core.Services;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -10,7 +11,7 @@ namespace Aetherborn.Core.Bootstrap
     /// </summary>
     public class Bootstrapper : MonoBehaviour 
     {
-        [SerializeField] private string _initialSceneName = "WorkingScene";
+        [SerializeField] private string initialSceneName = "WorkingScene";
 
         private IEnumerator Start()
         {
@@ -18,7 +19,7 @@ namespace Aetherborn.Core.Bootstrap
             yield return StartCoroutine(BootstrapServices());
 
             // Load the real scene
-            yield return SceneManager.LoadSceneAsync(_initialSceneName, LoadSceneMode.Single);
+            yield return SceneManager.LoadSceneAsync(initialSceneName, LoadSceneMode.Single);
 
             // No longer needed, destroy self
             Destroy(gameObject);

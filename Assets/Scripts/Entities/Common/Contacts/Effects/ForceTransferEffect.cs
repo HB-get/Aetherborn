@@ -8,21 +8,23 @@ namespace Aetherborn.Entities.Common
     [CreateAssetMenu(fileName = "Force Transfer", menuName = "Contact Effects/Force Transfer", order = 0)]
     public class ForceTransferEffect : ContactEffect
     {
-        [SerializeField] private float _pushForce = 1;
+        [SerializeField] private float pushForce = 1;
         
         public override void Apply(GameObject gameObject, ContactHit hit)
         {
-            if (gameObject.TryGetComponent<Rigidbody>(out var rb))
+            if (!gameObject.TryGetComponent(out Rigidbody rb))
             {
-                if (hit.Velocity == Vector3.zero)
-                {
-                    Debug.Log("No velocity");
-                    return;
-                }
-
-                Vector3 impulse = hit.Velocity * _pushForce;
-                rb.AddForce(impulse, ForceMode.Impulse);
+                return;
             }
+
+            if (hit.velocity == Vector3.zero)
+            {
+                Debug.Log("No velocity");
+                return;
+            }
+
+            Vector3 impulse = hit.velocity * pushForce;
+            rb.AddForce(impulse, ForceMode.Impulse);
         }
     }
 }

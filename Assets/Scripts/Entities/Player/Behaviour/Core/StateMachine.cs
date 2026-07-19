@@ -11,11 +11,11 @@ namespace Aetherborn.Entities.Player
     /// </summary>
     public class StateMachine
     {
-        public TransitionManager TransitionManager;
-        public State Root { get; private set; }
-        
-        public State CurrentState => _currentStateStack.Count > 0 ? _currentStateStack.Peek() : null;
-        private Stack<State> _currentStateStack;
+        public readonly TransitionManager transitionManager;
+        private State Root { get; }
+
+        private State CurrentState => _currentStateStack.Count > 0 ? _currentStateStack.Peek() : null;
+        private readonly Stack<State> _currentStateStack;
 
         /// <summary>
         /// Debug method, returns the path of the current state
@@ -27,7 +27,7 @@ namespace Aetherborn.Entities.Player
 
         public StateMachine(State root, Transform transform)
         {
-            TransitionManager = new TransitionManager();
+            transitionManager = new TransitionManager();
             Root = root ?? throw new ArgumentNullException("Root state cannot be null");
             _currentStateStack = new Stack<State>();
         }
@@ -40,12 +40,12 @@ namespace Aetherborn.Entities.Player
             _currentStateStack.Push(Root);
 
             // Populate initial state stack and run OnEnter methods
-            var pathToStartingState = GetPathToState(startingState);
-            foreach (var state in pathToStartingState)
+            List<State> pathToStartingState = GetPathToState(startingState);
+            foreach (State state in pathToStartingState)
             {
                 _currentStateStack.Push(state);
                 var frame = new BehaviourFrame();
-                state.Enter(default, default, ref frame);
+                state.Enter(null, default, ref frame);
             }
         }
 
@@ -56,7 +56,7 @@ namespace Aetherborn.Entities.Player
         public void Tick(IBehaviourContext context, PlayerInput input, ref BehaviourFrame frame)
         {   
             // Check for transitions
-            var nextState = TransitionManager.GetResolvedState(Root, context, input);
+            State nextState = transitionManager.GetResolvedState(Root, context, input);
 
             if (nextState != null && nextState != CurrentState && CanTransition(nextState))
             {
@@ -71,7 +71,7 @@ namespace Aetherborn.Entities.Player
         /// </summary>
         private List<State> GetPathToState(State targetState)
         {
-            var path = new List<State>();
+            List<State> path = new List<State>();
             for (State s = targetState; s != Root && s != null; s = s.Parent)
             {
                 path.Add(s);
@@ -109,7 +109,7 @@ namespace Aetherborn.Entities.Player
             // OnExit called leaf -> root
             while (_currentStateStack.Peek() != lca)
             {
-                var s = _currentStateStack.Pop();
+                State s = _currentStateStack.Pop();
                 s.Exit(context, input, ref frame);
                 s.ActiveChild = null;
             }
@@ -144,8 +144,8 @@ namespace Aetherborn.Entities.Player
         /// </summary>
         private State FindCommonAncestor(State a, State b)
         {
-            var pathA = GetPathToState(a);
-            var pathB = GetPathToState(b);
+            List<State> pathA = GetPathToState(a);
+            List<State> pathB = GetPathToState(b);
 
             State commonAncestor = Root;
             int minLength = Math.Min(pathA.Count, pathB.Count);

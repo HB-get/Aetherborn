@@ -6,16 +6,16 @@ namespace Aetherborn.Entities.Common
 {
     public abstract class CharacterAnimationController<TPoses> where TPoses : Enum
     {
-        protected readonly PoseLibrary<TPoses> PoseLibrary;
-        protected readonly PlayablesAnimationController Playables;
-        protected readonly PoseTarget[] Layers;
+        protected readonly PoseLibrary<TPoses> poseLibrary;
+        private readonly PlayablesAnimationController _playables;
+        private readonly PoseTarget[] _layers;
 
 
-        public CharacterAnimationController(Animator animator, PoseLibrary<TPoses> poseLibrary, int maxLayers = 4)
+        protected CharacterAnimationController(Animator animator, PoseLibrary<TPoses> poses, int maxLayers = 4)
         {
-            PoseLibrary = poseLibrary;
-            Playables = new PlayablesAnimationController(animator, maxLayers);
-            Layers = new PoseTarget[maxLayers];
+            poseLibrary = poses;
+            _playables = new PlayablesAnimationController(animator, maxLayers);
+            _layers = new PoseTarget[maxLayers];
         }
 
         public void Tick(IAnimationContext context, AnimationIntent intent)
@@ -28,50 +28,52 @@ namespace Aetherborn.Entities.Common
 
         protected void UpdateT(int layer, float value = 0)
         {
-            Layers[layer].T += value;
+            _layers[layer].T += value;
 
-            if (Layers[layer].T > 1)
+            if (_layers[layer].T <= 1)
             {
-                Layers[layer].T -= 1;
-                Playables.CompleteBlend(layer);
-                Layers[layer].Active = false;
+                return;
             }
+
+            _layers[layer].T -= 1;
+            _playables.CompleteBlend(layer);
+            _layers[layer].active = false;
         }
 
         protected void SetLayerTarget(int layer, AnimationClip target, 
             AnimationCurve curve, bool applyFootIK = true)
         {
-            ref var state = ref Layers[layer];
+            ref PoseTarget state = ref _layers[layer];
 
-            if (state.Target == target)
+            if (state.target == target)
             {
                 return;
             }
 
-            state.Target = target;
-            state.Curve = curve;
+            state.target = target;
+            state.curve = curve;
             state.T = 0f;
-            state.Active = true;
+            state.active = true;
 
-            Playables.StartBlendTo(layer, target, applyFootIK);
+            _playables.StartBlendTo(layer, target, applyFootIK);
         }
 
 
         private void ApplyPose()
         {
-            for (int i = 0; i < Layers.Length; i++)
+            for (int i = 0; i < _layers.Length; i++)
             {
-                ref var layer = ref Layers[i];
+                ref PoseTarget layer = ref _layers[i];
 
-                if (!layer.Active || layer.Target == null)
+                if (!layer.active || layer.target == null)
                 {
-                    Playables.SetLayerWeight(i, 0f);
+                    _playables.SetLayerWeight(i, 0f);
                     continue;
                 }
 
                 // Assume T is set earlier and this just applies it
-                Playables.SetTransitionWeight(i, layer.Weight);
-                Playables.SetLayerWeight(i, 1f);
+                _playables.SetTransitionWeight(i, layer.Weight);
+                _playables.SetLayerWeight(i, 1f);
             }
         }
 

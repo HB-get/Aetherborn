@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 328591ac903f60142bb2015c12bdf5ee, type: 3}
   m_Name: PlayerNormalAttackDamage
   m_EditorClassIdentifier: 
-  Type: 1
-  InteractionCooldown: 0
-  ValidTargets: 0600000002000000
-  _amount: 10
+  type: 0
+  contactCooldown: 0
+  validTargets: 0200000006000000
+  amount: 5

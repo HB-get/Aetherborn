@@ -28,17 +28,16 @@ namespace Aetherborn.Systems.Animation
     public class PlayablesAnimationController
     {
         private PlayableGraph _graph;
-        private AnimationPlayableOutput _output;
         private AnimationLayerMixerPlayable _layerMixer;
-        private AnimationMixerPlayable[] _mixers;
+        private readonly AnimationMixerPlayable[] _mixers;
 
         public PlayablesAnimationController(Animator animator, int maxLayers)
         {
             _graph = PlayableGraph.Create("Playables Animation Controller");
             _graph.SetTimeUpdateMode(DirectorUpdateMode.GameTime);
             _layerMixer = AnimationLayerMixerPlayable.Create(_graph, maxLayers);
-            _output = AnimationPlayableOutput.Create(_graph, "Animation Output", animator);
-            _output.SetSourcePlayable(_layerMixer);
+            var output = AnimationPlayableOutput.Create(_graph, "Animation Output", animator);
+            output.SetSourcePlayable(_layerMixer);
             _mixers = new AnimationMixerPlayable[maxLayers];
             for (int i = 0; i < maxLayers; i++)
             {
@@ -84,13 +83,13 @@ namespace Aetherborn.Systems.Animation
         /// <summary>
         /// Assign a single/initial pose to the playable graph
         /// </summary>
-        public void SetLayerClipImmediate(int layer, AnimationClip clip, bool applyFootIK = true)
+        private void SetLayerClipImmediate(int layer, AnimationClip clip, bool applyFootIK = true)
         {
-            var mixer = _mixers[layer];
+            AnimationMixerPlayable mixer = _mixers[layer];
             _layerMixer.DisconnectInput(layer);
             DestroyPlayableRecursive(mixer);
 
-            if (clip == null)
+            if (!clip)
             {
                 _layerMixer.SetInputWeight(layer, 0f);
                 return;
@@ -114,14 +113,14 @@ namespace Aetherborn.Systems.Animation
         /// </summary>
         public void StartBlendTo(int layer, AnimationClip target, bool applyFootIK = true)
         {
-            var mixer = _mixers[layer];
+            AnimationMixerPlayable mixer = _mixers[layer];
             if (target == null)
             {
                 return;
             }
 
-            var oldInput0 = mixer.GetInput(0);
-            var oldInput1 = mixer.GetInput(1);
+            Playable oldInput0 = mixer.GetInput(0);
+            Playable oldInput1 = mixer.GetInput(1);
             float oldWeight0 = mixer.GetInputWeight(0);
             float oldWeight1 = mixer.GetInputWeight(1);
 
@@ -162,7 +161,7 @@ namespace Aetherborn.Systems.Animation
         public void SetTransitionWeight(int layer, float t)
         {
             t = Mathf.Clamp01(t);
-            var mixer = _mixers[layer];
+            AnimationMixerPlayable mixer = _mixers[layer];
             mixer.SetInputWeight(0, 1f - t);
             mixer.SetInputWeight(1, t);
         }
@@ -172,9 +171,9 @@ namespace Aetherborn.Systems.Animation
         /// </summary>
         public void CompleteBlend(int layer)
         {
-            var mixer = _mixers[layer];
-            var oldPlayable = mixer.GetInput(0);
-            var newPlayable = mixer.GetInput(1);
+            AnimationMixerPlayable mixer = _mixers[layer];
+            Playable oldPlayable = mixer.GetInput(0);
+            Playable newPlayable = mixer.GetInput(1);
 
             if (!newPlayable.IsValid())
             {
@@ -196,12 +195,15 @@ namespace Aetherborn.Systems.Animation
         /// </summary>
         private void DestroyPlayableRecursive(Playable playable)
         {
-            if (!playable.IsValid()) return;
+            if (!playable.IsValid())
+            {
+                return;
+            }
 
             int count = playable.GetInputCount();
             for (int i = 0; i < count; i++)
             {
-                var input = playable.GetInput(i);
+                Playable input = playable.GetInput(i);
                 DestroyPlayableRecursive(input);
             }
 

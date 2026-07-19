@@ -5,46 +5,46 @@ namespace Aetherborn.Entities.Common
     /// <summary>
     /// Configuration file storing values used by kinematics
     /// </summary>
-    [CreateAssetMenu(fileName = "Kinematics Config", menuName = "Config/Kinematics Config", order = 0)]
+    [CreateAssetMenu(fileName = "KinematicsController Config", menuName = "Config/KinematicsController Config", order = 0)]
     public class KinematicsConfig : ScriptableObject
     {
         [Header("Tweaks")]
-        public float Tolerance = 0.05f;
-        public float SkinWidth = 0.01f;
-        public int MaxDepenetrationRecursions = 4;
-        public float EarlyInputAllowance = 0.1f;
-        public float WallAngle = 80f;
-        public float SlideAngle = 60f;
-        public float RoofAngle = 60f;
+        public float tolerance = 0.05f;
+        public float skinWidth = 0.01f;
+        public int maxDepenetrationRecursions = 4;
+        public float earlyInputAllowance = 0.1f;
+        public float wallAngle = 80f;
+        public float slideAngle = 60f;
+        public float roofAngle = 60f;
 
         [Header("Gravity")]
-        public float GravityFall = 1f;
-        public float GravityJumpUp = 1f;
-        public float GravityJumpApex = .5f;
-        public float GravityJumpDown = 1f;
-        public float MaxFallSpeed = 30f;
-        public float JumpApexYSpeed = 2f;
+        public float gravityFall = 1f;
+        public float gravityJumpUp = 1f;
+        public float gravityJumpApex = .5f;
+        public float gravityJumpDown = 1f;
+        public float maxFallSpeed = 30f;
+        public float jumpApexYSpeed = 2f;
 
         [Header("Ground")]
-        public float GroundClampLimit = 0.2f;
-        public float VirtualLedgeWidthRatio = 0.5f;
+        public float groundClampLimit = 0.2f;
+        public float virtualLedgeWidthRatio = 0.5f;
 
         [Header("Turning")]
-        public float PivotSpeed = 1f;
-        public float TurnFaceSpeed = 30f;
-        public float AirTurnFaceSpeed = 5f;
-        public float MaxAccelerationTilt = 20f;
-        public float MaxTiltSpeed = 16f;
-        public float MinTiltSpeed = 8f;
+        public float pivotSpeed = 1f;
+        public float turnFaceSpeed = 30f;
+        public float airTurnFaceSpeed = 5f;
+        public float maxAccelerationTilt = 20f;
+        public float maxTiltSpeed = 16f;
+        public float minTiltSpeed = 8f;
 
         [Header("Stepping")]
-        public float MaxStepUpHeightRatio = 0.3f;
-        public float MaxStepDownHeightRatio = 0.5f;
-        public float StepUpSpeed = 10f;
-        public float StepDownSpeed = 10f;
+        public float maxStepUpHeightRatio = 0.3f;
+        public float maxStepDownHeightRatio = 0.5f;
+        public float stepUpSpeed = 10f;
+        public float stepDownSpeed = 10f;
 
         [Header("Braking")]
-        public float AirBrake = 0.3f;
-        public float GroundBrake = 2f;
+        public float airBrake = 0.3f;
+        public float groundBrake = 2f;
     }
 }

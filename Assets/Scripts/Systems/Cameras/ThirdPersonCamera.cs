@@ -2,6 +2,7 @@ using Aetherborn.Core.Services;
 using Aetherborn.Core.Constants;
 using System;
 using UnityEngine;
+using static UnityEngine.GameObject;
 
 namespace Aetherborn.Systems.Cameras
 {
@@ -18,32 +19,31 @@ namespace Aetherborn.Systems.Cameras
     /// </summary>
     public class ThirdPersonCamera : MonoBehaviour
     {
-        public static Action<Transform> OnFollowCreated;
+        private InputService.CameraInputChannel _cameraInputs;
+        private GameSettingsService _settings;
+        private int _collisionMask;
+        private bool _lookSubscribed;
+        [SerializeField] private Transform follow;
+        [SerializeField] private Transform player;
+        [SerializeField] private Collider myCollider;
+        [SerializeField] private CameraConfig cameraConfig;
 
-        InputService.CameraInputChannel _cameraInputs;
-        GameSettingsService _settings;
-        int _collisionMask;
-        bool _lookSubscribed;
-        [SerializeField] Transform follow;
-        [SerializeField] Transform player;
-        [SerializeField] Collider myCollider;
-        [SerializeField] CameraConfig cameraConfig;
-
-        [SerializeField] float distanceAway = 6f;
-        [SerializeField] float distanceUp = 2f;
-        [SerializeField] float followRotation;
-        [SerializeField] float yOffset = 1f;
-        [SerializeField] bool canFreeLook = true;
-        [SerializeField] CameraModes mode = CameraModes.Follow;
+        [SerializeField] private float distanceAway = 6f;
+        [SerializeField] private float distanceUp = 2f;
+        [SerializeField] private float followRotation;
+        [SerializeField] private float yOffset = 1f;
+        [SerializeField] private bool canFreeLook = true;
+        [SerializeField] private CameraModes mode = CameraModes.Follow;
 
         // Internal calculation values
-        Vector3 _lookPoint;
-        Vector3 _correctTargetPosition;
-        Vector3 _velocity;
-        float _freeDistanceUp;
+        private Vector3 _lookPoint;
+        private Vector3 _correctTargetPosition;
+        private Vector3 _velocity;
+        private float _freeDistanceUp;
+        private GameObject _player;
+        
 
-
-        void Awake()
+        private void Awake()
         {
             if (follow == null)
             {
@@ -64,11 +64,16 @@ namespace Aetherborn.Systems.Cameras
             _cameraInputs.Zoom += OnZoom;
             _cameraInputs.FreeLook += OnFreeLook;
         }
+        
+        private void Start()
+        {
+            _player = FindGameObjectWithTag("Player");
+        }
 
         /// <summary>
         /// Register methods called by input
         /// </summary>
-        void OnEnable()
+        private void OnEnable()
         {
             if (_cameraInputs == null)
             {
@@ -86,7 +91,7 @@ namespace Aetherborn.Systems.Cameras
         /// <summary>
         /// Deregister methods called by input
         /// </summary>
-        void OnDisable()
+        private void OnDisable()
         {
             if (_cameraInputs == null)
             {
@@ -101,7 +106,7 @@ namespace Aetherborn.Systems.Cameras
         /// <summary>
         /// Changes the current movement mode of the camera
         /// </summary>
-        void ChangeMode(CameraModes newMode)
+        private void ChangeMode(CameraModes newMode)
         {
             if (_cameraInputs == null)
             {
@@ -113,7 +118,6 @@ namespace Aetherborn.Systems.Cameras
             switch (mode)
             {
                 case CameraModes.LockedOn:
-                    break;
                 case CameraModes.Fixed:
                     break;
                 case CameraModes.Follow:
@@ -124,18 +128,20 @@ namespace Aetherborn.Systems.Cameras
                     followRotation =
                         Vector3.SignedAngle(follow.forward, _lookPoint - transform.position, Vector3.up);
                     break;
+                default:
+                    throw new ArgumentOutOfRangeException();
             }
         }
 
         /// <summary>
         /// Updates the camera's position depending on the mode
         /// </summary>
-        void FixedUpdate()
+        private void FixedUpdate()
         {
-            if (player == null)
+            if (!player)
             {
-                player = GameObject.FindGameObjectWithTag("Player")?.transform;
-                if (player == null)
+                player = _player ? _player.transform : null;
+                if (!player)
                 {
                     return;
                 }
@@ -164,7 +170,7 @@ namespace Aetherborn.Systems.Cameras
         /// <summary>
         /// Update for when the player is locked on to something
         /// </summary>
-        void LockedOnMovementUpdate()
+        private void LockedOnMovementUpdate()
         {
 
         }
@@ -172,7 +178,7 @@ namespace Aetherborn.Systems.Cameras
         /// <summary>
         /// Update for a location where the camera is set to a fixed position
         /// </summary>
-        void FixedMovementUpdate()
+        private void FixedMovementUpdate()
         {
 
         }
@@ -180,19 +186,19 @@ namespace Aetherborn.Systems.Cameras
         /// <summary>
         /// Update for when the player has free control over the camera
         /// </summary>
-        void FreeMovementUpdate()
+        private void FreeMovementUpdate()
         {
             Vector3 lookDirection =
                 Vector3.ProjectOnPlane(Quaternion.AngleAxis(followRotation, Vector3.up) * follow.forward, Vector3.up);
             Vector3 targetPosition = _lookPoint + Vector3.up * _freeDistanceUp - lookDirection * distanceAway;
-            transform.position = CollisionRepel(Vector3.SmoothDamp(transform.position, targetPosition, ref _velocity, cameraConfig.FreeSmoothTime));
+            transform.position = CollisionRepel(Vector3.SmoothDamp(transform.position, targetPosition, ref _velocity, cameraConfig.freeSmoothTime));
             transform.LookAt(_lookPoint, Vector3.up);
         }
 
         /// <summary>
         /// Update for when the camera is automatically following the player
         /// </summary>
-        void FollowMovementUpdate()
+        private void FollowMovementUpdate()
         {
             Vector3 targetPosition;
             if (_correctTargetPosition != Vector3.zero)
@@ -214,48 +220,51 @@ namespace Aetherborn.Systems.Cameras
                 targetPosition = _lookPoint + Vector3.up * distanceUp - lookDirection * distanceAway;
             }
             FollowClearObstructions(targetPosition);
-            transform.position = Vector3.SmoothDamp(transform.position, targetPosition, ref _velocity, cameraConfig.FollowSmoothTime);
+            transform.position = Vector3.SmoothDamp(transform.position, targetPosition, ref _velocity, cameraConfig.followSmoothTime);
             transform.LookAt(_lookPoint, Vector3.up);
         }
 
         /// <summary>
         /// Gets a rotation for the camera around the target if the view of it is obscured
         /// </summary>
-        void FollowClearObstructions(Vector3 newPosition)
+        private void FollowClearObstructions(Vector3 newPosition)
         {
             Vector3 lookPointToCamera = (newPosition - _lookPoint).normalized;
-            if (Physics.Raycast(_lookPoint, lookPointToCamera, out RaycastHit hit, distanceAway, _collisionMask)
-             || Physics.SphereCast(
-                    new Ray(_lookPoint + lookPointToCamera * cameraConfig.ObstructionCheckStartDistance, lookPointToCamera),
-                    cameraConfig.ObstructionCheckRadius, out hit, distanceAway, _collisionMask))
+            if (!Physics.Raycast(_lookPoint, lookPointToCamera, out RaycastHit hit, distanceAway, _collisionMask)
+                && !Physics.SphereCast(
+                    new Ray(_lookPoint + lookPointToCamera * cameraConfig.obstructionCheckStartDistance,
+                        lookPointToCamera),
+                    cameraConfig.obstructionCheckRadius, out hit, distanceAway, _collisionMask))
             {
-                Vector3 normalLine = Vector3.Project(hit.point - _lookPoint, -hit.normal);
-                normalLine -= normalLine.normalized * cameraConfig.FollowClearRotationAdjustment;
-                normalLine = Vector3.ProjectOnPlane(normalLine, Vector3.up);
-                if (normalLine == Vector3.zero)
-                {
-                    return;
-                }
-                Vector3 orthogonalLine = Vector3.Cross(Vector3.up, hit.normal);
-                float distSqr = Mathf.Pow(distanceAway, 2);
-                float normalSqr = normalLine.sqrMagnitude;
-                if (normalSqr >= distSqr)
-                {
-                    return;
-                }
-                orthogonalLine = orthogonalLine.normalized * Mathf.Sqrt(distSqr - normalSqr);
-                orthogonalLine = Vector3.ProjectOnPlane(orthogonalLine, Vector3.up);
-                _correctTargetPosition = _lookPoint + normalLine + orthogonalLine;
+                return;
             }
+
+            Vector3 normalLine = Vector3.Project(hit.point - _lookPoint, -hit.normal);
+            normalLine -= normalLine.normalized * cameraConfig.followClearRotationAdjustment;
+            normalLine = Vector3.ProjectOnPlane(normalLine, Vector3.up);
+            if (normalLine == Vector3.zero)
+            {
+                return;
+            }
+            Vector3 orthogonalLine = Vector3.Cross(Vector3.up, hit.normal);
+            float distSqr = Mathf.Pow(distanceAway, 2);
+            float normalSqr = normalLine.sqrMagnitude;
+            if (normalSqr >= distSqr)
+            {
+                return;
+            }
+            orthogonalLine = orthogonalLine.normalized * Mathf.Sqrt(distSqr - normalSqr);
+            orthogonalLine = Vector3.ProjectOnPlane(orthogonalLine, Vector3.up);
+            _correctTargetPosition = _lookPoint + normalLine + orthogonalLine;
         }
 
         /// <summary>
         /// Use ComputePenetration to keep the camera's sphere collider from intersecting other colliders to prevent clipping
         /// </summary>
-        Vector3 CollisionRepel(Vector3 position, int depth = 0)
+        private Vector3 CollisionRepel(Vector3 position, int depth = 0)
         {
             bool hasMoved = false;
-            Collider[] colliders = Physics.OverlapSphere(position, cameraConfig.CollisionRadius, _collisionMask);
+            Collider[] colliders = Physics.OverlapSphere(position, cameraConfig.collisionRadius, _collisionMask);
 
             foreach (Collider col in colliders)
             {
@@ -266,17 +275,19 @@ namespace Aetherborn.Systems.Cameras
                 }
 
                 // Otherwise move the minimum vector until no longer overlapping
-                if (Physics.ComputePenetration(
+                if (!Physics.ComputePenetration(
                         myCollider, position, transform.rotation,
                         col, col.gameObject.transform.position, col.gameObject.transform.rotation,
-                        out var direction, out var distance))
+                        out Vector3 direction, out float distance))
                 {
-                    position += direction * distance;
-                    hasMoved = true;
+                    continue;
                 }
+
+                position += direction * distance;
+                hasMoved = true;
             }
 
-            if (hasMoved && depth < cameraConfig.MaxCollisionDepth)
+            if (hasMoved && depth < cameraConfig.maxCollisionDepth)
             {
                 CollisionRepel(position, depth + 1);
             }
@@ -287,47 +298,48 @@ namespace Aetherborn.Systems.Cameras
         /// <summary>
         /// Updates angles when the moues is moved, for free look
         /// </summary>
-        void OnLook(Vector2 direction)
+        private void OnLook(Vector2 direction)
         {
             float delta = Time.deltaTime;
 
             if (direction.x != 0f)
             {
-                followRotation += direction.x * (cameraConfig.MovementSpeedH * delta) + 360f;
+                followRotation += direction.x * (cameraConfig.movementSpeedH * delta) + 360f;
                 followRotation %= 360;
             }
 
             if (direction.y != 0f)
             {
                 _freeDistanceUp = Mathf.Clamp(
-                    _freeDistanceUp + direction.y * (cameraConfig.MovementSpeedV * (delta * _settings.CameraInvertedY)),
-                    cameraConfig.MinHeight, cameraConfig.MaxHeight);
+                    _freeDistanceUp + direction.y * (cameraConfig.movementSpeedV * (delta * _settings.CameraInvertedY)),
+                    cameraConfig.minHeight, cameraConfig.maxHeight);
             }
         }
 
         /// <summary>
         /// Updates the zoom level of the camera when the mouse wheel is scrolled
         /// </summary>
-        void OnZoom(float zoomInput)
+        private void OnZoom(float zoomInput)
         {
             float delta = Time.deltaTime;
 
-            if (zoomInput > 0)
+            switch (zoomInput)
             {
-                distanceAway -= cameraConfig.ZoomSpeed * delta;
-            }
-            else if (zoomInput < 0)
-            {
-                distanceAway += cameraConfig.ZoomSpeed * delta;
+                case > 0:
+                    distanceAway -= cameraConfig.zoomSpeed * delta;
+                    break;
+                case < 0:
+                    distanceAway += cameraConfig.zoomSpeed * delta;
+                    break;
             }
 
-            distanceAway = Mathf.Clamp(distanceAway, cameraConfig.MinZoom, cameraConfig.MaxZoom);
+            distanceAway = Mathf.Clamp(distanceAway, cameraConfig.minZoom, cameraConfig.maxZoom);
         }
 
         /// <summary>
         /// Switches the camera mode between follow and free look when the key for it is pressed 
         /// </summary>
-        void OnFreeLook(bool freeLook)
+        private void OnFreeLook(bool freeLook)
         {
             if (canFreeLook)
             {
@@ -336,22 +348,26 @@ namespace Aetherborn.Systems.Cameras
         }
         #endregion
 
-        void SubscribeLook()
+        private void SubscribeLook()
         {
-            if (_cameraInputs != null && !_lookSubscribed)
+            if (_cameraInputs == null || _lookSubscribed)
             {
-                _cameraInputs.Look += OnLook;
-                _lookSubscribed = true;
+                return;
             }
+
+            _cameraInputs.Look += OnLook;
+            _lookSubscribed = true;
         }
 
-        void UnsubscribeLook()
+        private void UnsubscribeLook()
         {
-            if (_cameraInputs != null && _lookSubscribed)
+            if (_cameraInputs == null || !_lookSubscribed)
             {
-                _cameraInputs.Look -= OnLook;
-                _lookSubscribed = false;
+                return;
             }
+
+            _cameraInputs.Look -= OnLook;
+            _lookSubscribed = false;
         }
     }
 }

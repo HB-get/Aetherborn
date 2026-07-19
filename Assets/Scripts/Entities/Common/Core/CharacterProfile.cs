@@ -9,7 +9,7 @@ namespace Aetherborn.Entities.Common
     public class CharacterProfile : ScriptableObject
     {
         [Header("Core Config")]
-        public CharacterConfig CharacterConfig;
-        public KinematicsConfig KinematicsConfig;
+        public CharacterConfig characterConfig;
+        public KinematicsConfig kinematicsConfig;
     }
 }

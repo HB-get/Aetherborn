@@ -21,11 +21,11 @@ namespace Aetherborn.Entities.Player
 
         protected override void OnUpdate(IBehaviourContext context, PlayerInput input, ref BehaviourFrame frame)
         {
-            frame.Motion.TargetHorizontal = (
-                Vector3.ProjectOnPlane(input.CameraTransform.forward, 
-                context.Up).normalized * input.InputDirection.y) +
-                (Vector3.ProjectOnPlane(input.CameraTransform.right,
-                context.Up).normalized * input.InputDirection.x).normalized;
+            frame.motion.targetHorizontal = (
+                Vector3.ProjectOnPlane(input.cameraTransform.forward, 
+                context.Up).normalized * input.inputDirection.y) +
+                (Vector3.ProjectOnPlane(input.cameraTransform.right,
+                context.Up).normalized * input.inputDirection.x).normalized;
         }
     }
 }

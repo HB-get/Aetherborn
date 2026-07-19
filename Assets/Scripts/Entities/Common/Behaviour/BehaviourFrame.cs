@@ -1,5 +1,3 @@
-using UnityEngine;
-
 namespace Aetherborn.Entities.Common
 {
     /// <summary>
@@ -7,15 +5,15 @@ namespace Aetherborn.Entities.Common
     /// </summary>
     public struct BehaviourFrame
     {
-        public MotionIntent Motion;
-        public AnimationIntent Animation;
-        public ActionIntent Action;
+        public MotionIntent motion;
+        public AnimationIntent animation;
+        public ActionIntent action;
 
         public static BehaviourFrame Default => new BehaviourFrame()
         {
-            Motion = MotionIntent.Default,
-            Animation = AnimationIntent.Default,
-            Action = ActionIntent.Default,
+            motion = MotionIntent.Default,
+            animation = AnimationIntent.Default,
+            action = ActionIntent.Default,
         };
     }
 }

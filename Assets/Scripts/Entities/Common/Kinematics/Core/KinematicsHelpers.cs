@@ -5,13 +5,17 @@ namespace Aetherborn.Entities.Common
     /// <summary>
     /// Static methods used by multiple kinematics modules
     /// </summary>
-    public class KinematicsHelpers
+    public static class KinematicsHelpers
     {
+        private static readonly Collider[] OverlapResults = new Collider[10];
+        
         public static Collider[] OverlapCharacter(IKinematicsContext context, Vector3 position, int mask)
         {
-            return Physics.OverlapCapsule(position + context.Up * context.CConfig.Radius,
-                    position + context.Up * (context.CConfig.Height - context.CConfig.Radius),
-                    context.CConfig.Radius, mask);
+            Physics.OverlapCapsuleNonAlloc(position + context.Up * context.CConfig.radius, 
+                position + context.Up * (context.CConfig.height - context.CConfig.radius), 
+                context.CConfig.radius, OverlapResults, mask);
+
+            return OverlapResults;
         }
 
         /// <summary>
@@ -21,7 +25,7 @@ namespace Aetherborn.Entities.Common
         public static float GetSphereBaseHeightOnSlope(IKinematicsContext context, Vector3 groundNormal)
         {
             float t = Vector3.Angle(groundNormal, context.Up) * Mathf.Deg2Rad;
-            return context.CConfig.Radius * (Mathf.Sin(t) * Mathf.Tan(t) + Mathf.Cos(t) - 1);
+            return context.CConfig.radius * (Mathf.Sin(t) * Mathf.Tan(t) + Mathf.Cos(t) - 1);
         }
     }
 }

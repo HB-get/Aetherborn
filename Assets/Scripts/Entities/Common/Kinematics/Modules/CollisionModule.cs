@@ -6,11 +6,11 @@ namespace Aetherborn.Entities.Common
 {
     public class CollisionModule : IKinematicsModule
     {
-        public ModulePriority Priority { get; } = ModulePriority.Collision;
+        public ModulePriority Priority => ModulePriority.Collision;
 
         public bool ShouldExecute(IKinematicsContext context, MotionIntent motion)
         {
-            return !motion.IgnoreCollisions;
+            return !motion.ignoreCollisions;
         }
 
         public void Tick(IKinematicsContext context, MotionIntent motion)
@@ -19,7 +19,7 @@ namespace Aetherborn.Entities.Common
             {
                 HandleRoofHit(context);
             }
-
+            
             Depenetrate(context, context.NextPosition);
 
             CollectContacts(context);
@@ -30,29 +30,29 @@ namespace Aetherborn.Entities.Common
         /// </summary>
         private void HandleRoofHit(IKinematicsContext context)
         {
-            foreach (var segment in context.MotionPath)
+            foreach (MotionSegment segment in context.MotionPath)
             {
-                if (segment.Hit.collider == null)
+                if (!segment.Hit.collider)
                 {
                     continue;
                 }
 
                 // Ignore if the slope is steep enough - entity should just skate up it
-                if (Vector3.Angle(segment.Hit.normal, -context.Up) > context.KConfig.RoofAngle)
+                if (Vector3.Angle(segment.Hit.normal, -context.Up) > context.KConfig.roofAngle)
                 {
                     continue;
                 }
 
                 // Ignore if the point where the entity hit is below their center
-                Vector3 center = context.StartPosition + context.Up * (context.CConfig.Height / 2);
+                Vector3 center = context.StartPosition + context.Up * (context.CConfig.height / 2);
                 if (Vector3.Dot(segment.Hit.point - center, context.Up) < 0)
                 {
                     continue;
                 }
 
                 // Get collision surface normal and its horizontal component
-                var roofNormal = segment.Hit.normal;
-                var horizontalNormal = Vector3.ProjectOnPlane(roofNormal, context.Up);
+                Vector3 roofNormal = segment.Hit.normal;
+                Vector3 horizontalNormal = Vector3.ProjectOnPlane(roofNormal, context.Up);
 
                 // Stop velocity into the roof
                 context.VVelocity = Vector3.zero;
@@ -69,7 +69,7 @@ namespace Aetherborn.Entities.Common
         /// </summary>
         private void Depenetrate(IKinematicsContext context, Vector3 finalPosition)
         {
-            for (int depth = 0; depth < context.KConfig.MaxDepenetrationRecursions; depth++)
+            for (int depth = 0; depth < context.KConfig.maxDepenetrationRecursions; depth++)
             {
                 bool hasMoved = false;
 
@@ -79,18 +79,25 @@ namespace Aetherborn.Entities.Common
                 // Negate penetration for any overlapped colliders
                 foreach (Collider col in overlappedCols)
                 {
+                    if (!col)
+                    {
+                        return;
+                    }
+                    
                     if (col == context.Collider)
                     {
                         continue;
                     }
 
-                    if (Physics.ComputePenetration(context.Collider, finalPosition, context.NextRotation, col,
+                    if (!Physics.ComputePenetration(context.Collider, finalPosition, context.NextRotation, col,
                             col.gameObject.transform.position, col.gameObject.transform.rotation,
                             out Vector3 direction, out float distance))
                     {
-                        finalPosition += direction * (distance + context.KConfig.SkinWidth);
-                        hasMoved = true;
+                        continue;
                     }
+
+                    finalPosition += direction * (distance + context.KConfig.skinWidth);
+                    hasMoved = true;
                 }
 
                 // Exit checks if the last overlap check has resulted in no movement
@@ -107,17 +114,17 @@ namespace Aetherborn.Entities.Common
         /// </summary>
         private void CollectContacts(IKinematicsContext context)
         {
-            foreach (var segment in context.MotionPath)
+            foreach (MotionSegment segment in context.MotionPath)
             {
-                if (segment.Hit.collider != null)
+                if (segment.Hit.collider)
                 {
                     context.ContactHits.Add(new ContactHit()
                     {
-                        Col = segment.Hit.collider,
-                        Point = segment.Hit.point,
-                        Velocity = context.FrameVelocity,
-                        Normal = segment.Hit.normal,
-                        Type = ContactType.SweepContact,
+                        col = segment.Hit.collider,
+                        point = segment.Hit.point,
+                        velocity = context.FrameVelocity,
+                        normal = segment.Hit.normal,
+                        type = ContactType.SweepContact,
                     });
                 }
             }

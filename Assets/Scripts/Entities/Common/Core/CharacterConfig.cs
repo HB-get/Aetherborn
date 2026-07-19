@@ -9,19 +9,19 @@ namespace Aetherborn.Entities.Common
     public class CharacterConfig : ScriptableObject
     {
         [Header("Entity Settings")]
-        public float Radius = 0.5f;
-        public float Height = 2f;
+        public float radius = 0.5f;
+        public float height = 2f;
 
         [Header("Jump")]
-        public float JumpImpulse = 20f;
-        public float WallJumpYPower = 12f;
+        public float jumpImpulse = 20f;
+        public float wallJumpYPower = 12f;
 
         [Header("Locomotion")]
-        public float WalkAccel = 2f;
-        public float SprintAccel = 6f;
-        public float AirAccel = 0.2f;
-        public float MaxWalkSpeed = 10f;
-        public float MaxSprintSpeed = 16f;
-        public float MaxAirSpeed = 8f;
+        public float walkAccel = 2f;
+        public float sprintAccel = 6f;
+        public float airAccel = 0.2f;
+        public float maxWalkSpeed = 10f;
+        public float maxSprintSpeed = 16f;
+        public float maxAirSpeed = 8f;
     }
 }

@@ -3,15 +3,15 @@ using UnityEngine;
 namespace Aetherborn.Entities.Common
 {
     /// <summary>
-    /// Kinematics module controlling interactions with walls (ledge grabbing, ladders, etc)
+    /// KinematicsController module controlling interactions with walls (ledge grabbing, ladders, etc)
     /// </summary>
     public class WallModule : IKinematicsModule
     {
-        public ModulePriority Priority { get; } = ModulePriority.Wall;
+        public ModulePriority Priority => ModulePriority.Wall;
 
         public bool ShouldExecute(IKinematicsContext context, MotionIntent motion)
         {
-            return !motion.IgnoreGravity && context.LedgeStatus == LedgeStatus.None;
+            return !motion.ignoreGravity && context.LedgeStatus == LedgeStatus.None;
         }
 
         public void Tick(IKinematicsContext context, MotionIntent motion)

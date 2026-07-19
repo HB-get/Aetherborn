@@ -12,8 +12,7 @@ namespace Aetherborn.Entities.Props
     {
         public Collider Collider { get; }
 
-        public List<ContactHit> ContactHits { get; } = new List<ContactHit>();
-
+        public List<ContactHit> ContactHits { get; } = new ();
 
         public PropContext(
             Collider collider)

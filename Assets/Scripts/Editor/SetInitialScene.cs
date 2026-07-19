@@ -8,39 +8,38 @@ using UnityEngine.SceneManagement;
 
 namespace Aetherborn.Editor
 {
-    [InitializeOnLoad]
     public static class SetInitialScene
     {
-        const string playFromFirstMenuStr = "Edit/Always Start From Scene 0 &p";
+        private const string PlayFromFirstMenuStr = "Edit/Always Start From Scene 0 &p";
 
-        static bool playFromFirstScene
+        private static bool PlayFromFirstScene
         {
-            get { return EditorPrefs.HasKey(playFromFirstMenuStr) && EditorPrefs.GetBool(playFromFirstMenuStr); }
-            set { EditorPrefs.SetBool(playFromFirstMenuStr, value); }
+            get => EditorPrefs.HasKey(PlayFromFirstMenuStr) && EditorPrefs.GetBool(PlayFromFirstMenuStr);
+            set => EditorPrefs.SetBool(PlayFromFirstMenuStr, value);
         }
 
-        [MenuItem(playFromFirstMenuStr, false, 150)]
-        static void PlayFromFirstSceneCheckMenu()
+        [MenuItem(PlayFromFirstMenuStr, false, 150)]
+        private static void PlayFromFirstSceneCheckMenu()
         {
-            playFromFirstScene = !playFromFirstScene;
-            Menu.SetChecked(playFromFirstMenuStr, playFromFirstScene);
+            PlayFromFirstScene = !PlayFromFirstScene;
+            Menu.SetChecked(PlayFromFirstMenuStr, PlayFromFirstScene);
 
-            ShowNotifyOrLog(playFromFirstScene ? "Play from scene 0" : "Play from current scene");
+            ShowNotifyOrLog(PlayFromFirstScene ? "Play from scene 0" : "Play from current scene");
         }
 
         // The menu won't be gray out, we use this validate method for update check state
-        [MenuItem(playFromFirstMenuStr, true)]
-        static bool PlayFromFirstSceneCheckMenuValidate()
+        [MenuItem(PlayFromFirstMenuStr, true)]
+        private static bool PlayFromFirstSceneCheckMenuValidate()
         {
-            Menu.SetChecked(playFromFirstMenuStr, playFromFirstScene);
+            Menu.SetChecked(PlayFromFirstMenuStr, PlayFromFirstScene);
             return true;
         }
 
         // This method is called before any Awake. It's the perfect callback for this feature
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
-        static void LoadFirstSceneAtGameBegins()
+        private static void LoadFirstSceneAtGameBegins()
         {
-            if (!playFromFirstScene)
+            if (!PlayFromFirstScene)
             {
                 return;
             }
@@ -59,7 +58,7 @@ namespace Aetherborn.Editor
             SceneManager.LoadScene(0);
         }
 
-        static void ShowNotifyOrLog(string msg)
+        private static void ShowNotifyOrLog(string msg)
         {
             if (Resources.FindObjectsOfTypeAll<SceneView>().Length > 0)
             {
@@ -67,7 +66,7 @@ namespace Aetherborn.Editor
             }
             else
             {
-                Debug.Log(msg); // When there's no scene view opened, we just print a log
+                Debug.Log(msg);
             }
         }
     }

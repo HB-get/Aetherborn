@@ -17,42 +17,40 @@ namespace Aetherborn.Entities.Common
         where TPoses : Enum
     {
         [Header("Config")]
-        [SerializeField] protected CharacterConfig CConfig;
-        [SerializeField] protected KinematicsConfig KConfig;
-        [SerializeField] private CharacterProfile Profile;
+        [SerializeField] private CharacterProfile profile;
         
         [Header("References")]
-        [SerializeField] protected Animator Animator;
-        [SerializeField] protected PoseLibrary<TPoses> Poses;
+        [SerializeField] protected Animator animator;
+        [SerializeField] protected PoseLibrary<TPoses> poses;
         
         // Module interfaces
-        public IInputProvider<TInput> InputProvider { get; protected set; }
-        public IBehaviourController<TInput> BehaviourController { get; protected set; }
-        public IKinematicsController Kinematics { get; protected set; }
-        public IActionController Actions { get; protected set; }
-        public ICharacterAnimationController Animation { get; protected set; }
+        protected IInputProvider<TInput> InputProvider { get; set; }
+        protected IBehaviourController<TInput> BehaviourController { get; set; }
+        protected IKinematicsController KinematicsController { get; set; }
+        protected IActionController Actions { get; set; }
+        protected ICharacterAnimationController AnimationController { get; set; }
         
-        protected ContactResolver Contacts;
-        protected PausableObject Pauser;
-        public CharacterContext Context { get; protected set; }
+        protected ContactResolver Contacts { get; set; }
+        protected PausableObject Pauser { get; set; }
+        protected CharacterContext Context { get; set; }
         
         protected virtual void Awake()
         {
-            // Apply profile values if assigned
-            if (Profile != null)
-            {
-                if (CConfig == null) CConfig = Profile.CharacterConfig;
-                if (KConfig == null) KConfig = Profile.KinematicsConfig;
-            }
-            
             // Core components
             Contacts = GetComponent<ContactResolver>();
             Pauser = GetComponent<PausableObject>();
             
             // Auto-discover optional components
-            if (Animator == null) Animator = GetComponent<Animator>();
-            if (Poses == null) Poses = GetComponent<PoseLibrary<TPoses>>();
-            
+            if (animator == null)
+            {
+                animator = GetComponent<Animator>();
+            }
+
+            if (poses == null)
+            {
+                poses = GetComponent<PoseLibrary<TPoses>>();
+            }
+
             // Input provider (required)
             InputProvider = GetComponent<IInputProvider<TInput>>();
             
@@ -66,15 +64,17 @@ namespace Aetherborn.Entities.Common
             
             // Context
             var col = GetComponent<Collider>();
-            Context = new CharacterContext(CConfig, KConfig, gameObject, transform, col);
-            
-            // Pause registration
+            if (profile != null)
+            {
+                Context = new CharacterContext(
+                    profile.characterConfig, profile.kinematicsConfig, gameObject, transform, col);
+            }
+
             Pauser.Init(ServiceManager.GetService<PauseService>(), this);
             
-            // Clear animator controller (matches original behaviour)
-            if (Animator != null)
+            if (animator != null)
             {
-                Animator.runtimeAnimatorController = null;
+                animator.runtimeAnimatorController = null;
             }
             
             if (!Validate())
@@ -88,7 +88,7 @@ namespace Aetherborn.Entities.Common
         /// </summary>
         protected virtual void BuildKinematics()
         {
-            Kinematics = new CharacterKinematics();
+            KinematicsController = new CharacterKinematics();
         }
         
         /// <summary>
@@ -109,9 +109,9 @@ namespace Aetherborn.Entities.Common
         /// </summary>
         protected virtual bool Validate()
         {
-            if (CConfig == null || KConfig == null)
+            if (profile == null)
             {
-                Debug.LogError($"{name}: Config missing. Assign CharacterConfig and KinematicsConfig.", this);
+                Debug.LogError($"{name}: Profile missing.", this);
                 return false;
             }
             if (InputProvider == null)
@@ -124,9 +124,9 @@ namespace Aetherborn.Entities.Common
                 Debug.LogError($"{name}: No BehaviourController found. Override BuildBehaviour().", this);
                 return false;
             }
-            if (Kinematics == null)
+            if (KinematicsController == null)
             {
-                Debug.LogError($"{name}: No Kinematics found.", this);
+                Debug.LogError($"{name}: No KinematicsController found.", this);
                 return false;
             }
             
@@ -140,22 +140,19 @@ namespace Aetherborn.Entities.Common
                 return;
             }
             
-            var input = InputProvider.Collect();
-            var frame = BehaviourController.Tick(Context, input);
-            Kinematics.Tick(Context, frame.Motion);
+            TInput input = InputProvider.Collect();
+            BehaviourFrame frame = BehaviourController.Tick(Context, input);
+            KinematicsController.Tick(Context, frame.motion);
             
             if (Actions != null)
             {
-                Actions.Tick(Context, frame.Action);
+                Actions.Tick(Context, frame.action);
             }
             
             Contacts.ProcessContacts(Context);
-            
-            if (Animation != null)
-            {
-                Animation.Tick(Context, frame.Animation);
-            }
-            
+
+            AnimationController?.Tick(Context, frame.animation);
+
             Context.MotionPath.Clear();
             Context.ContactHits.Clear();
         }
@@ -167,10 +164,9 @@ namespace Aetherborn.Entities.Common
             float alpha = (Time.time - Time.fixedTime) / Time.fixedDeltaTime;
             alpha = Mathf.Clamp01(alpha);
             
-            transform.position = Context.NextPosition;
-            transform.rotation = Quaternion.Slerp(
+            transform.SetPositionAndRotation(Context.NextPosition, Quaternion.Slerp(
                 transform.rotation, Context.NextRotation, 
-                Context.KConfig.TurnFaceSpeed * Time.deltaTime);
+                Context.KConfig.turnFaceSpeed * Time.deltaTime));
         }
     }
 }

@@ -21,7 +21,7 @@ namespace Aetherborn.Entities.Common
             Start = start;
             End = end;
 
-            var step = (end - start);
+            Vector3 step = end - start;
             Direction = step.normalized;
             Length = step.magnitude;
 

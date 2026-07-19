@@ -19,7 +19,7 @@ namespace Aetherborn.Core.Services
 
         public static bool IsReady => _instance != null;
 
-        void Awake()
+        private void Awake()
         {
             if (_instance != null && _instance != this)
             {
@@ -33,30 +33,30 @@ namespace Aetherborn.Core.Services
             _services = new ServiceLocator();
         }
 
-        void Update()
+        private void Update()
         {
-            foreach (var u in _updatables)
+            foreach (IUpdatableService u in _updatables)
             {
                 u.Tick();
             }
         }
 
-        void FixedUpdate()
+        private void FixedUpdate()
         {
-            foreach (var f in _fixedUpdatables)
+            foreach (IFixedUpdatableService f in _fixedUpdatables)
             {
                 f.FixedTick();
             }
         }
 
-        void OnDestroy()
+        private void OnDestroy()
         {
             if (_instance != this)
             {
                 return;
             }
 
-            foreach (var service in _services.GetAll())
+            foreach (IService service in _services.GetAll())
             {
                 _services.Unregister(service);
             }
@@ -69,13 +69,20 @@ namespace Aetherborn.Core.Services
         /// Return a service from the Locator
         /// </summary>
         public static T GetService<T>() where T : class 
-            => _instance?._services?.Get<T>();
+            => !_instance ? null : _instance._services?.Get<T>();
 
         /// <summary>
         /// Register a service with the locator
         /// </summary>
-        public static void RegisterService<T>(IService service) where T : class 
-            => _instance?._services?.Register<T>(service);
+        public static void RegisterService<T>(IService service) where T : class
+        {
+            if (!_instance)
+            {
+                return;
+            }
+            
+            _instance._services?.Register<T>(service);
+        }
 
         /// <summary>
         /// Prevent any additional services being registered
@@ -83,7 +90,7 @@ namespace Aetherborn.Core.Services
         /// </summary>
         public static IEnumerator CompleteRegistration()
         {
-            if (_instance == null)
+            if (!_instance)
             {
                 throw new NullReferenceException("ServiceManager instance has not been set.");
             }
@@ -91,7 +98,8 @@ namespace Aetherborn.Core.Services
             _instance._services.CompleteRegistration();
 
             // Async initialize
-            foreach (var service in _instance._services.GetAll().OfType<IAsyncInitialisableService>().ToList())
+            foreach (IAsyncInitialisableService service in 
+                     _instance._services.GetAll().OfType<IAsyncInitialisableService>().ToList())
             {
                 yield return service.AsyncInitialise();
             }

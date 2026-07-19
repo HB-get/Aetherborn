@@ -24,15 +24,15 @@ namespace Aetherborn.Entities.Player
             GetNextJumpState(context);
             SetGravity(context, ref frame);
 
-            frame.Motion.MaxDecel = context.KConfig.AirBrake;
+            frame.motion.maxDecel = context.KConfig.airBrake;
         }
 
         private void GetNextJumpState(IBehaviourContext context)
         {
-            var verticalSpeed = Vector3.Dot(context.Velocity, context.Up);
+            float verticalSpeed = Vector3.Dot(context.Velocity, context.Up);
             if (context.IsGrounded && context.JumpState != JumpState.Up)
             {
-                if (verticalSpeed <= context.KConfig.Tolerance)
+                if (verticalSpeed <= context.KConfig.tolerance)
                 {
                     context.JumpState = JumpState.None;
                 }
@@ -41,20 +41,20 @@ namespace Aetherborn.Entities.Player
             
             context.JumpState = context.JumpState switch
             {
-                JumpState.Up when Mathf.Abs(verticalSpeed) < context.KConfig.JumpApexYSpeed => JumpState.Apex,
-                JumpState.Apex when verticalSpeed < -context.KConfig.JumpApexYSpeed => JumpState.Down,
+                JumpState.Up when Mathf.Abs(verticalSpeed) < context.KConfig.jumpApexYSpeed => JumpState.Apex,
+                JumpState.Apex when verticalSpeed < -context.KConfig.jumpApexYSpeed => JumpState.Down,
                 _ => context.JumpState
             };
         }
 
         private void SetGravity(IBehaviourContext context, ref BehaviourFrame frame)
         {
-            frame.Motion.Gravity = context.JumpState switch
+            frame.motion.gravity = context.JumpState switch
             {
-                (JumpState.Up) => context.KConfig.GravityJumpUp,
-                (JumpState.Apex) => context.KConfig.GravityJumpApex,
-                (JumpState.Down) => context.KConfig.GravityJumpDown,
-                _ => context.KConfig.GravityFall
+                (JumpState.Up) => context.KConfig.gravityJumpUp,
+                (JumpState.Apex) => context.KConfig.gravityJumpApex,
+                (JumpState.Down) => context.KConfig.gravityJumpDown,
+                _ => context.KConfig.gravityFall
             };
         }
     }

@@ -14,7 +14,7 @@ namespace Aetherborn.Entities.Common
     /// <summary>
     /// Gathers information that can be used by BehaviourControllers to make decisions
     /// </summary>
-    public interface IInputProvider<TInput> : IInputProvider
+    public interface IInputProvider<out TInput> : IInputProvider
         where TInput : IInput
     {
         /// <summary>

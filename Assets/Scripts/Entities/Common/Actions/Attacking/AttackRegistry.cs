@@ -10,26 +10,21 @@ namespace Aetherborn.Entities.Common
     /// </summary>
     public abstract class AttackRegistry<TAttack> : MonoBehaviour where TAttack : Enum
     {
-        public List<Attack<TAttack>> Attacks = new();
+        public List<Attack<TAttack>> attacks = new();
 
-        private static Dictionary<TAttack, IAttack> _attackDictionary = new();
+        private static readonly Dictionary<TAttack, IAttack> AttackDictionary = new();
 
         public void Awake()
         {
-            foreach (var attack in Attacks)
+            foreach (Attack<TAttack> attack in attacks)
             {
-                _attackDictionary[attack.AttackKey] = attack;
+                AttackDictionary[attack.attackKey] = attack;
             }
         }
 
         public static IAttack GetAttack(TAttack attack)
         {
-            if (_attackDictionary.TryGetValue(attack, out var value))
-            {
-                return value;
-            }
-
-            return null;
+            return AttackDictionary.GetValueOrDefault(attack);
         }
     }
 }

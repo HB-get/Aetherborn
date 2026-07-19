@@ -11,7 +11,7 @@ namespace Aetherborn.Entities.Common
     /// </summary>
     public class CharacterKinematics : IKinematicsController
     {
-        private List<IKinematicsModule> _modules = new List<IKinematicsModule>();
+        private readonly List<IKinematicsModule> _modules = new ();
 
         public void AddModules(params IKinematicsModule[] modules)
         {
@@ -32,7 +32,7 @@ namespace Aetherborn.Entities.Common
             context.StartPosition = context.NextPosition;
             context.StartRotation = context.NextRotation;
 
-            foreach (var module in _modules)
+            foreach (IKinematicsModule module in _modules)
             {
                 // Check if this module should run based on current state
                 if (module.ShouldExecute(context, motion))

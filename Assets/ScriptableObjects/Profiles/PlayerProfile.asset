@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce43248e9c4c4d96b6eeac78494af2f4, type: 3}
   m_Name: PlayerProfile
   m_EditorClassIdentifier: 
-  CharacterConfig: {fileID: 11400000, guid: 6e093a77e87af6e4d91a52fbdac16fbb, type: 2}
-  KinematicsConfig: {fileID: 11400000, guid: 09bb46f2c5527cc47aea503c1447a988, type: 2}
+  characterConfig: {fileID: 11400000, guid: 6e093a77e87af6e4d91a52fbdac16fbb, type: 2}
+  kinematicsConfig: {fileID: 11400000, guid: 09bb46f2c5527cc47aea503c1447a988, type: 2}

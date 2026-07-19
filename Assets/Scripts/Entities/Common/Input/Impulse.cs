@@ -9,20 +9,20 @@ namespace Aetherborn.Entities.Common
     {
         public static Impulse Default => new Impulse()
         {
-            Power = 0,
-            Direction = Vector3.zero,
-            Duration = 0,
+            power = 0,
+            direction = Vector3.zero,
+            duration = 0,
         };
 
-        public float Power;
-        public Vector3 Direction;
-        public float Duration;
+        public float power;
+        public Vector3 direction;
+        public float duration;
 
         public Impulse(float power, Vector3 direction, float duration)
         {
-            Power = power;
-            Direction = direction;
-            Duration = duration;
+            this.power = power;
+            this.direction = direction;
+            this.duration = duration;
         }
     }
 }

@@ -10,11 +10,6 @@ namespace Aetherborn.Entities.Player
     [CreateAssetMenu(fileName = "Attack1", menuName = "Attacks/Attack1", order = 0)]
     public class Attack1 : Attack<PlayerAttacks>
     {
-        public Attack1()
-        { 
-            MotionCurve = AnimationCurve.EaseInOut(0, -0.5f, 1, 0.5f);
-        }
-
         public override Vector3 GetHitboxSize(float t)
         {
             float scale = 1.5f + Mathf.Sin(t * Mathf.PI) * 0.2f;

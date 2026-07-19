@@ -10,7 +10,7 @@ namespace Aetherborn.Entities.Player
     /// </summary>
     public class TransitionManager
     {
-        private Dictionary<State, List<StateTransition>> _transitions = new();
+        private readonly Dictionary<State, List<StateTransition>> _transitions = new();
 
         /// <summary>
         /// Create a new transition between two states that will occur when the condition is true
@@ -36,26 +36,28 @@ namespace Aetherborn.Entities.Player
         /// </summary>
         public State GetResolvedState(State root, IBehaviourContext context, PlayerInput input)
         {
-            var current = root;
+            State current = root;
             State resolved = root;
 
             while (current != null)
             {
                 resolved = current;
                 // Check for transitions from the current state
-                if (_transitions.ContainsKey(current))
+                if (_transitions.TryGetValue(current, out List<StateTransition> possibleTransitions))
                 {
                     State bestState = null;
                     int bestWeight = 0;
 
-                    foreach (var transition in _transitions[current])
+                    foreach (StateTransition transition in possibleTransitions)
                     {
-                        if (transition.Condition(context, input, current)
-                            && (transition.TransitionWeight > bestWeight || bestWeight == 0))
+                        if (!transition.Condition(context, input, current)
+                            || (transition.TransitionWeight <= bestWeight && bestWeight != 0))
                         {
-                            bestState = transition.ToState;
-                            bestWeight = transition.TransitionWeight;
+                            continue;
                         }
+
+                        bestState = transition.ToState;
+                        bestWeight = transition.TransitionWeight;
                     }
 
                     if (bestState != null)

@@ -14,18 +14,18 @@ namespace Aetherborn.Entities.Common
         public Vector3 Normal { get; }
         public Vector3 ClampDirection { get; }
 
-        public GroundInfo(Collider collider, float distance, Vector3 normal, Vector3 clampDirection)
+        private GroundInfo(Collider collider, float distance, Vector3 normal, Vector3 clampDirection)
         {
             Collider = collider;
             Distance = distance;
             Normal = normal;
             ClampDirection = clampDirection;
         }
-
+        
         public void SetGround(IKinematicsContext context, Collider collider = default, float distance = default,
             Vector3 normal = default, Vector3 clampDirection = default)
         {
-            if (collider == null)
+            if (!collider)
             {
                 context.IsGrounded = false;
                 context.Ground = GroundInfo.Default;

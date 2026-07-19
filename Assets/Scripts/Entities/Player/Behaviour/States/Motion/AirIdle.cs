@@ -21,7 +21,7 @@ namespace Aetherborn.Entities.Player
 
         protected override void OnUpdate(IBehaviourContext context, PlayerInput input, ref BehaviourFrame frame)
         {
-            frame.Motion.TargetHorizontal = Vector3.zero;
+            frame.motion.targetHorizontal = Vector3.zero;
         }
     }
 }

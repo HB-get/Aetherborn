@@ -16,11 +16,13 @@ namespace Aetherborn.Entities.Common
         /// </summary>
         public void TryStartInteract(IActionContext context)
         {
-            if (context.InteractCandidate != null)
+            if (!context.InteractCandidate)
             {
-                context.InteractStatus = InteractStatus.Active;
-                context.InteractTarget = context.InteractCandidate;
+                return;
             }
+
+            context.InteractStatus = InteractStatus.Active;
+            context.InteractTarget = context.InteractCandidate;
         }
 
         /// <summary>
@@ -40,7 +42,7 @@ namespace Aetherborn.Entities.Common
             if (Physics.SphereCast(
                 new Ray(context.NextPosition + context.Up * (CastRadius / 2), context.Forward),
                 CastRadius,
-                out var hitInfo,
+                out RaycastHit hitInfo,
                 MaxRange,
                 GameLayers.InteractionMask
                 ))

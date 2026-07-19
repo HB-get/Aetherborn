@@ -21,7 +21,7 @@ namespace Aetherborn.Entities.Player
 
         protected override void OnUpdate(IBehaviourContext context, PlayerInput input, ref BehaviourFrame frame)
         {
-            frame.Motion.MaxDecel = context.KConfig.GroundBrake;
+            frame.motion.maxDecel = context.KConfig.groundBrake;
         }
     }
 

@@ -3,15 +3,15 @@ using UnityEngine;
 namespace Aetherborn.Entities.Common
 {
     /// <summary>
-    /// Kinematics module to determine the character model rotation
+    /// KinematicsController module to determine the character model rotation
     /// </summary>
     public class RotationModule : IKinematicsModule
     {
-        public ModulePriority Priority { get; } = ModulePriority.Rotation;
+        public ModulePriority Priority => ModulePriority.Rotation;
 
         public bool ShouldExecute(IKinematicsContext context, MotionIntent motion)
         {
-            return !motion.IgnoreRotation;
+            return !motion.ignoreRotation;
         }
 
         public void Tick(IKinematicsContext context, MotionIntent motion)
@@ -22,11 +22,11 @@ namespace Aetherborn.Entities.Common
         /// <summary>
         /// Determine the new rotation for the character
         /// </summary>
-        void UpdateRotation(IKinematicsContext context, MotionIntent motion)
+        private void UpdateRotation(IKinematicsContext context, MotionIntent motion)
         {
-            if (motion.TargetRotation != Vector3.zero)
+            if (motion.targetRotation != Vector3.zero)
             {
-                context.Forward = motion.TargetRotation;
+                context.Forward = motion.targetRotation;
             }
             else if (context.Forward == Vector3.zero)
             {
@@ -35,14 +35,16 @@ namespace Aetherborn.Entities.Common
 
             Quaternion targetRotation = Quaternion.LookRotation(context.Forward, context.Up);
 
-            if (context.WallStatus == WallStatus.None && context.IsGrounded)
+            if (context.WallStatus != WallStatus.None || !context.IsGrounded)
             {
-                Vector3 movement = Vector3.ProjectOnPlane(context.NextPosition - context.StartPosition, context.Up);
-                float tilt = context.KConfig.MaxAccelerationTilt * Mathf.Clamp01(
-                    ((movement.magnitude - context.KConfig.MinTiltSpeed) / context.KConfig.MaxTiltSpeed));
-                Quaternion accelerationTilt = Quaternion.AngleAxis(tilt, Vector3.Cross(context.Up, context.Forward));
-                context.NextRotation = accelerationTilt * targetRotation;
+                return;
             }
+
+            Vector3 movement = Vector3.ProjectOnPlane(context.NextPosition - context.StartPosition, context.Up);
+            float tilt = context.KConfig.maxAccelerationTilt * Mathf.Clamp01(
+                ((movement.magnitude - context.KConfig.minTiltSpeed) / context.KConfig.maxTiltSpeed));
+            Quaternion accelerationTilt = Quaternion.AngleAxis(tilt, Vector3.Cross(context.Up, context.Forward));
+            context.NextRotation = accelerationTilt * targetRotation;
         }
     }
 }

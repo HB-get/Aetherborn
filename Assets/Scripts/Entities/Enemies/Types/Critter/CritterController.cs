@@ -10,7 +10,7 @@ namespace Aetherborn.Entities.Enemies
     {
         protected override void BuildAnimation()
         {
-            Animation = new CritterAnimation(Animator, Poses);
+            AnimationController = new CritterAnimation(animator, poses);
         }
         
         protected override IBehaviourController<EnemyInput> BuildBehaviour()

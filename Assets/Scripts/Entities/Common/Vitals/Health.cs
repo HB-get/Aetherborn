@@ -7,17 +7,19 @@ namespace Aetherborn.Entities.Common
     /// </summary>
     public class Health : MonoBehaviour
     {
-        public float Maximum = 100;
-        public float Current = 100;
+        public float maximum = 100;
+        public float current = 100;
 
         public void TakeDamage(float amount)
         {
-            Current -= amount;
-            if (Current <= 0)
+            current -= amount;
+            if (current > 0)
             {
-                Debug.Log($"{name} is dead.");
-                Destroy(gameObject);
+                return;
             }
+
+            Debug.Log($"{name} is dead.");
+            Destroy(gameObject);
         }
     }
 }

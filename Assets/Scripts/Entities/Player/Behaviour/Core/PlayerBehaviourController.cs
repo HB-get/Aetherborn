@@ -9,24 +9,24 @@ namespace Aetherborn.Entities.Player
     /// </summary>
     public class PlayerBehaviourController : IBehaviourController<PlayerInput>
     {
-        public StateMachine Reaction;
-        public StateMachine Motion;
-        public StateMachine Action;
+        private readonly StateMachine _reaction;
+        private readonly StateMachine _motion;
+        private readonly StateMachine _action;
 
         public PlayerBehaviourController(StateMachine reaction, StateMachine motion, StateMachine action)
         {
-            Reaction = reaction;
-            Motion = motion;
-            Action = action;
+            _reaction = reaction;
+            _motion = motion;
+            _action = action;
         }
 
         public BehaviourFrame Tick(IBehaviourContext context, PlayerInput input)
         {
             var frame = BehaviourFrame.Default;
 
-            Reaction.Tick(context, input, ref frame);
-            Motion.Tick(context, input, ref frame);
-            Action.Tick(context, input, ref frame);
+            _reaction.Tick(context, input, ref frame);
+            _motion.Tick(context, input, ref frame);
+            _action.Tick(context, input, ref frame);
 
             return frame;
         }

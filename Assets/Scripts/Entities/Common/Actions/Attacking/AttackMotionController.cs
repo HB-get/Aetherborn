@@ -9,18 +9,9 @@ namespace Aetherborn.Entities.Common
     /// </summary>
     public class AttackMotionController
     {
+        private Collider[] _sweepResults = new Collider[10];
         private IAttack _currentAttack;
         private float _time;
-
-        /// <summary>
-        /// Initiate a new attack
-        /// </summary>
-        public void StartAttack(IAttack attack)
-        {
-            _currentAttack = attack;
-            _currentAttack.InstanceId++;
-            _time = 0f;
-        }
 
         /// <summary>
         /// Update attacks for the current frame
@@ -29,21 +20,31 @@ namespace Aetherborn.Entities.Common
         {
             if (_currentAttack == null)
             {
-                if (action.Attack == null)
+                if (action.attack == null)
                 {
                     return;
                 }
 
-                StartAttack(action.Attack);
+                StartAttack(action.attack);
             }
 
             ProgressAttack(context, attackParent);
         }
         
         /// <summary>
+        /// Initiate a new attack
+        /// </summary>
+        private void StartAttack(IAttack attack)
+        {
+            _currentAttack = attack;
+            _currentAttack.InstanceId++;
+            _time = 0f;
+        }
+
+        /// <summary>
         /// If an attack is ongoing, update its position and check if it has hit anything
         /// </summary>
-        public void ProgressAttack(IActionContext context, GameObject attackParent)
+        private void ProgressAttack(IActionContext context, GameObject attackParent)
         {
             _time += Time.deltaTime;
             if (_currentAttack.Duration <= 0)
@@ -60,9 +61,10 @@ namespace Aetherborn.Entities.Common
                 return;
             }
 
-            attackParent.transform.localPosition = _currentAttack.GetWeaponLocalOffset(t);
-            attackParent.transform.localRotation = _currentAttack.GetWeaponLocalRotation(t);
-
+            attackParent.transform.SetLocalPositionAndRotation(
+                _currentAttack.GetWeaponLocalOffset(t), 
+                _currentAttack.GetWeaponLocalRotation(t));
+            
             SweepBox(
                 context,
                 attackParent.transform.position,
@@ -73,27 +75,27 @@ namespace Aetherborn.Entities.Common
         /// <summary>
         /// Use OverlapBox to check if the attack has hit anything and supply it to the context's contact hits
         /// </summary>
-        public void SweepBox(IActionContext context, Vector3 pos, Quaternion rot, Vector3 halfExtents)
+        private void SweepBox(IActionContext context, Vector3 pos, Quaternion rot, Vector3 halfExtents)
         {
-            var cols = Physics.OverlapBox(pos, halfExtents, rot, GameLayers.PenetrationMask);
+            Physics.OverlapBoxNonAlloc(pos, halfExtents, _sweepResults, rot, GameLayers.PenetrationMask);
             
             Debug.DrawLine(pos, pos + rot * halfExtents, Color.red, 5f);
             
-            foreach (var col in cols)
+            foreach (Collider col in _sweepResults)
             {
                 if (col == context.Collider)
                 {
                     continue;
                 }
-
+                
                 context.ContactHits.Add(new ContactHit()
                 {
-                    Col = col,
-                    Point = Vector3.zero,
-                    Velocity = context.Forward * _currentAttack.Force,
-                    Normal = Vector3.zero,
-                    Type = ContactType.AttackEvent,
-                    Attack = _currentAttack,
+                    col = col,
+                    point = Vector3.zero,
+                    velocity = context.Forward.normalized,
+                    normal = Vector3.zero,
+                    type = ContactType.AttackEvent,
+                    attack = _currentAttack,
                 });
             }
         }

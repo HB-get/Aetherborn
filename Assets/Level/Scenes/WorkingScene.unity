@@ -366,8 +366,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad13a863a1a4d9945937910c14fd3f20, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ContactSource: 
-  ContactEffects: []
+  contactSource: 05000000
+  contactEffects: []
 --- !u!1001 &127157586
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -585,7 +585,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 54f9109cca7571641a66d302f63d3bfa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Attacks: []
+  attacks:
+  - {fileID: 11400000, guid: f5672b1b8446e794593109d46670c0c0, type: 2}
 --- !u!114 &178372649
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -598,14 +599,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89b9a0fbf1304e87bfb1f469f1517acc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  CConfig: {fileID: 0}
-  KConfig: {fileID: 0}
-  Profile: {fileID: 11400000, guid: 12b3dcbc98be710448b27ff6a2231840, type: 2}
-  Animator: {fileID: 396349313}
-  Poses: {fileID: 178372660}
-  Motion: 
-  Action: 
-  Reaction: 
+  profile: {fileID: 11400000, guid: 12b3dcbc98be710448b27ff6a2231840, type: 2}
+  animator: {fileID: 1219467289}
+  poses: {fileID: 178372660}
 --- !u!114 &178372651
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -618,7 +614,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af5a8252d6457b14b82ba89f42ab13a5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _attackParent: {fileID: 982176476}
+  attackParent: {fileID: 982176476}
 --- !u!114 &178372652
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -631,8 +627,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 64ba0d73d32a4454281a4524a8e04eac, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Maximum: 100
-  Current: 100
+  maximum: 100
+  current: 100
 --- !u!114 &178372653
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -645,8 +641,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad13a863a1a4d9945937910c14fd3f20, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ContactSource: 
-  ContactEffects: []
+  contactSource: 00000000
+  contactEffects:
+  - {fileID: 11400000, guid: ad76ed21f3c344b48a05094e481885e9, type: 2}
 --- !u!114 &178372654
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -659,7 +656,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 012e3b3090898044a89f6d910fce5b43, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _cameraTransform: {fileID: 1593355303}
+  cameraTransform: {fileID: 1593355303}
 --- !u!114 &178372655
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -672,7 +669,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b113b792b232d7b49ac878db4adecd64, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _target: {fileID: 0}
+  target: {fileID: 178372649}
 --- !u!136 &178372658
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -725,13 +722,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1048eaa99cb0b5e4fb36751a68acb3a8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _poseList:
+  poseList:
   - {fileID: 11400000, guid: 17fff6171c9e1dc4d90ad4d45f3d8044, type: 2}
   - {fileID: 11400000, guid: 5e5f2325a3ae57149b9c32ddcf7c8e1d, type: 2}
-  - {fileID: 11400000, guid: 3d306c697f6031347ab9d64f4e65be88, type: 2}
   - {fileID: 11400000, guid: 126a2d4d695a5c9458802df892d2e437, type: 2}
-  - {fileID: 11400000, guid: 59e30f71efbfbec4aa5bd479e2279ae0, type: 2}
+  - {fileID: 11400000, guid: 3d306c697f6031347ab9d64f4e65be88, type: 2}
   - {fileID: 11400000, guid: 50fdd324bd53a444d950dcfa683be35e, type: 2}
+  - {fileID: 11400000, guid: 59e30f71efbfbec4aa5bd479e2279ae0, type: 2}
 --- !u!1 &196409656 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: f897bac77cbec134bbd7653ef8d8d0ca, type: 3}
@@ -768,11 +765,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9f555d1f27907394999dc325eb6441c4, type: 3}
   m_PrefabInstance: {fileID: 1544569577}
   m_PrefabAsset: {fileID: 0}
---- !u!95 &396349313 stripped
-Animator:
-  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 9f555d1f27907394999dc325eb6441c4, type: 3}
-  m_PrefabInstance: {fileID: 1544569577}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &441782348 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: f897bac77cbec134bbd7653ef8d8d0ca, type: 3}
@@ -795,8 +787,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad13a863a1a4d9945937910c14fd3f20, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ContactSource: 
-  ContactEffects: []
+  contactSource: 
+  contactEffects: []
 --- !u!114 &441782351
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -809,7 +801,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: becead8fb1599da4ab56683bf492d9c5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Contacts: {fileID: 0}
+  contacts: {fileID: 0}
 --- !u!65 &441782352
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1541,7 +1533,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: becead8fb1599da4ab56683bf492d9c5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Contacts: {fileID: 0}
+  contacts: {fileID: 0}
 --- !u!114 &923675295
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1554,8 +1546,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad13a863a1a4d9945937910c14fd3f20, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ContactSource: 
-  ContactEffects: []
+  contactSource: 
+  contactEffects: []
 --- !u!114 &923675298
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1568,8 +1560,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 64ba0d73d32a4454281a4524a8e04eac, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Maximum: 100
-  Current: 100
+  maximum: 100
+  current: 100
 --- !u!1001 &935043016
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2080,6 +2072,11 @@ MonoBehaviour:
   - m_Rig: {fileID: 0}
     m_Active: 0
   m_Effectors: []
+--- !u!95 &1219467289 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 9f555d1f27907394999dc325eb6441c4, type: 3}
+  m_PrefabInstance: {fileID: 1544569577}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1220079249 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4499792777995584531, guid: 94df50925c439474ca456b7b8ada642f, type: 3}
@@ -2320,8 +2317,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad13a863a1a4d9945937910c14fd3f20, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ContactSource: 
-  ContactEffects: []
+  contactSource: 
+  contactEffects: []
 --- !u!65 &1323340914
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -3291,7 +3288,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b113b792b232d7b49ac878db4adecd64, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _target: {fileID: 0}
+  target: {fileID: 0}
 --- !u!114 &2017068846
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3304,8 +3301,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad13a863a1a4d9945937910c14fd3f20, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ContactSource: 
-  ContactEffects: []
+  contactSource: 
+  contactEffects: []
 --- !u!114 &2017068847
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3330,11 +3327,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b2a76e76e98431185684072f1487dca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  CConfig: {fileID: 0}
-  KConfig: {fileID: 0}
-  Profile: {fileID: 0}
-  Animator: {fileID: 0}
-  Poses: {fileID: 0}
+  profile: {fileID: 11400000, guid: 7c6aadb402fbcb944916917e9151af45, type: 2}
+  animator: {fileID: 0}
+  poses: {fileID: 0}
 --- !u!1 &2032899386
 GameObject:
   m_ObjectHideFlags: 0
@@ -3383,8 +3378,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad13a863a1a4d9945937910c14fd3f20, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ContactSource: 
-  ContactEffects: []
+  contactSource: 05000000
+  contactEffects: []
 --- !u!65 &2032899389
 BoxCollider:
   m_ObjectHideFlags: 0

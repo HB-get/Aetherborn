@@ -147,7 +147,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 57c2f7544fc605d4cb0e811d9bfb64b6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _initialSceneName: WorkingScene
+  initialSceneObjects:
+  - {fileID: 704304437}
+  - {fileID: 1192154024}
+  initialSceneName: WorkingScene
 --- !u!4 &661909173
 Transform:
   m_ObjectHideFlags: 0
@@ -321,6 +324,6 @@ MonoBehaviour:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 1192154025}
   - {fileID: 661909173}
+  - {fileID: 1192154025}
   - {fileID: 704304439}

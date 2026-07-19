@@ -7,9 +7,9 @@ namespace Aetherborn.Systems.Animation
     /// </summary>
     public struct LocomotionState
     {
-        public LocomotionType LocomotionType;
-        public float Phase;
-        public float Speed;
-        public bool Grounded;
+        public LocomotionType locomotionType;
+        public float phase;
+        public float speed;
+        public bool grounded;
     }
 }

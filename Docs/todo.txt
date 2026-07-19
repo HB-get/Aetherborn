@@ -1,5 +1,12 @@
-Check for bugs
-Check for more improvements
+Ignore unfinished code including commented out methods
+
+bughunt
+inconsistent style or syntax
+public fields that should be properties
+order should be public fields/properties -> private fields/properties -> unity lifecycle methods -> public methods -> private methods
+anywhere I should be validating (e.g. missing references in inspector or anything else should tell you what object and what's missing)
+
+Destroy playablegraphs on destroy
 
 = Bugs =
 

@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f3b98691a9ce79458b0abfbd178e1c1, type: 3}
   m_Name: walk2
   m_EditorClassIdentifier: 
-  PoseName: 3
-  Pose: {fileID: 4781951162920444690, guid: 82b39648d6fc24b42b8ed899d9f20387, type: 3}
+  poseName: 3
+  pose: {fileID: 4781951162920444690, guid: 12b3ed8d44fb2894e8922eefc25d6283, type: 3}
   space: 0
