@@ -15,9 +15,7 @@ namespace Aetherborn.Core.Utilities
         public void Init(PauseService pauseService, MonoBehaviour newTarget)
         {
             _pauseService = pauseService;
-            _pauseService.PauseChanged += OnPauseChanged;
             target = newTarget;
-            OnPauseChanged(_pauseService.IsPaused);
         }
 
         /// <summary>
@@ -25,7 +23,7 @@ namespace Aetherborn.Core.Utilities
         /// </summary>
         private void OnEnable()
         {
-            if (_pauseService == null)
+            if (_pauseService == null || target == null)
             {
                 return;
             }
@@ -55,7 +53,7 @@ namespace Aetherborn.Core.Utilities
         /// </summary>
         private void OnPauseChanged(bool paused)
         {
-            if (target == null)
+            if (!target)
             {
                 return;
             }
