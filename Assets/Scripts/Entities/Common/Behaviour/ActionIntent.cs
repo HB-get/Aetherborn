@@ -7,13 +7,14 @@ namespace Aetherborn.Entities.Common
     {
         public static ActionIntent Default => new ()
         {
-            attack = null,
             type = default,
+            attack = AttackKey.None,
+            progress = 0f,
         };
 
         public ActionType type;
 
-        public IAttack attack;
-        public bool beginningAttack;
+        public AttackKey attack;
+        public float progress;
     }
 }

@@ -1,3 +1,8 @@
+Get rid of InteractStatus, just use ActionType
+And generally try to get rid of Candidate/Target/whatever
+Press interact -> state transition to "find interact" -> sets frame.action.attemptingInteract = true -> ActionController detects this and looks for an interact -> sets context.ActionType to Interacting
+
+
 Ignore unfinished code including commented out methods
 
 bughunt

@@ -150,7 +150,7 @@ namespace Aetherborn.Entities.Player
         private void SolveAttack(IAnimationContext context, AnimationIntent intent)
         {
             /*
-            if (intent.AttackPhase == AttackPhase.None)
+            if (intent.AttackPhase == AttackPhase.NoAction)
             {
                 Layers[2].Active = false;
                 return;

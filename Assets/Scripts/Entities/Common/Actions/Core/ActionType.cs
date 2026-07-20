@@ -5,8 +5,12 @@ namespace Aetherborn.Entities.Common
     /// </summary>
     public enum ActionType
     {
-        None = 0,
-        Attack,
+        NoAction = 0,
+        AttackStart,
+        AttackWindup,
+        AttackProgress,
+        AttackRecover,
+        AttackConclude,
         InteractionRequest,
         Interacting,
     }

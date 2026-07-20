@@ -42,7 +42,7 @@ namespace Aetherborn.Core.Services
                 { typeof(PlayerInputChannel), _input.Player },
                 { typeof(CameraInputChannel), _input.Camera },
                 { typeof(GameInputChannel),   _input.Game },
-                { typeof(UIInputChannel),     _input.UI }
+                { typeof(UIInputChannel),     _input.UI },
             };
 
             EnableGameplayControls();

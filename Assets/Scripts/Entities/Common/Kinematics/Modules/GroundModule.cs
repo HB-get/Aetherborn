@@ -61,7 +61,7 @@ namespace Aetherborn.Entities.Common
                 }
             }
 
-            // None of the other options; standing on some ground
+            // NoAction of the other options; standing on some ground
             context.Ground.SetGround(context, groundHit.collider, groundHit.distance - context.KConfig.skinWidth, 
                 groundHit.normal, -context.Up);
         }

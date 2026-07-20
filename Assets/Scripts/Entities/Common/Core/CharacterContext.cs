@@ -59,6 +59,7 @@ namespace Aetherborn.Entities.Common
         // --- Gameplay state ---
         public JumpState JumpState { get; set; } = JumpState.None;
         public InteractStatus InteractStatus { get; set; } = InteractStatus.Inactive;
+        public IAttack Attack { get; set; }
         public GameObject InteractTarget { get; set; }
         public GameObject InteractCandidate { get; set; }
 

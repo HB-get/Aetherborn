@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -7,11 +6,11 @@ namespace Aetherborn.Entities.Common
     /// <summary>
     /// Implementation of IAttack as a scriptableobject that defines an attack
     /// </summary>
-    public abstract class Attack<TAttack> : ScriptableObject, IAttack where TAttack : Enum
+    public abstract class Attack : ScriptableObject, IAttack
     {
-        public TAttack attackKey;
-
         public int InstanceId { get; set; }
+        
+        [field: SerializeField] public AttackKey Key { get; private set; }
 
         [field: SerializeField] public float WindupTime { get; private set; }
 

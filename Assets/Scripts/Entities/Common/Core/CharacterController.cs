@@ -24,14 +24,19 @@ namespace Aetherborn.Entities.Common
         [SerializeField] protected PoseLibrary<TPoses> poses;
         
         // Module interfaces
+        // ReSharper disable once MemberCanBePrivate.Global
         protected IInputProvider<TInput> InputProvider { get; set; }
-        protected IBehaviourController<TInput> BehaviourController { get; set; }
+        protected IBehaviourController<TInput> BehaviourController { get; private set; }
         protected IKinematicsController KinematicsController { get; set; }
+        // ReSharper disable once MemberCanBePrivate.Global
         protected IActionController Actions { get; set; }
         protected ICharacterAnimationController AnimationController { get; set; }
         
+        // ReSharper disable once MemberCanBePrivate.Global
         protected ContactResolver Contacts { get; set; }
+        // ReSharper disable once MemberCanBePrivate.Global
         protected PausableObject Pauser { get; set; }
+        // ReSharper disable once MemberCanBePrivate.Global
         protected CharacterContext Context { get; set; }
         
         protected virtual void Awake()
@@ -124,6 +129,7 @@ namespace Aetherborn.Entities.Common
                 Debug.LogError($"{name}: No BehaviourController found. Override BuildBehaviour().", this);
                 return false;
             }
+            // ReSharper disable once InvertIf
             if (KinematicsController == null)
             {
                 Debug.LogError($"{name}: No KinematicsController found.", this);

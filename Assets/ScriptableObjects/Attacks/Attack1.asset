@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8c2255e4ebda80947af42669c8877e14, type: 3}
   m_Name: Attack1
   m_EditorClassIdentifier: 
-  attackKey: 0
+  <Key>k__BackingField: 1
   <WindupTime>k__BackingField: 0
   <RecoverTime>k__BackingField: 0
   <Duration>k__BackingField: 0.5

@@ -44,7 +44,7 @@ namespace Aetherborn.Entities.Player
                 jumpTrigger = _inputBuffer.IsInputActive(InputTypes.Jump),
                 dashTrigger = _inputBuffer.IsInputActive(InputTypes.Dash),
                 attackTrigger = _inputBuffer.IsInputActive(InputTypes.Attack),
-                interactTrigger = _inputBuffer.IsInputActive(InputTypes.Interact)
+                interactTrigger = _inputBuffer.IsInputActive(InputTypes.Interact),
             };
 
             Impulse = Impulse.Default;

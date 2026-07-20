@@ -2,7 +2,7 @@
     "name": "Aetherborn.Systems.Cameras",
     "rootNamespace": "Aetherborn.Systems.Cameras",
     "references": [
-        "Aetherborn.Core"
+        "GUID:c072e0231e5e0b94f8f5694ff8517fb4"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

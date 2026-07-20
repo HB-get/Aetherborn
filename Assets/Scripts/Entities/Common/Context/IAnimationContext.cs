@@ -13,6 +13,6 @@ namespace Aetherborn.Entities.Common
         bool HitLedge { get; }
         Vector3 LedgePoint { get; }
         float LedgeHeightDelta { get; }
+        IAttack Attack { get; }
     }
-
 }

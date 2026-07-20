@@ -5,36 +5,40 @@ namespace Aetherborn.Entities.Player
 {
     public class PlayerActionController : MonoBehaviour, IActionController
     {
-        [SerializeField] private GameObject attackParent;
-
-        private AttackMotionController _attacks;
-        private InteractController _interacter;
+        private AttackController _attackController;
+        private InteractController _interactController;
 
         private void Awake()
         {
-            if (!attackParent)
+            _attackController = GetComponent<AttackController>();
+            if (!_attackController)
             {
-                attackParent = gameObject;
+                Debug.Log($"{name} has no AttackController.");
+                gameObject.SetActive(false);
+                return;
             }
-
-            _attacks = new AttackMotionController();
-            _interacter = new InteractController();
+            
+            _interactController = new InteractController();
         }
 
         public void Tick(IActionContext context, ActionIntent action)
         {
             switch (action.type)
             {
-                case ActionType.Attack:
-                    _attacks.Tick(context, action, attackParent);
+                case ActionType.AttackStart:
+                case ActionType.AttackWindup:
+                case ActionType.AttackProgress:
+                case ActionType.AttackRecover:
+                case ActionType.AttackConclude:
+                    _attackController.Tick(context, action);
                     break;
                 case ActionType.InteractionRequest:
-                    _interacter.TryStartInteract(context);
+                    _interactController.TryStartInteract(context);
                     break;
-                case ActionType.None:
+                case ActionType.NoAction:
                 case ActionType.Interacting:
                 default:
-                    _interacter.Tick(context);
+                    _interactController.Tick(context);
                     break;
             }
         }

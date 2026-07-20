@@ -8,6 +8,6 @@ namespace Aetherborn.Core.Constants
         Jump,
         Dash,
         Attack,
-        Interact
+        Interact,
     }
 }

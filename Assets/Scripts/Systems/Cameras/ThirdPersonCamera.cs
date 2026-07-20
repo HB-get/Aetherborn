@@ -266,6 +266,7 @@ namespace Aetherborn.Systems.Cameras
         private Vector3 CollisionRepel(Vector3 position, int depth = 0)
         {
             bool hasMoved = false;
+            // ReSharper disable once Unity.PreferNonAllocApi
             Collider[] colliders = Physics.OverlapSphere(position, cameraConfig.collisionRadius, _collisionMask);
 
             foreach (Collider col in colliders)

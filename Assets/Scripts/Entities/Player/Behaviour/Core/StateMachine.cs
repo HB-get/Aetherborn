@@ -28,6 +28,7 @@ namespace Aetherborn.Entities.Player
         public StateMachine(State root, Transform transform)
         {
             transitionManager = new TransitionManager();
+            // ReSharper disable once NotResolvedInText
             Root = root ?? throw new ArgumentNullException("Root state cannot be null");
             _currentStateStack = new Stack<State>();
         }

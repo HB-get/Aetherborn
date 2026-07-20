@@ -7,6 +7,6 @@ namespace Aetherborn.Entities.Player
         Walk1,
         Walk2,
         Walk3,
-        Walk4
+        Walk4,
     }
 }

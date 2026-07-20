@@ -43,7 +43,7 @@ namespace Aetherborn.Entities.Player
             {
                 JumpState.Up when Mathf.Abs(verticalSpeed) < context.KConfig.jumpApexYSpeed => JumpState.Apex,
                 JumpState.Apex when verticalSpeed < -context.KConfig.jumpApexYSpeed => JumpState.Down,
-                _ => context.JumpState
+                _ => context.JumpState,
             };
         }
 
@@ -54,7 +54,7 @@ namespace Aetherborn.Entities.Player
                 JumpState.Up => context.KConfig.gravityJumpUp,
                 JumpState.Apex => context.KConfig.gravityJumpApex,
                 JumpState.Down => context.KConfig.gravityJumpDown,
-                _ => context.KConfig.gravityFall
+                _ => context.KConfig.gravityFall,
             };
         }
     }

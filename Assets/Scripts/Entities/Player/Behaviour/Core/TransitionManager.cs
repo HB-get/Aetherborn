@@ -26,7 +26,7 @@ namespace Aetherborn.Entities.Player
             {
                 ToState = to,
                 Condition = condition,
-                TransitionWeight = weight
+                TransitionWeight = weight,
             });
         }
 

@@ -582,9 +582,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 178372646}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 54f9109cca7571641a66d302f63d3bfa, type: 3}
+  m_Script: {fileID: 11500000, guid: 4488f8639598f3540886ab91f591b738, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  attackParent: {fileID: 982176476}
   attacks:
   - {fileID: 11400000, guid: f5672b1b8446e794593109d46670c0c0, type: 2}
 --- !u!114 &178372649
@@ -602,6 +603,9 @@ MonoBehaviour:
   profile: {fileID: 11400000, guid: 12b3dcbc98be710448b27ff6a2231840, type: 2}
   animator: {fileID: 1219467289}
   poses: {fileID: 178372660}
+  m: 
+  a: 
+  r: 
 --- !u!114 &178372651
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -614,7 +618,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af5a8252d6457b14b82ba89f42ab13a5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  attackParent: {fileID: 982176476}
 --- !u!114 &178372652
 MonoBehaviour:
   m_ObjectHideFlags: 0

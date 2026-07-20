@@ -9,6 +9,8 @@ namespace Aetherborn.Entities.Common
     public interface IAttack
     {
         int InstanceId { get; set; }
+        
+        AttackKey Key { get; }
         float WindupTime { get; }
         float RecoverTime { get; }
         float Duration { get; }

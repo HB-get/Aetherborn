@@ -8,10 +8,10 @@ namespace Aetherborn.Entities.Player
     public class Attacking : State
     {
         protected override ControlPriority LockedInterruptPriority => ControlPriority.Medium;
+        
         protected override void OnEnter(IBehaviourContext context, PlayerInput input, ref BehaviourFrame frame)
         {
-            frame.action.beginningAttack = true;
-            LockState();
+            
         }
 
         protected override void OnExit(IBehaviourContext context, PlayerInput input, ref BehaviourFrame frame)
@@ -21,7 +21,7 @@ namespace Aetherborn.Entities.Player
 
         protected override void OnUpdate(IBehaviourContext context, PlayerInput input, ref BehaviourFrame frame)
         {
-            frame.action.type = ActionType.Attack;
+            
         }
     }
 }

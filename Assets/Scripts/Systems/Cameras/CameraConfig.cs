@@ -13,7 +13,7 @@ namespace Aetherborn.Systems.Cameras
         public float maxZoom = 10f;
         public float movementSpeedV = 8f;
         public float movementSpeedH = 20f;
-        public float minHeight = 0f;
+        public float minHeight;
         public float maxHeight = 10f;
         public float followClearRotationAdjustment = 2f;
         public float obstructionCheckRadius = 2f;

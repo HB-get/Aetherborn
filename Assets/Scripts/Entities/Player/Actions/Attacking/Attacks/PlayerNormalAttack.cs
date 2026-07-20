@@ -7,8 +7,8 @@ namespace Aetherborn.Entities.Player
     /// Horizontal slash attack
     /// </summary>
     [System.Serializable]
-    [CreateAssetMenu(fileName = "Attack1", menuName = "Attacks/Attack1", order = 0)]
-    public class Attack1 : Attack<PlayerAttacks>
+    [CreateAssetMenu(fileName = "PlayerNormalAttack", menuName = "Attacks/PlayerNormalAttack", order = 0)]
+    public class PlayerNormalAttack : Attack
     {
         public override Vector3 GetHitboxSize(float t)
         {

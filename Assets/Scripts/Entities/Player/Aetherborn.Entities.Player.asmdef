@@ -2,9 +2,9 @@
     "name": "Aetherborn.Entities.Player",
     "rootNamespace": "Aetherborn.Entities.Player",
     "references": [
-        "Aetherborn.Core",
-        "Aetherborn.Entities.Common",
-        "Aetherborn.Systems.Animation"
+        "GUID:c072e0231e5e0b94f8f5694ff8517fb4",
+        "GUID:907d67291507a58448bf794bfffcf34e",
+        "GUID:ac6df16037856ab4f9e2121f35f30686"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

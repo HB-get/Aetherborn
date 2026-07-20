@@ -2,7 +2,7 @@
     "name": "Aetherborn.Entities.Props",
     "rootNamespace": "Aetherborn.Entities.Props",
     "references": [
-        "Aetherborn.Entities.Common"
+        "GUID:907d67291507a58448bf794bfffcf34e"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

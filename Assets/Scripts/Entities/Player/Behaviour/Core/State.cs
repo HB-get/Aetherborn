@@ -31,8 +31,6 @@ namespace Aetherborn.Entities.Player
         {
             OnEnter(context, input, ref frame);
             enteredThisFrame = true;
-            windupTimer = 0f;
-            recoverTimer = 0f;
         }
 
         /// <summary>
@@ -74,19 +72,6 @@ namespace Aetherborn.Entities.Player
         /// internal Update method for logic to run when this state is updated
         /// </summary>
         protected abstract void OnUpdate(IBehaviourContext context, PlayerInput input, ref BehaviourFrame frame);
-
-        protected float windupTimer;
-        protected float recoverTimer;
-        
-        protected virtual bool Windup()
-        {
-            return true;
-        }
-        
-        protected virtual bool Recover()
-        {
-            return true;
-        }
 
         // Locking
         protected virtual ControlPriority LockedInterruptPriority => ControlPriority.None;

@@ -2,8 +2,8 @@
     "name": "Aetherborn.Entities.Enemies",
     "rootNamespace": "Aetherborn.Entities.Enemies",
     "references": [
-        "Aetherborn.Entities.Common",
-        "Aetherborn.Systems.Animation"
+        "GUID:907d67291507a58448bf794bfffcf34e",
+        "GUID:ac6df16037856ab4f9e2121f35f30686"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

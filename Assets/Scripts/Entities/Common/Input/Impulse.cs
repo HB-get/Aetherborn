@@ -11,7 +11,7 @@ namespace Aetherborn.Entities.Common
         {
             power = 0,
             direction = Vector3.zero,
-            duration = 0
+            duration = 0,
         };
 
         public float power;

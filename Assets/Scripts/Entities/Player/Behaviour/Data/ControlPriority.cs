@@ -8,7 +8,7 @@ namespace Aetherborn.Entities.Player
         None = 0,
         Low = 10,
         Medium = 20,
-        High = 30
+        High = 30,
     }
 
 }
