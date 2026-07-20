@@ -12,7 +12,6 @@ namespace Aetherborn.Entities.Common
         KinematicsConfig KConfig { get; }
         JumpState JumpState { get; set; }
         IAttack Attack { get; }
-        InteractStatus InteractStatus { get; set; }
         GameObject InteractTarget { get; set; }
     }
     

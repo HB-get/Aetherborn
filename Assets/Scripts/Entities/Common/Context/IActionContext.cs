@@ -10,9 +10,7 @@ namespace Aetherborn.Entities.Common
         Vector3 Forward { get; }
         Collider Collider { get; }
         List<ContactHit> ContactHits { get; }
-        InteractStatus InteractStatus { get; set; }
         IAttack Attack { get; set; }
-        GameObject InteractCandidate { get; set; }
         GameObject InteractTarget { get; set; }
     }
 

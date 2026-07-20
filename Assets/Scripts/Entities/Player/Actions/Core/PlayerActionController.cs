@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using Aetherborn.Entities.Common;
 
@@ -23,6 +24,8 @@ namespace Aetherborn.Entities.Player
 
         public void Tick(IActionContext context, ActionIntent action)
         {
+            _interactController.Tick(context);
+            
             switch (action.type)
             {
                 case ActionType.AttackStart:
@@ -32,14 +35,18 @@ namespace Aetherborn.Entities.Player
                 case ActionType.AttackConclude:
                     _attackController.Tick(context, action);
                     break;
-                case ActionType.InteractionRequest:
+                case ActionType.InteractAttempt:
                     _interactController.TryStartInteract(context);
                     break;
-                case ActionType.NoAction:
-                case ActionType.Interacting:
-                default:
-                    _interactController.Tick(context);
+                case ActionType.InteractActive:
                     break;
+                case ActionType.InteractEnd:
+                    _interactController.EndInteract(context);
+                    break;
+                case ActionType.NoAction:
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException($"{name} has unhandled ActionType {action.type}.");
             }
         }
     }

@@ -11,18 +11,19 @@ namespace Aetherborn.Entities.Common
         private const float MaxRange = 3f;
         private const float CastRadius = 1f;
 
+        private GameObject _interactionCandidate;
+
         /// <summary>
         /// Interacts with the current candidate if there is one
         /// </summary>
         public void TryStartInteract(IActionContext context)
         {
-            if (!context.InteractCandidate)
+            if (!_interactionCandidate)
             {
                 return;
             }
-
-            context.InteractStatus = InteractStatus.Active;
-            context.InteractTarget = context.InteractCandidate;
+            
+            context.InteractTarget = _interactionCandidate;
         }
 
         /// <summary>
@@ -33,8 +34,13 @@ namespace Aetherborn.Entities.Common
             FindCandidate(context);
         }
 
+        public void EndInteract(IActionContext context)
+        {
+            context.InteractTarget = null;
+        }
+
         /// <summary>
-        /// Spherecasts to find a candidate for interaction
+        /// Spherecasts to set interaction candidate if one is found
         /// </summary>
         private void FindCandidate(IActionContext context)
         {
@@ -47,15 +53,22 @@ namespace Aetherborn.Entities.Common
                 GameLayers.InteractionMask
                 ))
             {
-
-                context.InteractStatus = InteractStatus.Candidate;
-                context.InteractCandidate = hitInfo.collider.gameObject;
+                if (!_interactionCandidate)
+                {
+                    // Raise event for interaction target found
+                }
+                _interactionCandidate = hitInfo.collider.gameObject;
             }
             else
             {
-                context.InteractStatus = InteractStatus.Inactive;
-                context.InteractCandidate = null;
+                if (_interactionCandidate)
+                {
+                    // Raise event for interaction target lost
+                }
+                _interactionCandidate = null;
             }
+            
+            Debug.Log(_interactionCandidate);
         }
     }
 }

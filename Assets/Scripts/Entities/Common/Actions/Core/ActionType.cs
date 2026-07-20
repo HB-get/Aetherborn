@@ -11,7 +11,8 @@ namespace Aetherborn.Entities.Common
         AttackProgress,
         AttackRecover,
         AttackConclude,
-        InteractionRequest,
-        Interacting,
+        InteractAttempt,
+        InteractActive,
+        InteractEnd,
     }
 }

@@ -126,32 +126,44 @@ namespace Aetherborn.Entities.Player
             var attackWindup = new AttackWindup();
             var attackProgress = new AttackProgress();
             var attackRecover = new AttackRecover();
-            var interact = new Interact();
+            var interacting = new Interacting();
+            var interactStart = new InteractStart();
+            var interactActive = new InteractActive();
+            var interactEnd = new InteractEnd();
             var action = new StateMachine(actionRoot, transform);
 
             actionRoot.Configure(action, null, noAction);
+            
             noAction.Configure(action, actionRoot, null);
             attacking.Configure(action, actionRoot, attackStart);
-            interact.Configure(action, actionRoot, null);
+            interacting.Configure(action, actionRoot, interactStart);
             action.transitionManager.AddTransition(noAction, attacking,
                 (context, input, state) => input.attackTrigger);
             action.transitionManager.AddTransition(attacking, noAction,
                 (context, input, state) => context.Attack == null);
-            action.transitionManager.AddTransition(noAction, interact,
-                (context, input, state) => context.InteractStatus == InteractStatus.Active);
-            action.transitionManager.AddTransition(interact, noAction,
-                (context, input, state) => state.RequestExit);
+            action.transitionManager.AddTransition(noAction, interacting,
+                (context, input, state) => input.interactTrigger);
+            action.transitionManager.AddTransition(interacting, noAction,
+                (context, input, state) => !context.InteractTarget);
 
             attackStart.Configure(action, attacking, null);
             attackWindup.Configure(action, attacking, null);
             attackProgress.Configure(action, attacking, null);
             attackRecover.Configure(action, attacking, null);
             action.transitionManager.AddTransition(attackStart, attackWindup,
-                (context, input, state) => state.RequestExit);
+                (context, input, state) => true);
             action.transitionManager.AddTransition(attackWindup, attackProgress,
                 (context, input, state) => state.RequestExit);
             action.transitionManager.AddTransition(attackProgress, attackRecover,
                 (context, input, state) => state.RequestExit);
+            
+            interactStart.Configure(action, interacting, null);
+            interactActive.Configure(action, interacting, null);
+            interactEnd.Configure(action, interacting, null);
+            action.transitionManager.AddTransition(interactStart, interactActive,
+                (context, input, state) => context.InteractTarget);
+            action.transitionManager.AddTransition(interactActive, interactEnd,
+                (context, input, state) => input.interactTrigger);
 
             action.Initialize(actionRoot);
             return action;
