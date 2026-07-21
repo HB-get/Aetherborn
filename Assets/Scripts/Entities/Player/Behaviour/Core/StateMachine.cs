@@ -16,6 +16,9 @@ namespace Aetherborn.Entities.Player
 
         private State CurrentState => _currentStateStack.Count > 0 ? _currentStateStack.Peek() : null;
         private readonly Stack<State> _currentStateStack;
+        
+        private List<State> _pathStateA = new();
+        private List<State> _pathStateB = new();
 
         /// <summary>
         /// Debug method, returns the path of the current state
@@ -38,8 +41,6 @@ namespace Aetherborn.Entities.Player
         /// </summary>
         public void Initialize(State startingState)
         {
-            _currentStateStack.Push(Root);
-
             // Populate initial state stack and run OnEnter methods
             List<State> pathToStartingState = GetPathToState(startingState);
             foreach (State state in pathToStartingState)
@@ -72,12 +73,14 @@ namespace Aetherborn.Entities.Player
         /// </summary>
         private List<State> GetPathToState(State targetState)
         {
-            List<State> path = new ();
+            List<State> path = new();
             for (State s = targetState; s != Root && s != null; s = s.Parent)
             {
                 path.Add(s);
             }
+            path.Add(Root);
             path.Reverse();
+            
             return path;
         }
 
@@ -101,6 +104,12 @@ namespace Aetherborn.Entities.Player
         private void ChangeState(State newState, IBehaviourContext context, PlayerInput input, ref BehaviourFrame frame)
         {
             State lca = FindCommonAncestor(CurrentState, newState);
+            
+            if (_currentStateStack.Count < 1)
+            {
+                Debug.LogError($"Empty state stack.");
+                return;
+            }
 
             // OnExit called leaf -> root
             while (_currentStateStack.Peek() != lca)
@@ -140,17 +149,17 @@ namespace Aetherborn.Entities.Player
         /// </summary>
         private State FindCommonAncestor(State a, State b)
         {
-            List<State> pathA = GetPathToState(a);
-            List<State> pathB = GetPathToState(b);
+            _pathStateA = GetPathToState(a);
+            _pathStateB = GetPathToState(b);
 
             State commonAncestor = Root;
-            int minLength = Math.Min(pathA.Count, pathB.Count);
+            int minLength = Math.Min(_pathStateA.Count, _pathStateB.Count);
 
             for (int i = 0; i < minLength; i++)
             {
-                if (pathA[i] == pathB[i])
+                if (_pathStateA[i] == _pathStateB[i])
                 {
-                    commonAncestor = pathA[i];
+                    commonAncestor = _pathStateA[i];
                 }
                 else
                 {

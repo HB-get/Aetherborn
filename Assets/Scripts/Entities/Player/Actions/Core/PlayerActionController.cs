@@ -24,7 +24,7 @@ namespace Aetherborn.Entities.Player
 
         public void Tick(IActionContext context, ActionIntent action)
         {
-            _interactController.Tick(context);
+            _interactController.TryFindCandidate(context);
             
             switch (action.type)
             {

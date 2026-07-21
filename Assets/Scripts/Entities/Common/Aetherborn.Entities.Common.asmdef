@@ -3,7 +3,8 @@
     "rootNamespace": "Aetherborn.Entities.Common",
     "references": [
         "GUID:c072e0231e5e0b94f8f5694ff8517fb4",
-        "GUID:ac6df16037856ab4f9e2121f35f30686"
+        "GUID:ac6df16037856ab4f9e2121f35f30686",
+        "GUID:c9c71a08204d2d7449a3f37214479761"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

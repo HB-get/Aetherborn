@@ -11,8 +11,6 @@ namespace Aetherborn.Entities.Player
     {
         protected override void OnEnter(IBehaviourContext context, PlayerInput input, ref BehaviourFrame frame)
         {
-            Debug.Log("end interact");
-            
             input.buffer.ConsumeInput(InputTypes.Interact);
             
             frame.action.type = ActionType.InteractEnd;

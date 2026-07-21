@@ -5,7 +5,7 @@ namespace Aetherborn.Entities.Common
     /// </summary>
     public interface IInputProvider
     {
-        public Impulse Impulse { get; set; }
+        
     }
 
     /// <summary>

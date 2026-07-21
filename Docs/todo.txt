@@ -1,9 +1,22 @@
-Get rid of InteractStatus, just use ActionType
-And generally try to get rid of Candidate/Target/whatever
-Press interact -> state transition to "find interact" -> sets frame.action.attemptingInteract = true -> ActionController detects this and looks for an interact -> sets context.ActionType to Interacting
+= =
+Updated StateMachine to avoid new List<State> allocations (reuses 3 private fields instead)
 
 
-Ignore unfinished code including commented out methods
+= Replacing Context =
+Go back to Kinematics -> IMotionController
+Use concrete implementations which generate the modules themselves (instead of doing it in PlayerController etc)
+Better way to add stuff to input - specifically knockbackEffect adding impulse
+
+
+ - Where have I missed using an interface where I should (SM)
+ -
+
+
+Replace service locator pattern... statics?
+Service locator, HSM use interfaces, Health (: IDamageable), elsewhere?
+All muh validation, LogError and disable or return gracefully
+
+Frame-local data taken out of context... that's stuff that's reset each frame and not persistent state
 
 bughunt
 inconsistent style or syntax

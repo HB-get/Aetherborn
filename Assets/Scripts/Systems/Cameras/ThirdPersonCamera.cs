@@ -1,6 +1,7 @@
-using Aetherborn.Core.Services;
 using Aetherborn.Core.Constants;
 using System;
+using Aetherborn.Core.Events;
+using Aetherborn.Core.Input;
 using UnityEngine;
 using static UnityEngine.GameObject;
 
@@ -19,10 +20,8 @@ namespace Aetherborn.Systems.Cameras
     /// </summary>
     public class ThirdPersonCamera : MonoBehaviour
     {
-        private InputService.CameraInputChannel _cameraInputs;
-        private GameSettingsService _settings;
+        private IEventBus _globalEvents;
         private int _collisionMask;
-        private bool _lookSubscribed;
         [SerializeField] private Transform follow;
         [SerializeField] private Transform player;
         [SerializeField] private Collider myCollider;
@@ -53,16 +52,7 @@ namespace Aetherborn.Systems.Cameras
             }
 
             _collisionMask = GameLayers.EnvironmentMask;
-
-            _cameraInputs = ServiceManager.GetService<InputService>().Camera;
-            _settings = ServiceManager.GetService<GameSettingsService>();
-
-            if (mode == CameraModes.Free)
-            {
-                SubscribeLook();
-            }
-            _cameraInputs.Zoom += OnZoom;
-            _cameraInputs.FreeLook += OnFreeLook;
+            _globalEvents = GlobalEventBus.Instance;
         }
         
         private void Start()
@@ -75,17 +65,9 @@ namespace Aetherborn.Systems.Cameras
         /// </summary>
         private void OnEnable()
         {
-            if (_cameraInputs == null)
-            {
-                return;
-            }
-
-            if (mode == CameraModes.Free)
-            {
-                SubscribeLook();
-            }
-            _cameraInputs.Zoom += OnZoom;
-            _cameraInputs.FreeLook += OnFreeLook;
+            _globalEvents?.Subscribe<LookEvent>(this, OnLook);
+            _globalEvents?.Subscribe<ZoomEvent>(this, OnZoom);
+            _globalEvents?.Subscribe<FreeLookEvent>(this, OnFreeLook);
         }
 
         /// <summary>
@@ -93,14 +75,9 @@ namespace Aetherborn.Systems.Cameras
         /// </summary>
         private void OnDisable()
         {
-            if (_cameraInputs == null)
-            {
-                return;
-            }
-
-            UnsubscribeLook();
-            _cameraInputs.Zoom -= OnZoom;
-            _cameraInputs.FreeLook -= OnFreeLook;
+            _globalEvents?.Unsubscribe<LookEvent>(OnLook);
+            _globalEvents?.Unsubscribe<ZoomEvent>(OnZoom);
+            _globalEvents?.Unsubscribe<FreeLookEvent>(OnFreeLook);
         }
 
         /// <summary>
@@ -108,23 +85,14 @@ namespace Aetherborn.Systems.Cameras
         /// </summary>
         private void ChangeMode(CameraModes newMode)
         {
-            if (_cameraInputs == null)
-            {
-                mode = newMode;
-                return;
-            }
-
             mode = newMode;
             switch (mode)
             {
                 case CameraModes.LockedOn:
                 case CameraModes.Fixed:
-                    break;
                 case CameraModes.Follow:
-                    UnsubscribeLook();
                     break;
                 case CameraModes.Free:
-                    SubscribeLook();
                     followRotation =
                         Vector3.SignedAngle(follow.forward, _lookPoint - transform.position, Vector3.up);
                     break;
@@ -301,20 +269,20 @@ namespace Aetherborn.Systems.Cameras
         /// <summary>
         /// Updates angles when the moues is moved, for free look
         /// </summary>
-        private void OnLook(Vector2 direction)
+        private void OnLook(LookEvent e)
         {
             float delta = Time.deltaTime;
 
-            if (direction.x != 0f)
+            if (e.lookDirection.x != 0f)
             {
-                followRotation += direction.x * (cameraConfig.movementSpeedH * delta) + 360f;
+                followRotation += e.lookDirection.x * (cameraConfig.movementSpeedH * delta) + 360f;
                 followRotation %= 360;
             }
 
-            if (direction.y != 0f)
+            if (e.lookDirection.y != 0f)
             {
                 _freeDistanceUp = Mathf.Clamp(
-                    _freeDistanceUp + direction.y * (cameraConfig.movementSpeedV * (delta * _settings.CameraInvertedY)),
+                    _freeDistanceUp + e.lookDirection.y * (cameraConfig.movementSpeedV * delta),
                     cameraConfig.minHeight, cameraConfig.maxHeight);
             }
         }
@@ -322,11 +290,11 @@ namespace Aetherborn.Systems.Cameras
         /// <summary>
         /// Updates the zoom level of the camera when the mouse wheel is scrolled
         /// </summary>
-        private void OnZoom(float zoomInput)
+        private void OnZoom(ZoomEvent e)
         {
             float delta = Time.deltaTime;
 
-            switch (zoomInput)
+            switch (e.zoomAmount)
             {
                 case > 0:
                     distanceAway -= cameraConfig.zoomSpeed * delta;
@@ -342,35 +310,13 @@ namespace Aetherborn.Systems.Cameras
         /// <summary>
         /// Switches the camera mode between follow and free look when the key for it is pressed 
         /// </summary>
-        private void OnFreeLook(bool freeLook)
+        private void OnFreeLook(FreeLookEvent e)
         {
             if (canFreeLook)
             {
-                ChangeMode(freeLook ? CameraModes.Free : CameraModes.Follow);
+                ChangeMode(e.isFreeLook ? CameraModes.Free : CameraModes.Follow);
             }
         }
         #endregion
-
-        private void SubscribeLook()
-        {
-            if (_cameraInputs == null || _lookSubscribed)
-            {
-                return;
-            }
-
-            _cameraInputs.Look += OnLook;
-            _lookSubscribed = true;
-        }
-
-        private void UnsubscribeLook()
-        {
-            if (_cameraInputs == null || !_lookSubscribed)
-            {
-                return;
-            }
-
-            _cameraInputs.Look -= OnLook;
-            _lookSubscribed = false;
-        }
     }
 }

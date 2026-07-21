@@ -1,8 +1,9 @@
 using Aetherborn.Core.Constants;
-using Aetherborn.Core.Services;
 using Aetherborn.Core.Utilities;
+using Aetherborn.Core.Input;
 using UnityEngine;
 using Aetherborn.Entities.Common;
+using Aetherborn.Core.Events;
 
 namespace Aetherborn.Entities.Player
 {
@@ -11,22 +12,49 @@ namespace Aetherborn.Entities.Player
     /// </summary>
     public sealed class PlayerInputProvider : MonoBehaviour, IInputProvider<PlayerInput>
     {
-        public Impulse Impulse { get; set; }
-
+        private IEventBus _globalEvents;
+        private IEventBus _localEvents;
+        
         [SerializeField] private Transform cameraTransform;
         private InputBuffer _inputBuffer;
-        private InputService.PlayerInputChannel _playerInputs;
 
         private Vector2 _inputDirection;
         private bool _sprinting;
+        
+        private Impulse _impulse;
 
         public void Awake()
         {
             _inputBuffer = new InputBuffer();
-
-            _playerInputs = ServiceManager.GetService<InputService>().Player;
+            
+            _localEvents = GetComponent<LocalEventBus>() ?? (IEventBus)GlobalEventBus.Instance;
+            _globalEvents = GlobalEventBus.Instance;
         }
         
+        private void OnEnable()
+        {
+            _localEvents?.Subscribe<ImpulseAppliedEvent>(this, OnImpulseApplied);
+
+            _globalEvents?.Subscribe<MoveInputEvent>(this, OnMoveInput);
+            _globalEvents?.Subscribe<SprintInputEvent>(this, OnSprintInput);
+            _globalEvents?.Subscribe<JumpInputEvent>(this, OnJumpInput);
+            _globalEvents?.Subscribe<DashInputEvent>(this, OnDashInput);
+            _globalEvents?.Subscribe<AttackInputEvent>(this, OnAttackInput);
+            _globalEvents?.Subscribe<InteractInputEvent>(this, OnInteractInput);
+        }
+
+        private void OnDisable()
+        {
+            _localEvents?.Unsubscribe<ImpulseAppliedEvent>(OnImpulseApplied);
+
+            _globalEvents?.Unsubscribe<MoveInputEvent>(OnMoveInput);
+            _globalEvents?.Unsubscribe<SprintInputEvent>(OnSprintInput);
+            _globalEvents?.Unsubscribe<JumpInputEvent>(OnJumpInput);
+            _globalEvents?.Unsubscribe<DashInputEvent>(OnDashInput);
+            _globalEvents?.Unsubscribe<AttackInputEvent>(OnAttackInput);
+            _globalEvents?.Unsubscribe<InteractInputEvent>(OnInteractInput);
+        }
+
         public PlayerInput Collect()
         {
             if (_inputBuffer == null)
@@ -36,7 +64,7 @@ namespace Aetherborn.Entities.Player
             
             var input = new PlayerInput
             {
-                Impulse = Impulse,
+                Impulse = _impulse,
                 buffer = _inputBuffer,
                 inputDirection = _inputDirection,
                 cameraTransform = cameraTransform,
@@ -47,72 +75,48 @@ namespace Aetherborn.Entities.Player
                 interactTrigger = _inputBuffer.IsInputActive(InputTypes.Interact),
             };
 
-            Impulse = Impulse.Default;
+            _impulse = Impulse.Default;
 
             return input;
         }
         
-        private void OnEnable()
+        private void OnImpulseApplied(ImpulseAppliedEvent e)
         {
-            if (_playerInputs == null)
+            if (e.target != gameObject)
             {
                 return;
             }
 
-            _playerInputs.Move += OnMoveInput;
-            _playerInputs.Sprint += OnSprintInput;
-            _playerInputs.Jump += OnJumpInput;
-            _playerInputs.Dash += OnDashInput;
-            _playerInputs.Attack += OnAttackInput;
-            _playerInputs.Interact += OnInteractInput;
+            _impulse = e.impulse;
         }
 
-        private void OnDisable()
-        {
-            if (_playerInputs == null)
-            {
-                return;
-            }
-
-            _playerInputs.Move -= OnMoveInput;
-            _playerInputs.Sprint -= OnSprintInput;
-            _playerInputs.Jump -= OnJumpInput;
-            _playerInputs.Dash -= OnDashInput;
-            _playerInputs.Attack -= OnAttackInput;
-            _playerInputs.Interact -= OnInteractInput;
-        }
-
-        private void OnDestroy()
-        {
-            OnDisable();
-        }
         
-        private void OnMoveInput(Vector2 moveInput)
+        private void OnMoveInput(MoveInputEvent e)
         {
-            _inputDirection = moveInput;
+            _inputDirection = e.moveInput;
         }
 
-        private void OnSprintInput(bool sprinting)
+        private void OnSprintInput(SprintInputEvent e)
         {
-            _sprinting = sprinting;
+            _sprinting = e.isSprinting;
         }
 
-        private void OnJumpInput()
+        private void OnJumpInput(JumpInputEvent e)
         {
             _inputBuffer?.AddInput(InputTypes.Jump);
         }
 
-        private void OnDashInput()
+        private void OnDashInput(DashInputEvent e)
         {
             _inputBuffer?.AddInput(InputTypes.Dash);
         }
 
-        private void OnAttackInput()
+        private void OnAttackInput(AttackInputEvent e)
         {
             _inputBuffer?.AddInput(InputTypes.Attack);
         }
 
-        private void OnInteractInput()
+        private void OnInteractInput(InteractInputEvent e)
         {
             _inputBuffer?.AddInput(InputTypes.Interact);
         }

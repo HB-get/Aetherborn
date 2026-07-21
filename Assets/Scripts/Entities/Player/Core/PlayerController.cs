@@ -8,6 +8,7 @@ namespace Aetherborn.Entities.Player
     /// </summary>
     public class PlayerController : CharacterController<PlayerInput, PlayerPoses>
     {
+#if UNITY_EDITOR
         public string m;
         public string a;
         public string r;
@@ -17,6 +18,7 @@ namespace Aetherborn.Entities.Player
             string[] stacks = ((PlayerBehaviourController)BehaviourController).GetStateStacks();
             (m, a, r) = (stacks[0], stacks[1], stacks[2]);
         }
+#endif
         
         protected override void BuildKinematics()
         {

@@ -1,4 +1,3 @@
-using Aetherborn.Core.Services;
 using Aetherborn.Core.Utilities;
 using Aetherborn.Systems.Animation;
 using System;
@@ -75,8 +74,6 @@ namespace Aetherborn.Entities.Common
                     profile.characterConfig, profile.kinematicsConfig, gameObject, transform, col);
             }
 
-            Pauser.Init(ServiceManager.GetService<PauseService>(), this);
-            
             if (animator != null)
             {
                 animator.runtimeAnimatorController = null;

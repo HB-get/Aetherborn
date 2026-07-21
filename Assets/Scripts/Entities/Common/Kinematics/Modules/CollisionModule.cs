@@ -80,6 +80,8 @@ namespace Aetherborn.Entities.Common
                 {
                     if (!col)
                     {
+                        // It's a Collider[10], any active colliders will be at the start
+                        // When it hits a null there's no more after that
                         return;
                     }
                     

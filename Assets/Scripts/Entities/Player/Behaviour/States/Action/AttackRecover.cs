@@ -26,9 +26,9 @@ namespace Aetherborn.Entities.Player
         protected override void OnUpdate(IBehaviourContext context, PlayerInput input, ref BehaviourFrame frame)
         {
             frame.action.type = ActionType.AttackRecover;
-            frame.action.progress = Mathf.Clamp01(_timer / context.Attack.Duration);
-            
             _timer += Time.deltaTime;
+            frame.action.progress = Mathf.Clamp01(_timer / context.Attack.RecoverTime);
+            
             // ReSharper disable once InvertIf
             if (_timer >= context.Attack.RecoverTime)
             {

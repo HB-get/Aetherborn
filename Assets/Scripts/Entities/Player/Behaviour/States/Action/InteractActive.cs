@@ -11,7 +11,7 @@ namespace Aetherborn.Entities.Player
     {
         protected override void OnEnter(IBehaviourContext context, PlayerInput input, ref BehaviourFrame frame)
         {
-            Debug.Log("active interact");
+            
         }
 
         protected override void OnExit(IBehaviourContext context, PlayerInput input, ref BehaviourFrame frame)

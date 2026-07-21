@@ -1,4 +1,5 @@
 using UnityEngine;
+using Aetherborn.Core.Events;
 
 namespace Aetherborn.Entities.Common
 {
@@ -9,26 +10,23 @@ namespace Aetherborn.Entities.Common
     public class KnockbackEffect : ContactEffect
     {
         [SerializeField] private float power;
-        [SerializeField] private float duration;
         [SerializeField] private Vector3 direction;
+        [SerializeField] private float duration;
         [SerializeField] private float cooldown;
-
-        public KnockbackEffect(float power, float duration, Vector3 direction)
-        {
-            this.power = power;
-            this.duration = duration;
-            this.direction = direction;
-        }
 
         public override void Apply(GameObject gameObject, ContactHit hit)
         {
-            if (!gameObject.TryGetComponent(out IInputProvider inputProvider))
+            if (!gameObject.TryGetComponent(out LocalEventBus eventBus))
             {
                 return;
             }
 
             Vector3 dir = direction == Vector3.zero ? hit.normal : direction;
-            inputProvider.Impulse = new Impulse(power, dir, duration);
+            eventBus.Publish(new ImpulseAppliedEvent(
+                gameObject,
+                hit.col.gameObject,
+                new Impulse(power, dir, duration)
+                ));
         }
     }
 }

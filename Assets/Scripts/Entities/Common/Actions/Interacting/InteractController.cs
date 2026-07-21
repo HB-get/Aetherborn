@@ -26,14 +26,6 @@ namespace Aetherborn.Entities.Common
             context.InteractTarget = _interactionCandidate;
         }
 
-        /// <summary>
-        /// Update Interactions for the current physics frame
-        /// </summary>
-        public void Tick(IActionContext context)
-        {
-            FindCandidate(context);
-        }
-
         public void EndInteract(IActionContext context)
         {
             context.InteractTarget = null;
@@ -42,7 +34,7 @@ namespace Aetherborn.Entities.Common
         /// <summary>
         /// Spherecasts to set interaction candidate if one is found
         /// </summary>
-        private void FindCandidate(IActionContext context)
+        public void TryFindCandidate(IActionContext context)
         {
             // Get all interactions
             if (Physics.SphereCast(
@@ -67,8 +59,6 @@ namespace Aetherborn.Entities.Common
                 }
                 _interactionCandidate = null;
             }
-            
-            Debug.Log(_interactionCandidate);
         }
     }
 }
