@@ -1,4 +1,3 @@
-using System;
 using Aetherborn.Core.Events;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -64,7 +63,7 @@ namespace Aetherborn.Core.Input
             if (context.performed || context.canceled)
             {
                 _globalBus.Publish(
-                    new MoveInputEvent(context.ReadValue<Vector2>())
+                    new MoveInputEvent(this, context.ReadValue<Vector2>())
                     );
             }
         }
@@ -74,13 +73,13 @@ namespace Aetherborn.Core.Input
             if (context.performed)
             {
                 _globalBus.Publish(
-                    new SprintInputEvent(true)
+                    new SprintInputEvent(this, true)
                     );
             }
             else if (context.canceled)
             {
                 _globalBus.Publish(
-                    new SprintInputEvent(false)
+                    new SprintInputEvent(this, false)
                     );
             }
         }
@@ -90,7 +89,7 @@ namespace Aetherborn.Core.Input
             if (context.started)
             {
                 _globalBus.Publish(
-                    new JumpInputEvent()
+                    new JumpInputEvent(this)
                     );
             }
         }
@@ -100,7 +99,7 @@ namespace Aetherborn.Core.Input
             if (context.started)
             {
                 _globalBus.Publish(
-                    new DashInputEvent()
+                    new DashInputEvent(this)
                     );
             }
         }
@@ -110,7 +109,7 @@ namespace Aetherborn.Core.Input
             if (context.performed)
             {
                 _globalBus.Publish(
-                    new AttackInputEvent()
+                    new AttackInputEvent(this)
                     );
             }
         }
@@ -120,7 +119,7 @@ namespace Aetherborn.Core.Input
             if (context.started)
             {
                 _globalBus.Publish(
-                    new InteractInputEvent()
+                    new InteractInputEvent(this)
                     );
             }
         }
@@ -130,7 +129,7 @@ namespace Aetherborn.Core.Input
             if (context.performed || context.canceled)
             {
                 _globalBus.Publish(
-                    new LookEvent(context.ReadValue<Vector2>())
+                    new LookEvent(this, context.ReadValue<Vector2>())
                     );
             }
         }
@@ -140,7 +139,7 @@ namespace Aetherborn.Core.Input
             if (context.performed)
             {
                 _globalBus.Publish(
-                    new ZoomEvent(context.ReadValue<float>())
+                    new ZoomEvent(gameObject, context.ReadValue<float>())
                     );
             }
         }
@@ -150,13 +149,13 @@ namespace Aetherborn.Core.Input
             if (context.performed)
             {
                 _globalBus.Publish(
-                    new FreeLookEvent(true)
+                    new FreeLookEvent(this, true)
                     );
             }
             else if (context.canceled)
             {
                 _globalBus.Publish(
-                    new FreeLookEvent(false)
+                    new FreeLookEvent(this, false)
                     );
             }
         }
@@ -166,7 +165,7 @@ namespace Aetherborn.Core.Input
             if (context.started)
             {
                 _globalBus.Publish(
-                    new PauseInputEvent()
+                    new PauseInputEvent(this)
                 );
             }
         }

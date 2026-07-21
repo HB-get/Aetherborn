@@ -1,6 +1,4 @@
-= =
-Updated StateMachine to avoid new List<State> allocations (reuses 3 private fields instead)
-
+All events need mono (UnityEngine.Object) as source. Global don't need target though?
 
 = Replacing Context =
 Go back to Kinematics -> IMotionController

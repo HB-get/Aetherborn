@@ -1,10 +1,16 @@
+using Aetherborn.Core.Events;
 using UnityEngine;
 
 namespace Aetherborn.Entities.Common
 {
-    public readonly struct DeathEvent
+    public readonly struct DeathEvent : IEvent
     {
-        public readonly MonoBehaviour target;
-        public DeathEvent(MonoBehaviour target) => this.target = target;
+        public Object Source { get; }
+        
+        public DeathEvent(Object source)
+        {
+            Source = source;
+        }
+        
     }
 }

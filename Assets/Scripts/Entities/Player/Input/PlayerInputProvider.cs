@@ -82,11 +82,6 @@ namespace Aetherborn.Entities.Player
         
         private void OnImpulseApplied(ImpulseAppliedEvent e)
         {
-            if (e.target != gameObject)
-            {
-                return;
-            }
-
             _impulse = e.impulse;
         }
 

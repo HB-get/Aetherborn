@@ -6,7 +6,7 @@ namespace Aetherborn.Core.Events
 {
     public class EventBus : MonoBehaviour, IEventBus
     {
-        private Dictionary<Type, List<Subscription>> _subscriptions = new();
+        private readonly Dictionary<Type, List<Subscription>> _subscriptions = new();
 
         private sealed class Subscription
         {

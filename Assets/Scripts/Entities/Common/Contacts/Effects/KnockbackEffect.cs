@@ -24,7 +24,6 @@ namespace Aetherborn.Entities.Common
             Vector3 dir = direction == Vector3.zero ? hit.normal : direction;
             eventBus.Publish(new ImpulseAppliedEvent(
                 gameObject,
-                hit.col.gameObject,
                 new Impulse(power, dir, duration)
                 ));
         }

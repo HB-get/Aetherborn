@@ -16,6 +16,7 @@ namespace Aetherborn.Core.Utilities
         {
             _globalEvents = GlobalEventBus.Instance;
 
+            // ReSharper disable once InvertIf
             if (!target)
             {
                 Debug.LogError($"{name} PausableObject target is not set.");

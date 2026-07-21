@@ -1,18 +1,18 @@
+using Aetherborn.Core.Events;
 using UnityEngine;
 
 namespace Aetherborn.Entities.Common
 {
-    public readonly struct ImpulseAppliedEvent
+    public readonly struct ImpulseAppliedEvent : IEvent
     {
-        public readonly GameObject source;
-        public readonly GameObject target;
+        public Object Source { get; }
 
         public readonly Impulse impulse;
         
-        public ImpulseAppliedEvent(GameObject source, GameObject target, Impulse impulse)
+        public ImpulseAppliedEvent(Object source, Impulse impulse)
         {
-            this.source = source;
-            this.target = target;
+            Source = source;
+            
             this.impulse = impulse;
         }
     }

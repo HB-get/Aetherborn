@@ -1,20 +1,21 @@
+using Aetherborn.Core.Events;
 using UnityEngine;
 
 namespace Aetherborn.Entities.Common
 {
-    public readonly struct ContactAppliedEvent
+    public readonly struct ContactAppliedEvent : IEvent
     {
-        public readonly GameObject target;
+        public Object Source { get; }
+        
         public readonly ContactHit hit;
         public readonly ContactEffect effect;
-        public readonly GameObject source;
         
-        public ContactAppliedEvent(GameObject target, ContactHit hit, ContactEffect effect, GameObject source)
+        public ContactAppliedEvent(Object source, ContactHit hit, ContactEffect effect)
         {
-            this.target = target;
+            Source = source;
+            
             this.hit = hit;
             this.effect = effect;
-            this.source = source;
         }
     }
 }

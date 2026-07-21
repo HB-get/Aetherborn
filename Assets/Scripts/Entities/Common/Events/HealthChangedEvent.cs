@@ -1,18 +1,19 @@
+using Aetherborn.Core.Events;
 using UnityEngine;
 
 namespace Aetherborn.Entities.Common
 {
-    public readonly struct HealthChangedEvent
+    public readonly struct HealthChangedEvent : IEvent
     {
-        public readonly int newHealth;
-        public readonly float maxHealth;
-        public readonly MonoBehaviour target; // the entity whose health changed
+        public Object Source { get; }
+        
+        public readonly int healthChange;
 
-        public HealthChangedEvent(int newHealth, float maxHealth, MonoBehaviour target)
+        public HealthChangedEvent(Object source, int healthChange)
         {
-            this.newHealth = newHealth;
-            this.maxHealth = maxHealth;
-            this.target = target;
+            Source = source;
+            
+            this.healthChange = healthChange;
         }
     }
 }

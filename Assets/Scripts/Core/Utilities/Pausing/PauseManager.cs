@@ -47,7 +47,7 @@ namespace Aetherborn.Core.Utilities
             
             Time.timeScale = _isPaused ? 0f : 1f;
             _globalEvents.Publish(
-                new PauseGameEvent(_isPaused)
+                new PauseGameEvent(this, _isPaused)
                 );
         }
     }

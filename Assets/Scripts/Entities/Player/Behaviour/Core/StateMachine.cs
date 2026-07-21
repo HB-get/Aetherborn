@@ -107,7 +107,7 @@ namespace Aetherborn.Entities.Player
             
             if (_currentStateStack.Count < 1)
             {
-                Debug.LogError($"Empty state stack.");
+                Debug.LogError("Empty state stack.");
                 return;
             }
 

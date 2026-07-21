@@ -1,11 +1,18 @@
+using Aetherborn.Core.Events;
+using UnityEngine;
+
 namespace Aetherborn.Core.Input
 {
     public readonly struct FreeLookEvent
     {
-        public readonly bool isFreeLook;
+        public Object Source { get; }
         
-        public FreeLookEvent(bool isFreeLook)
+        public readonly bool isFreeLook;
+
+        public FreeLookEvent(Object source, bool isFreeLook)
         {
+            Source = source;
+            
             this.isFreeLook = isFreeLook;
         }
     }

@@ -34,15 +34,12 @@ namespace Aetherborn.Entities.Common
         // ReSharper disable once MemberCanBePrivate.Global
         protected ContactResolver Contacts { get; set; }
         // ReSharper disable once MemberCanBePrivate.Global
-        protected PausableObject Pauser { get; set; }
-        // ReSharper disable once MemberCanBePrivate.Global
         protected CharacterContext Context { get; set; }
         
         protected virtual void Awake()
         {
             // Core components
             Contacts = GetComponent<ContactResolver>();
-            Pauser = GetComponent<PausableObject>();
             
             // Auto-discover optional components
             if (animator == null)
