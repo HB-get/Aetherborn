@@ -5,10 +5,9 @@ namespace Aetherborn.Systems.Animation
     /// <summary>
     /// Static singleton class to set animation curves in the inspector
     /// </summary>
-    public class CurveLibrary : MonoBehaviour
+    [CreateAssetMenu(fileName = "CurveLibrary", menuName = "Misc/CurveLibrary", order = 0)]
+    public class CurveLibrary : ScriptableObject
     {
-        public static CurveLibrary Instance;
-
         [Header("Blend Curves")]
         public AnimationCurve linear;
         public AnimationCurve easeInOut;
@@ -21,17 +20,6 @@ namespace Aetherborn.Systems.Animation
         public AnimationCurve heavyImpact;
         public AnimationCurve recoil;
 
-        private void Awake()
-        {
-            if (Instance && Instance != this)
-            {
-                Destroy(gameObject);
-                return;
-            }
-
-            Instance = this;
-            DontDestroyOnLoad(gameObject);
-        }
     }
 
 }

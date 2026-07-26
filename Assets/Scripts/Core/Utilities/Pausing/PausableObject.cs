@@ -10,11 +10,11 @@ namespace Aetherborn.Core.Utilities
     {
         [SerializeField] private MonoBehaviour target; // The script to disable on pause
         private bool _wasEnabled = true;
-        private IEventBus _globalEvents;
+        private IEventBus _pauseBus;
 
         private void Awake()
         {
-            _globalEvents = GlobalEventBus.Instance;
+            _pauseBus = PauseManager.Bus;
 
             // ReSharper disable once InvertIf
             if (!target)
@@ -26,12 +26,12 @@ namespace Aetherborn.Core.Utilities
 
         private void OnEnable()
         {
-            _globalEvents?.Subscribe<PauseGameEvent>(this, OnPauseGame);
+            _pauseBus?.Subscribe<PauseGameEvent>(this, OnPauseGame);
         }
 
         private void OnDisable()
         {
-            _globalEvents?.Unsubscribe<PauseGameEvent>(OnPauseGame);
+            _pauseBus?.Unsubscribe<PauseGameEvent>(OnPauseGame);
         }
 
         /// <summary>

@@ -1,0 +1,14 @@
+namespace Aetherborn.Entities.Common
+{
+    /// <summary>
+    /// Used by characters to decide on behaviour and communicate intent each physics frame
+    /// </summary>
+    public interface IBehaviourController<in TInput>
+        where TInput : IInput
+    {
+        /// <summary>
+        /// Update for the current physics frame and return a BehaviourFrame
+        /// </summary>
+        public void Tick(CharacterContext ctx,  TInput input);
+    }
+}

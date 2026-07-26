@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Aetherborn.Entities.Common
 {
-    public readonly struct DeathEvent : IEvent
+    public struct DeathEvent : IEvent
     {
         public Object Source { get; }
         

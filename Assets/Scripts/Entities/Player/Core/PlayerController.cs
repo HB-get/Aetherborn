@@ -6,24 +6,11 @@ namespace Aetherborn.Entities.Player
     /// <summary>
     /// Implementation of CharacterController for the player
     /// </summary>
-    public class PlayerController : CharacterController<PlayerInput, PlayerPoses>
+    public class PlayerController : CharacterController<PlayerInput>
     {
-#if UNITY_EDITOR
-        public string m;
-        public string a;
-        public string r;
-
-        private void LateUpdate()
+        protected override IKinematicsController BuildKinematics()
         {
-            string[] stacks = ((PlayerBehaviourController)BehaviourController).GetStateStacks();
-            (m, a, r) = (stacks[0], stacks[1], stacks[2]);
-        }
-#endif
-        
-        protected override void BuildKinematics()
-        {
-            KinematicsController = new CharacterKinematics();
-            KinematicsController.AddModules(
+            return new CharacterKinematics(
                 new MovementModule(),
                 new LedgeModule(),
                 new WallModule(),
@@ -33,41 +20,37 @@ namespace Aetherborn.Entities.Player
             );
         }
 
-        protected override void BuildAnimation()
+        protected override IBehaviourController<PlayerInput> BuildBehaviour(CharacterContext ctx)
         {
-            AnimationController = new PlayerAnimation(animator, poses);
-        }
-
-        protected override IBehaviourController<PlayerInput> BuildBehaviour()
-        {
-            StateMachine reaction = SetupReactionHSM();
-            StateMachine motion = SetupMotionHSM();
-            StateMachine action = SetupActionHSM();
+            PlayerInput dummyInput = new ();
+            StateMachine<PlayerInput> reaction = SetupReactionHSM(ctx, dummyInput);
+            StateMachine<PlayerInput> motion = SetupMotionHSM(ctx, dummyInput);
+            StateMachine<PlayerInput> action = SetupActionHSM(ctx, dummyInput);
             return new PlayerBehaviourController(reaction, motion, action);
         }
 
-        private StateMachine SetupReactionHSM()
+        private StateMachine<PlayerInput> SetupReactionHSM(CharacterContext context, PlayerInput inp)
         {
-            var reactionRoot = new RootState();
+            var reactionRoot = new PlayerRootState();
             var noReaction = new NoReaction();
             var knockbackState = new KnockbackState();
-            var reaction = new StateMachine(reactionRoot, transform);
+            StateMachine<PlayerInput> reaction = new (reactionRoot);
 
-            reactionRoot.Configure(reaction, null, noReaction);
-            noReaction.Configure(reaction, reactionRoot, null);
-            knockbackState.Configure(reaction, reactionRoot, null);
+            reactionRoot.Configure(null, noReaction);
+            noReaction.Configure(reactionRoot, null);
+            knockbackState.Configure(reactionRoot, null);
             reaction.transitionManager.AddTransition(noReaction, knockbackState,
-                (context, input, state) => input.Impulse.power > 0);
+                (ctx, input, state) => input.Impulse.power > 0);
             reaction.transitionManager.AddTransition(knockbackState, noReaction,
-                (context, input, state) => state.RequestExit);
+                (ctx, input, state) => state.RequestExit);
 
-            reaction.Initialize(reactionRoot);
+            reaction.Initialize(context, inp, reactionRoot);
             return reaction;
         }
 
-        private StateMachine SetupMotionHSM()
+        private StateMachine<PlayerInput> SetupMotionHSM(CharacterContext context, PlayerInput inp)
         {
-            var motionRoot = new RootState();
+            var motionRoot = new PlayerRootState();
             var grounded = new Grounded();
             var airborne = new Airborne();
             var airIdle = new AirIdle();
@@ -77,51 +60,51 @@ namespace Aetherborn.Entities.Player
             var startJump = new StartJump();
             var walking = new Walking();
             var sprinting = new Sprinting();
-            var motion = new StateMachine(motionRoot, transform);
+            StateMachine<PlayerInput> motion = new (motionRoot);
 
-            motionRoot.Configure(motion, null, grounded);
-            grounded.Configure(motion, motionRoot, idle);
-            airborne.Configure(motion, motionRoot, airIdle);
+            motionRoot.Configure(null, grounded);
+            grounded.Configure(motionRoot, idle);
+            airborne.Configure(motionRoot, airIdle);
             motion.transitionManager.AddTransition(grounded, airborne,
-                (context, input, state) => !context.IsGrounded);
+                (ctx, input, state) => !ctx.Status.IsGrounded);
             motion.transitionManager.AddTransition(airborne, grounded,
-                (context, input, state) => context.IsGrounded);
+                (ctx, input, state) => ctx.Status.IsGrounded);
 
-            airIdle.Configure(motion, airborne, null);
-            airMoving.Configure(motion, airborne, null);
+            airIdle.Configure(airborne, null);
+            airMoving.Configure(airborne, null);
             motion.transitionManager.AddTransition(airIdle, airMoving,
-                (context, input, state) => input.inputDirection != Vector2.zero);
+                (ctx, input, state) => input.inputDirection != Vector2.zero);
             motion.transitionManager.AddTransition(airMoving, airIdle,
-                (context, input, state) => input.inputDirection == Vector2.zero);
+                (ctx, input, state) => input.inputDirection == Vector2.zero);
 
-            idle.Configure(motion, grounded, null);
-            moving.Configure(motion, grounded, walking);
-            startJump.Configure(motion, grounded, null);
+            idle.Configure(grounded, null);
+            moving.Configure(grounded, walking);
+            startJump.Configure(grounded, null);
             motion.transitionManager.AddTransition(idle, moving,
-                (context, input, state) => input.inputDirection != Vector2.zero);
+                (ctx, input, state) => input.inputDirection != Vector2.zero);
             motion.transitionManager.AddTransition(moving, idle,
-                (context, input, state) => input.inputDirection == Vector2.zero);
+                (ctx, input, state) => input.inputDirection == Vector2.zero);
             motion.transitionManager.AddTransition(idle, startJump,
-                (context, input, state) => input.jumpTrigger);
+                (ctx, input, state) => input.jumpTrigger);
             motion.transitionManager.AddTransition(moving, startJump,
-                (context, input, state) => input.jumpTrigger);
+                (ctx, input, state) => input.jumpTrigger);
             motion.transitionManager.AddTransition(startJump, idle,
-                (context, input, state) => !input.jumpTrigger);
+                (ctx, input, state) => !input.jumpTrigger);
 
-            walking.Configure(motion, moving, null);
-            sprinting.Configure(motion, moving, null);
+            walking.Configure(moving, null);
+            sprinting.Configure(moving, null);
             motion.transitionManager.AddTransition(walking, sprinting,
-                (context, input, state) => input.sprinting);
+                (ctx, input, state) => input.sprinting);
             motion.transitionManager.AddTransition(sprinting, walking,
-                (context, input, state) => !input.sprinting);
+                (ctx, input, state) => !input.sprinting);
 
-            motion.Initialize(idle);
+            motion.Initialize(context, inp, idle);
             return motion;
         }
 
-        private StateMachine SetupActionHSM()
+        private StateMachine<PlayerInput> SetupActionHSM(CharacterContext context, PlayerInput inp)
         {
-            var actionRoot = new RootState();
+            var actionRoot = new PlayerRootState();
             var noAction = new NoAction();
             var attacking = new Attacking();
             var attackStart = new AttackStart();
@@ -132,42 +115,42 @@ namespace Aetherborn.Entities.Player
             var interactStart = new InteractStart();
             var interactActive = new InteractActive();
             var interactEnd = new InteractEnd();
-            var action = new StateMachine(actionRoot, transform);
+            StateMachine<PlayerInput> action = new (actionRoot);
 
-            actionRoot.Configure(action, null, noAction);
+            actionRoot.Configure(null, noAction);
             
-            noAction.Configure(action, actionRoot, null);
-            attacking.Configure(action, actionRoot, attackStart);
-            interacting.Configure(action, actionRoot, interactStart);
+            noAction.Configure(actionRoot, null);
+            attacking.Configure(actionRoot, attackStart);
+            interacting.Configure(actionRoot, interactStart);
             action.transitionManager.AddTransition(noAction, attacking,
-                (context, input, state) => input.attackTrigger);
+                (ctx, input, state) => input.attackTrigger);
             action.transitionManager.AddTransition(attacking, noAction,
-                (context, input, state) => context.Attack == null);
+                (ctx, input, state) => ctx.Status.Attack == null);
             action.transitionManager.AddTransition(noAction, interacting,
-                (context, input, state) => input.interactTrigger);
+                (ctx, input, state) => input.interactTrigger);
             action.transitionManager.AddTransition(interacting, noAction,
-                (context, input, state) => !context.InteractTarget);
+                (ctx, input, state) => !ctx.Status.InteractTarget);
 
-            attackStart.Configure(action, attacking, null);
-            attackWindup.Configure(action, attacking, null);
-            attackProgress.Configure(action, attacking, null);
-            attackRecover.Configure(action, attacking, null);
+            attackStart.Configure(attacking, null);
+            attackWindup.Configure(attacking, null);
+            attackProgress.Configure(attacking, null);
+            attackRecover.Configure(attacking, null);
             action.transitionManager.AddTransition(attackStart, attackWindup,
-                (context, input, state) => true);
+                (ctx, input, state) => state.RequestExit);
             action.transitionManager.AddTransition(attackWindup, attackProgress,
-                (context, input, state) => state.RequestExit);
+                (ctx, input, state) => state.RequestExit);
             action.transitionManager.AddTransition(attackProgress, attackRecover,
-                (context, input, state) => state.RequestExit);
+                (ctx, input, state) => state.RequestExit);
             
-            interactStart.Configure(action, interacting, null);
-            interactActive.Configure(action, interacting, null);
-            interactEnd.Configure(action, interacting, null);
+            interactStart.Configure(interacting, null);
+            interactActive.Configure(interacting, null);
+            interactEnd.Configure(interacting, null);
             action.transitionManager.AddTransition(interactStart, interactActive,
-                (context, input, state) => context.InteractTarget);
+                (ctx, input, state) => ctx.Status.InteractTarget);
             action.transitionManager.AddTransition(interactActive, interactEnd,
-                (context, input, state) => input.interactTrigger);
+                (ctx, input, state) => input.interactTrigger);
 
-            action.Initialize(actionRoot);
+            action.Initialize(context, inp, actionRoot);
             return action;
         }
     }

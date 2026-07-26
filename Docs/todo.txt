@@ -1,20 +1,9 @@
-All events need mono (UnityEngine.Object) as source. Global don't need target though?
+15. Attack Deduplication Optimization
+ContactResolver._consumedAttackIds scans a Queue for duplicates (O(n)). A HashSet with timed eviction would be O(1).
 
-= Replacing Context =
-Go back to Kinematics -> IMotionController
-Use concrete implementations which generate the modules themselves (instead of doing it in PlayerController etc)
-Better way to add stuff to input - specifically knockbackEffect adding impulse
+ - Where have I missed using an interface where I should (SM?)
+ - Where have I used an interface where I shouldn't bother (only accessed within itself)
 
-
- - Where have I missed using an interface where I should (SM)
- -
-
-
-Replace service locator pattern... statics?
-Service locator, HSM use interfaces, Health (: IDamageable), elsewhere?
-All muh validation, LogError and disable or return gracefully
-
-Frame-local data taken out of context... that's stuff that's reset each frame and not persistent state
 
 bughunt
 inconsistent style or syntax
@@ -22,42 +11,13 @@ public fields that should be properties
 order should be public fields/properties -> private fields/properties -> unity lifecycle methods -> public methods -> private methods
 anywhere I should be validating (e.g. missing references in inspector or anything else should tell you what object and what's missing)
 
-Destroy playablegraphs on destroy
-
 = Bugs =
 
 = Todo =
-	Split velocity
-	Replace impulse system
-	Replace step up
-	Replace step down
-	Figure out virtual ledges - maybe fine as is?
-	Bugfix Stepping
-	Pretty up stepping (e.g. remove duplicate checks)
-	Hitting roof should set velocity = 0
-	Interactions
-	Interactions timer
-	Weapon Manager
-	forced motion/knockback system
-	Rotation
-	Action (attack)
-	Action (interface)
-	Volume interactions
-	Non-kinematic objects
-	Interface up CharacterContext
-	Comment everything
-	Check namespaces for everything
-	Renaming things (Interaction, interface?)
-	Reorganization and tidying up
-	Lint
-	Do the Context fixes
-	Fix InputBuffer
-	Fix roof bug
-	Reorganize files
-Tune up
-Rework Installers (data driven behaviour? State stack doesn't have a context/blank input to Enter with initially)
-Rework attack registry
-Rework pose library
+Rework attack "have hit this"
+_wasTouching in ContactResolver
+
+
 More animation
 Documentation
 Demo level

@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Aetherborn.Core.Input
 {
-    public readonly struct DashInputEvent : IEvent
+    public struct DashInputEvent : IEvent
     {
         public Object Source { get; }
 

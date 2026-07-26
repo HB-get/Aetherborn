@@ -7,19 +7,19 @@ namespace Aetherborn.Core.Input
     /// <summary>
     /// Service class that controls action maps and exposes action map events as channels
     /// </summary>
-    public sealed class InputManager : MonoBehaviour,
+    public sealed class InputManager : EventBus,
         GameInput.IPlayerActions,
         GameInput.ICameraActions,
         GameInput.IGameActions,
         GameInput.IUIActions
     {
         private GameInput _input;
-        private IEventBus _globalBus;
+        public static IEventBus Bus { get; private set; }
 
         private void Awake()
         {
             _input = new GameInput();
-            _globalBus = GlobalEventBus.Instance;
+            Bus = this;
 
             _input.Player.SetCallbacks(this);
             _input.Camera.SetCallbacks(this);
@@ -58,113 +58,113 @@ namespace Aetherborn.Core.Input
 
         #region GameInput callbacks
 
-        public void OnMove(InputAction.CallbackContext context)
+        public void OnMove(InputAction.CallbackContext ctx)
         {
-            if (context.performed || context.canceled)
+            if (ctx.performed || ctx.canceled)
             {
-                _globalBus.Publish(
-                    new MoveInputEvent(this, context.ReadValue<Vector2>())
+                Bus.Publish(
+                    new MoveInputEvent(this, ctx.ReadValue<Vector2>())
                     );
             }
         }
 
-        public void OnSprint(InputAction.CallbackContext context)
+        public void OnSprint(InputAction.CallbackContext ctx)
         {
-            if (context.performed)
+            if (ctx.performed)
             {
-                _globalBus.Publish(
+                Bus.Publish(
                     new SprintInputEvent(this, true)
                     );
             }
-            else if (context.canceled)
+            else if (ctx.canceled)
             {
-                _globalBus.Publish(
+                Bus.Publish(
                     new SprintInputEvent(this, false)
                     );
             }
         }
 
-        public void OnJump(InputAction.CallbackContext context)
+        public void OnJump(InputAction.CallbackContext ctx)
         {
-            if (context.started)
+            if (ctx.started)
             {
-                _globalBus.Publish(
+                Bus.Publish(
                     new JumpInputEvent(this)
                     );
             }
         }
 
-        public void OnDash(InputAction.CallbackContext context)
+        public void OnDash(InputAction.CallbackContext ctx)
         {
-            if (context.started)
+            if (ctx.started)
             {
-                _globalBus.Publish(
+                Bus.Publish(
                     new DashInputEvent(this)
                     );
             }
         }
 
-        public void OnAttack(InputAction.CallbackContext context)
+        public void OnAttack(InputAction.CallbackContext ctx)
         {
-            if (context.performed)
+            if (ctx.performed)
             {
-                _globalBus.Publish(
+                Bus.Publish(
                     new AttackInputEvent(this)
                     );
             }
         }
 
-        public void OnInteract(InputAction.CallbackContext context)
+        public void OnInteract(InputAction.CallbackContext ctx)
         {
-            if (context.started)
+            if (ctx.started)
             {
-                _globalBus.Publish(
+                Bus.Publish(
                     new InteractInputEvent(this)
                     );
             }
         }
 
-        public void OnLook(InputAction.CallbackContext context)
+        public void OnLook(InputAction.CallbackContext ctx)
         {
-            if (context.performed || context.canceled)
+            if (ctx.performed || ctx.canceled)
             {
-                _globalBus.Publish(
-                    new LookEvent(this, context.ReadValue<Vector2>())
+                Bus.Publish(
+                    new LookEvent(this, ctx.ReadValue<Vector2>())
                     );
             }
         }
 
-        public void OnZoom(InputAction.CallbackContext context)
+        public void OnZoom(InputAction.CallbackContext ctx)
         {
-            if (context.performed)
+            if (ctx.performed)
             {
-                _globalBus.Publish(
-                    new ZoomEvent(gameObject, context.ReadValue<float>())
+                Bus.Publish(
+                    new ZoomEvent(gameObject, ctx.ReadValue<float>())
                     );
             }
         }
 
-        public void OnFreeLook(InputAction.CallbackContext context)
+        public void OnFreeLook(InputAction.CallbackContext ctx)
         {
-            if (context.performed)
+            if (ctx.performed)
             {
-                _globalBus.Publish(
+                Bus.Publish(
                     new FreeLookEvent(this, true)
                     );
             }
-            else if (context.canceled)
+            else if (ctx.canceled)
             {
-                _globalBus.Publish(
+                Bus.Publish(
                     new FreeLookEvent(this, false)
                     );
             }
         }
 
-        public void OnPause(InputAction.CallbackContext context)
+        public void OnPause(InputAction.CallbackContext ctx)
         {
-            if (context.started)
+            if (ctx.started)
             {
-                _globalBus.Publish(
+                Bus.Publish(
                     new PauseInputEvent(this)
                 );
             }

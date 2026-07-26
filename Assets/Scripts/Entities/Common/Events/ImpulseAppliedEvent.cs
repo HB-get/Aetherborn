@@ -3,11 +3,11 @@ using UnityEngine;
 
 namespace Aetherborn.Entities.Common
 {
-    public readonly struct ImpulseAppliedEvent : IEvent
+    public struct ImpulseAppliedEvent : IEvent
     {
         public Object Source { get; }
 
-        public readonly Impulse impulse;
+        public Impulse impulse;
         
         public ImpulseAppliedEvent(Object source, Impulse impulse)
         {

@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Aetherborn.Core.Utilities
 {
-    public readonly struct PauseGameEvent : IEvent
+    public struct PauseGameEvent : IEvent
     {
         public Object Source { get; }
         

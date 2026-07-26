@@ -20,7 +20,7 @@ namespace Aetherborn.Systems.Cameras
     /// </summary>
     public class ThirdPersonCamera : MonoBehaviour
     {
-        private IEventBus _globalEvents;
+        private IEventBus _inputBus;
         private int _collisionMask;
         [SerializeField] private Transform follow;
         [SerializeField] private Transform player;
@@ -52,7 +52,7 @@ namespace Aetherborn.Systems.Cameras
             }
 
             _collisionMask = GameLayers.EnvironmentMask;
-            _globalEvents = GlobalEventBus.Instance;
+            _inputBus = InputManager.Bus;
         }
         
         private void Start()
@@ -65,9 +65,9 @@ namespace Aetherborn.Systems.Cameras
         /// </summary>
         private void OnEnable()
         {
-            _globalEvents?.Subscribe<LookEvent>(this, OnLook);
-            _globalEvents?.Subscribe<ZoomEvent>(this, OnZoom);
-            _globalEvents?.Subscribe<FreeLookEvent>(this, OnFreeLook);
+            _inputBus?.Subscribe<LookEvent>(this, OnLook);
+            _inputBus?.Subscribe<ZoomEvent>(this, OnZoom);
+            _inputBus?.Subscribe<FreeLookEvent>(this, OnFreeLook);
         }
 
         /// <summary>
@@ -75,9 +75,9 @@ namespace Aetherborn.Systems.Cameras
         /// </summary>
         private void OnDisable()
         {
-            _globalEvents?.Unsubscribe<LookEvent>(OnLook);
-            _globalEvents?.Unsubscribe<ZoomEvent>(OnZoom);
-            _globalEvents?.Unsubscribe<FreeLookEvent>(OnFreeLook);
+            _inputBus?.Unsubscribe<LookEvent>(OnLook);
+            _inputBus?.Unsubscribe<ZoomEvent>(OnZoom);
+            _inputBus?.Unsubscribe<FreeLookEvent>(OnFreeLook);
         }
 
         /// <summary>
@@ -271,7 +271,7 @@ namespace Aetherborn.Systems.Cameras
         /// </summary>
         private void OnLook(LookEvent e)
         {
-            float delta = Time.deltaTime;
+            float delta = Time.fixedDeltaTime;
 
             if (e.lookDirection.x != 0f)
             {
@@ -292,7 +292,7 @@ namespace Aetherborn.Systems.Cameras
         /// </summary>
         private void OnZoom(ZoomEvent e)
         {
-            float delta = Time.deltaTime;
+            float delta = Time.fixedDeltaTime;
 
             switch (e.zoomAmount)
             {

@@ -1,6 +1,4 @@
 using Aetherborn.Core.Utilities;
-using Aetherborn.Systems.Animation;
-using System;
 using UnityEngine;
 
 namespace Aetherborn.Entities.Common
@@ -11,161 +9,121 @@ namespace Aetherborn.Entities.Common
     [RequireComponent(typeof(Collider))]
     [RequireComponent(typeof(ContactResolver))]
     [RequireComponent(typeof(PausableObject))]
-    public abstract class CharacterController<TInput, TPoses> : MonoBehaviour 
-        where TInput : IInput 
-        where TPoses : Enum
+    public abstract class CharacterController<TInput> : MonoBehaviour 
+        where TInput : IInput
     {
         [Header("Config")]
-        [SerializeField] private CharacterProfile profile;
-        
-        [Header("References")]
-        [SerializeField] protected Animator animator;
-        [SerializeField] protected PoseLibrary<TPoses> poses;
+        [SerializeField] private CharacterConfig config;
         
         // Module interfaces
-        // ReSharper disable once MemberCanBePrivate.Global
-        protected IInputProvider<TInput> InputProvider { get; set; }
-        protected IBehaviourController<TInput> BehaviourController { get; private set; }
-        protected IKinematicsController KinematicsController { get; set; }
-        // ReSharper disable once MemberCanBePrivate.Global
-        protected IActionController Actions { get; set; }
-        protected ICharacterAnimationController AnimationController { get; set; }
+        private IInputProvider<TInput> _inputProvider;
+        private IBehaviourController<TInput> _behaviourController;
+        private IKinematicsController _kinematicsController;
+        private IActionController _actionController;
+        private ICharacterAnimationController _animationController;
+        private IContactResolver _contactResolver;
         
-        // ReSharper disable once MemberCanBePrivate.Global
-        protected ContactResolver Contacts { get; set; }
-        // ReSharper disable once MemberCanBePrivate.Global
-        protected CharacterContext Context { get; set; }
+        private CharacterContext _ctx;
+        
+#if UNITY_EDITOR
+        public string m;
+        public string a;
+        public string r;
+
+        private void LateUpdate()
+        {
+            string[] stacks = ((BehaviourController<TInput>)_behaviourController).GetStateStacks();
+            (m, a, r) = (stacks[0], stacks[1], stacks[2]);
+        }
+#endif
         
         protected virtual void Awake()
-        {
-            // Core components
-            Contacts = GetComponent<ContactResolver>();
+        {   
+            _ctx = new CharacterContext(config, gameObject, transform, GetComponent<Collider>());
             
-            // Auto-discover optional components
-            if (animator == null)
+            _inputProvider = GetComponent<IInputProvider<TInput>>();
+            _behaviourController = BuildBehaviour(_ctx);
+            _kinematicsController = BuildKinematics();
+            _actionController = GetComponent<IActionController>();
+            _animationController = GetComponent<ICharacterAnimationController>();
+            _contactResolver =  GetComponent<IContactResolver>();
+
+            if (Validate())
             {
-                animator = GetComponent<Animator>();
+                return;
             }
 
-            if (poses == null)
-            {
-                poses = GetComponent<PoseLibrary<TPoses>>();
-            }
-
-            // Input provider (required)
-            InputProvider = GetComponent<IInputProvider<TInput>>();
-            
-            // Actions (optional — some entities have no actions)
-            Actions = GetComponent<IActionController>();
-            
-            // Pluggable modules
-            BuildKinematics();
-            BuildAnimation();
-            BehaviourController = BuildBehaviour();
-            
-            // Context
-            var col = GetComponent<Collider>();
-            if (profile != null)
-            {
-                Context = new CharacterContext(
-                    profile.characterConfig, profile.kinematicsConfig, gameObject, transform, col);
-            }
-
-            if (animator != null)
-            {
-                animator.runtimeAnimatorController = null;
-            }
-            
-            if (!Validate())
-            {
-                enabled = false;
-            }
-        }
-        
-        /// <summary>
-        /// Configure kinematics modules. Override to add custom modules.
-        /// </summary>
-        protected virtual void BuildKinematics()
-        {
-            KinematicsController = new CharacterKinematics();
-        }
-        
-        /// <summary>
-        /// Configure animation controller. Override to set up poses/animation.
-        /// </summary>
-        protected virtual void BuildAnimation()
-        {
-            // Default: no animation
+            gameObject.SetActive(false);
         }
         
         /// <summary>
         /// Create the behaviour controller. Must be implemented by subclasses.
         /// </summary>
-        protected abstract IBehaviourController<TInput> BuildBehaviour();
+        protected abstract IBehaviourController<TInput> BuildBehaviour(CharacterContext ctx);
+
+        /// <summary>
+        /// Configure kinematics modules. Must be implemented by subclasses.
+        /// </summary>
+        protected abstract IKinematicsController BuildKinematics();
         
         /// <summary>
         /// Validate that all required modules are configured.
         /// </summary>
         protected virtual bool Validate()
         {
-            if (profile == null)
+            if (!config)
             {
-                Debug.LogError($"{name}: Profile missing.", this);
+                Debug.LogError($"{name}: No config found.", this);
                 return false;
             }
-            if (InputProvider == null)
+            if (_inputProvider == null)
             {
                 Debug.LogError($"{name}: No IInputProvider<{typeof(TInput).Name}> found. Add an input provider component.", this);
                 return false;
             }
-            if (BehaviourController == null)
+            if (_behaviourController == null)
             {
                 Debug.LogError($"{name}: No BehaviourController found. Override BuildBehaviour().", this);
                 return false;
             }
-            // ReSharper disable once InvertIf
-            if (KinematicsController == null)
+            if (_kinematicsController == null)
             {
                 Debug.LogError($"{name}: No KinematicsController found.", this);
                 return false;
             }
-            
+            if (_actionController == null)
+            {
+                Debug.LogError($"{name}: No Actions found.", this);
+                return false;
+            }
+            if (_animationController == null)
+            {
+                Debug.LogError($"{name}: No Data Controller found.", this);
+                return false;
+            }
+            // ReSharper disable once InvertIf
+            if (_contactResolver == null)
+            {
+                Debug.LogError($"{name}: No contacts found.", this);
+                return false;
+            }
             return true;
         }
-        
+
         private void FixedUpdate()
         {
-            if (!enabled || Context == null)
-            {
-                return;
-            }
+            TInput input = _inputProvider.Collect();
+            _behaviourController.Tick(_ctx, input);
+            _kinematicsController.Tick(_ctx);
+            _actionController.Tick(_ctx);
+            _contactResolver.ProcessContacts(_ctx);
+            _animationController.Tick(_ctx);
             
-            TInput input = InputProvider.Collect();
-            BehaviourFrame frame = BehaviourController.Tick(Context, input);
-            KinematicsController.Tick(Context, frame.motion);
+            transform.SetPositionAndRotation(_ctx.Frame.NextPosition, Quaternion.Slerp(
+                transform.rotation, _ctx.Frame.NextRotation,
+                _ctx.Config.turnFaceSpeed * Time.fixedDeltaTime));
 
-            Actions?.Tick(Context, frame.action);
-
-            Contacts.ProcessContacts(Context);
-
-            AnimationController?.Tick(Context, frame.animation);
-
-            Context.MotionPath.Clear();
-            Context.ContactHits.Clear();
-        }
-        
-        private void Update()
-        {
-            if (Context == null)
-            {
-                return;
-            }
-
-            //float alpha = Mathf.Clamp01(Time.time - Time.fixedTime) / Time.deltaTime;
-            
-            transform.SetPositionAndRotation(Context.NextPosition, Quaternion.Slerp(
-                transform.rotation, Context.NextRotation, 
-                Context.KConfig.turnFaceSpeed * Time.deltaTime));
+            _ctx.FrameReset();
         }
     }
 }

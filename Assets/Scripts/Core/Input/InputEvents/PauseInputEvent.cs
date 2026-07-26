@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Aetherborn.Core.Input
 {
-    public readonly struct PauseInputEvent : IEvent
+    public struct PauseInputEvent : IEvent
     {
         public Object Source { get; }
         

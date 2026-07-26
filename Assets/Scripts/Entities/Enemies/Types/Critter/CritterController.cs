@@ -5,16 +5,16 @@ namespace Aetherborn.Entities.Enemies
     /// <summary>
     /// Critter-specific entity controller. Replaces CritterInstaller.
     /// </summary>
-    public class CritterController : CharacterController<EnemyInput, CritterPoses>
+    public class CritterController : CharacterController<EnemyInput>
     {
-        protected override void BuildAnimation()
+        protected override IBehaviourController<EnemyInput> BuildBehaviour(CharacterContext ctx)
         {
-            AnimationController = new CritterAnimation(animator, poses);
+            return new BehaviourController<EnemyInput>(null, null, null);
         }
         
-        protected override IBehaviourController<EnemyInput> BuildBehaviour()
+        protected override IKinematicsController BuildKinematics()
         {
-            return new BehaviourNode();
+            return new CharacterKinematics();
         }
     }
 }

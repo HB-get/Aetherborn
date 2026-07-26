@@ -3,11 +3,11 @@ using UnityEngine;
 
 namespace Aetherborn.Core.Input
 {
-    public readonly struct MoveInputEvent : IEvent
+    public struct MoveInputEvent : IEvent
     {
         public Object Source { get; }
         
-        public readonly Vector2 moveInput;
+        public Vector2 moveInput;
         
         public MoveInputEvent(Object source, Vector2 moveInput)
         {

@@ -33,10 +33,10 @@ namespace Aetherborn.Systems.Animation
 
         public PlayablesAnimationController(Animator animator, int maxLayers)
         {
-            _graph = PlayableGraph.Create("Playables Animation Controller");
+            _graph = PlayableGraph.Create("Playables Data Controller");
             _graph.SetTimeUpdateMode(DirectorUpdateMode.GameTime);
             _layerMixer = AnimationLayerMixerPlayable.Create(_graph, maxLayers);
-            var output = AnimationPlayableOutput.Create(_graph, "Animation Output", animator);
+            var output = AnimationPlayableOutput.Create(_graph, "Data Output", animator);
             output.SetSourcePlayable(_layerMixer);
             _mixers = new AnimationMixerPlayable[maxLayers];
             for (int i = 0; i < maxLayers; i++)
@@ -114,7 +114,7 @@ namespace Aetherborn.Systems.Animation
         public void StartBlendTo(int layer, AnimationClip target, bool applyFootIK = true)
         {
             AnimationMixerPlayable mixer = _mixers[layer];
-            if (target == null)
+            if (!target)
             {
                 return;
             }

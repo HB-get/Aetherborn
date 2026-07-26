@@ -8,24 +8,27 @@ namespace Aetherborn.Core.Utilities
     /// Central pause service that toggles Time.timeScale and publishes state changes.
     /// Can be driven by input handlers or UI buttons.
     /// </summary>
-    public sealed class PauseManager  : MonoBehaviour
+    public sealed class PauseManager  : EventBus
     {
+        public static IEventBus Bus {get; private set;}
+        
+        private IEventBus _inputBus;
         private bool _isPaused;
-        private IEventBus _globalEvents;
 
         private void Awake()
         {
-            _globalEvents = GlobalEventBus.Instance;
+            Bus = this;
+            _inputBus = InputManager.Bus;
         }
 
         private void OnEnable()
         {
-            _globalEvents?.Subscribe<PauseInputEvent>(this, OnPauseInput);
+            _inputBus?.Subscribe<PauseInputEvent>(this, OnPauseInput);
         }
 
         private void OnDisable()
         {
-            _globalEvents?.Unsubscribe<PauseInputEvent>(OnPauseInput);
+            _inputBus?.Unsubscribe<PauseInputEvent>(OnPauseInput);
         }
         
         /// <summary>
@@ -46,7 +49,7 @@ namespace Aetherborn.Core.Utilities
             _isPaused = newPaused;
             
             Time.timeScale = _isPaused ? 0f : 1f;
-            _globalEvents.Publish(
+            Bus.Publish(
                 new PauseGameEvent(this, _isPaused)
                 );
         }

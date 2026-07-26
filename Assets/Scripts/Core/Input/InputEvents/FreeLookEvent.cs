@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Aetherborn.Core.Input
 {
-    public readonly struct FreeLookEvent
+    public struct FreeLookEvent : IEvent
     {
         public Object Source { get; }
         

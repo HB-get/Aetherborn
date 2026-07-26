@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Aetherborn.Core.Input
 {
-    public readonly struct ZoomEvent : IEvent
+    public struct ZoomEvent : IEvent
     {
         public Object Source { get; }
 
