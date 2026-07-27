@@ -7,20 +7,19 @@ namespace Aetherborn.Core.Input
     /// <summary>
     /// Service class that controls action maps and exposes action map events as channels
     /// </summary>
-    public sealed class InputManager : EventBus,
+    public sealed class InputManager : MonoBehaviour,
         GameInput.IPlayerActions,
         GameInput.ICameraActions,
         GameInput.IGameActions,
         GameInput.IUIActions
     {
         private GameInput _input;
-        public static IEventBus Bus { get; private set; }
+        public static IEventBus Bus { get; } = new EventBus();
 
         private void Awake()
         {
             _input = new GameInput();
-            Bus = this;
-
+            
             _input.Player.SetCallbacks(this);
             _input.Camera.SetCallbacks(this);
             _input.Game.SetCallbacks(this);

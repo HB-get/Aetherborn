@@ -8,7 +8,13 @@ namespace Aetherborn.Entities.Common
     /// </summary>
     public abstract class Attack : ScriptableObject, IAttack
     {
+        private static int _nextId;
         public int InstanceId { get; set; }
+
+        protected Attack()
+        {
+            InstanceId = _nextId++;
+        }
         
         [field: SerializeField] public AttackKey Key { get; private set; }
 

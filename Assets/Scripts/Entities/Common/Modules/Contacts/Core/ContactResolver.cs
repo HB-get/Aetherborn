@@ -9,47 +9,24 @@ namespace Aetherborn.Entities.Common
     /// </summary>
     public class ContactResolver : MonoBehaviour, IContactResolver
     {
-        [SerializeField] private List<ContactSourceTypes> contactSource;
-        public List<ContactSourceTypes> ContactSource => contactSource;
+        [field: SerializeField] public List<ContactSourceTypes> ContactSources { get; private set; }
+        [field: SerializeField] public List<ContactEffect> ContactEffects { get;  private set; }
 
-        /// <summary>
-        /// What this object does to others when they contact
-        /// </summary>
-        [SerializeField] private List<ContactEffect> contactEffects;
-        public List<ContactEffect> ContactEffects => contactEffects;
+        private readonly ContactCooldownManager _cooldownManager = new();
 
-        private readonly HashSet<Collider> _touchingThisFrame = new();
-        private HashSet<Collider> _wasTouching = new();
-
-        // Attack deduplication
-        private readonly Queue<(ContactResolver, int)> _consumedAttackIds = new();
-        private const int MaxAttackIds = 256;
-
-        /// <summary>
-        /// Reset for the frame and then iterate through contacts in the ctx and raise contacts for each
-        /// </summary>
         public void ProcessContacts(CharacterContext ctx)
         {
-            _wasTouching = _touchingThisFrame;
-            _touchingThisFrame.Clear();
+            float currentTime = Time.time;
 
-            // Process all contacts detected this frame
             foreach (ContactHit hit in ctx.Frame.ContactHits)
             {
-                if (hit.Col)
-                {
-                    _touchingThisFrame.Add(hit.Col);
-                }
-
-                RaiseContact(hit);
+                RaiseContact(hit, currentTime);
             }
+
+            _cooldownManager.Update(currentTime);
         }
-        
-        /// <summary>
-        /// Attempt to apply contact effects for this and/or the contacted object
-        /// depending on the contact type
-        /// </summary>
-        private void RaiseContact(ContactHit hit)
+
+        private void RaiseContact(ContactHit hit, float currentTime)
         {
             if (!hit.Col || !hit.Col.TryGetComponent(out ContactResolver other))
             {
@@ -59,64 +36,90 @@ namespace Aetherborn.Entities.Common
             switch (hit.Type)
             {
                 case ContactType.SweepContact:
-                    ApplyEffects(hit, other.contactEffects);
-                    other.ApplyEffects(hit, contactEffects);
+                    HandleSweepContact(hit, other, currentTime);
                     break;
                 case ContactType.VolumeEvent:
-                    ApplyEffects(hit, other.contactEffects);
+                    HandleVolumeContact(hit, other, currentTime);
                     break;
                 case ContactType.AttackEvent:
-                    if (other.GetIsAttackNew(hit, this))
-                    {
-                        other.ApplyEffects(hit, hit.Attack.Effects);
-                    }
+                    HandleAttackContact(hit, other, currentTime);
                     break;
-
                 default:
                     throw new ArgumentOutOfRangeException();
             }
         }
 
-        /// <summary>
-        /// Return true if the contact is an attack that has not yet hit this object
-        /// </summary>
-        private bool GetIsAttackNew(ContactHit hit, ContactResolver other)
+        private void HandleSweepContact(ContactHit hit, ContactResolver other, float currentTime)
+        {
+            // Other's effects -> me
+            ApplyEffects(hit, other.ContactEffects, ContactType.SweepContact, other.GetInstanceID(), currentTime);
+
+            // My effects -> other
+            other.ApplyEffects(hit, ContactEffects, ContactType.SweepContact, GetInstanceID(), currentTime);
+        }
+
+        private void HandleVolumeContact(ContactHit hit, ContactResolver other, float currentTime)
+        {
+            // Volume (other) -> this object
+            ApplyEffects(hit, other.ContactEffects, ContactType.VolumeEvent, other.GetInstanceID(), currentTime);
+        }
+
+        private void HandleAttackContact(ContactHit hit, ContactResolver other, float currentTime)
         {
             if (hit.Attack == null)
             {
-                return false;
+                return;
             }
 
-            if (_consumedAttackIds.Contains((other, hit.Attack.InstanceId)))
+            int targetId = other.GetInstanceID();
+            int sourceId = GetInstanceID();
+            int effectId = hit.Attack.InstanceId;
+            float cooldown = hit.Attack.Duration;
+
+            if (_cooldownManager.IsOnCooldown(targetId, sourceId, ContactType.AttackEvent, effectId, currentTime))
             {
-                return false;
+                return;
             }
 
-            _consumedAttackIds.Enqueue((other, hit.Attack.InstanceId));
-            if (_consumedAttackIds.Count > MaxAttackIds)
+            _cooldownManager.ApplyCooldown(targetId, sourceId, ContactType.AttackEvent, cooldown, effectId, currentTime);
+
+            foreach (ContactEffect effect in hit.Attack.Effects)
             {
-                _consumedAttackIds.Dequeue();
-            }
-
-            return true;
-
-        }
-
-        /// <summary>
-        /// Execute the supplied list of contact effects on this object
-        /// </summary>
-        private void ApplyEffects(ContactHit hit, List<ContactEffect> effects)
-        {
-            foreach (ContactEffect effect in effects)
-            {   
-                if (!effect.CanApply(contactSource))
+                if (!effect.CanApply(other.ContactSources) || effect.Type != ContactType.AttackEvent)
                 {
                     continue;
                 }
 
+                effect.Apply(other.gameObject, hit);
+            }
+        }
+
+        private void ApplyEffects(ContactHit hit, List<ContactEffect> effects,
+            ContactType type, int sourceId, float currentTime)
+        {
+            int targetId = GetInstanceID();
+            foreach (ContactEffect effect in effects)
+            {
+                if (!effect.CanApply(ContactSources) || type != effect.Type)
+                {   
+                    continue;
+                }
+                
+                int effectId = effect.InstanceId;
+                float cooldown = effect.ContactCooldown;
+                
+                if (_cooldownManager.IsOnCooldown(targetId, sourceId, type, effectId, currentTime))
+                {
+                    continue;
+                }
+                
+                if (cooldown > 0f)
+                {
+                    _cooldownManager.ApplyCooldown(targetId, sourceId, type, cooldown, effectId, currentTime);
+                }
+                
                 effect.Apply(gameObject, hit);
             }
         }
     }
-
 }

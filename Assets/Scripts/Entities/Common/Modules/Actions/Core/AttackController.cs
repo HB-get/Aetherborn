@@ -10,7 +10,6 @@ namespace Aetherborn.Entities.Common
     /// </summary>
     public class AttackController
     {
-        private readonly Collider[] _sweepResults = new Collider[10];
         private readonly Dictionary<AttackKey, IAttack> _attackDictionary = new ();
         private readonly Transform _attackParent;
 
@@ -58,11 +57,13 @@ namespace Aetherborn.Entities.Common
         {
             ctx.Status.Attack = _attackDictionary.GetValueOrDefault(
                 ctx.Frame.ActionIntent.Attack);
+            
             if (ctx.Status.Attack == null)
             {
                 Debug.LogError($"Attempted a nonexistent attack {ctx.Frame.ActionIntent.Attack}.");
                 return;
             }
+            
             ctx.Status.Attack.InstanceId++;
         }
 
@@ -111,11 +112,11 @@ namespace Aetherborn.Entities.Common
         /// </summary>
         private void SweepBox(CharacterContext ctx, Vector3 pos, Quaternion rot, Vector3 halfExtents)
         {
-            Physics.OverlapBoxNonAlloc(pos, halfExtents, _sweepResults, rot, GameLayers.PenetrationMask);
+            Collider[] sweepResults = Physics.OverlapBox(pos, halfExtents, rot, GameLayers.PenetrationMask);
             
             Debug.DrawLine(pos, pos + rot * halfExtents, Color.red, 5f);
             
-            foreach (Collider col in _sweepResults)
+            foreach (Collider col in sweepResults)
             {
                 if (col == ctx.Collider)
                 {

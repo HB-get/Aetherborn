@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: JumpPad
   m_EditorClassIdentifier: 
   <Type>k__BackingField: 2
-  <ContactCooldown>k__BackingField: 0
+  <ContactCooldown>k__BackingField: 0.1
   <ValidTargets>k__BackingField: 00000000
   power: 50
   direction: {x: 0, y: 1, z: 0}
   duration: 0.5
-  cooldown: 0.1

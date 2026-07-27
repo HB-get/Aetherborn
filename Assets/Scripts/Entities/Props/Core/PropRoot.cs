@@ -7,10 +7,10 @@ namespace Aetherborn.Entities.Props
     /// A controller class placed on all props to coordinate their functionality
     /// </summary>
     [RequireComponent(typeof(Collider))]
-    [RequireComponent(typeof(ContactResolver))]
+    [RequireComponent(typeof(IContactResolver))]
     public abstract class PropRoot : MonoBehaviour
     {
-        private ContactResolver _contacts;
+        private IContactResolver _contacts;
 
         private void Awake()
         {

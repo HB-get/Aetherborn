@@ -366,8 +366,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad13a863a1a4d9945937910c14fd3f20, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  contactSource: 05000000
-  contactEffects: []
+  <ContactSources>k__BackingField: 05000000
+  <ContactEffects>k__BackingField: []
 --- !u!1001 &127157586
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -614,8 +614,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 64ba0d73d32a4454281a4524a8e04eac, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maximum: 100
-  current: 100
+  <Maximum>k__BackingField: 100
+  <Current>k__BackingField: 100
 --- !u!114 &178372653
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -628,8 +628,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad13a863a1a4d9945937910c14fd3f20, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  contactSource: 00000000
-  contactEffects:
+  <ContactSources>k__BackingField: 00000000
+  <ContactEffects>k__BackingField:
   - {fileID: 11400000, guid: ad76ed21f3c344b48a05094e481885e9, type: 2}
 --- !u!114 &178372654
 MonoBehaviour:
@@ -787,8 +787,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad13a863a1a4d9945937910c14fd3f20, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  contactSource: 
-  contactEffects: []
+  <ContactSources>k__BackingField: 
+  <ContactEffects>k__BackingField: []
 --- !u!114 &441782351
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -801,7 +801,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: becead8fb1599da4ab56683bf492d9c5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  contacts: {fileID: 0}
 --- !u!65 &441782352
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -920,7 +919,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 4da4c7a174098184894edf5b51e04071, type: 2}
     - target: {fileID: 919132149155446097, guid: f897bac77cbec134bbd7653ef8d8d0ca, type: 3}
       propertyPath: m_Name
-      value: Collider
+      value: JumpCollider
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: f897bac77cbec134bbd7653ef8d8d0ca, type: 3}
       propertyPath: m_Layer
@@ -1533,7 +1532,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: becead8fb1599da4ab56683bf492d9c5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  contacts: {fileID: 0}
 --- !u!114 &923675295
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1546,8 +1544,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad13a863a1a4d9945937910c14fd3f20, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  contactSource: 06000000
-  contactEffects: []
+  <ContactSources>k__BackingField: 06000000
+  <ContactEffects>k__BackingField: []
 --- !u!114 &923675298
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1560,8 +1558,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 64ba0d73d32a4454281a4524a8e04eac, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maximum: 100
-  current: 100
+  <Maximum>k__BackingField: 100
+  <Current>k__BackingField: 100
 --- !u!1001 &935043016
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2312,8 +2310,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad13a863a1a4d9945937910c14fd3f20, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  contactSource: 04000000
-  contactEffects:
+  <ContactSources>k__BackingField: 04000000
+  <ContactEffects>k__BackingField:
   - {fileID: 11400000, guid: f82632e5033c66b458086d27f7dcc312, type: 2}
 --- !u!65 &1323340914
 BoxCollider:
@@ -3299,8 +3297,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad13a863a1a4d9945937910c14fd3f20, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  contactSource: 
-  contactEffects: []
+  <ContactSources>k__BackingField: 
+  <ContactEffects>k__BackingField: []
 --- !u!114 &2017068847
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3377,8 +3375,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad13a863a1a4d9945937910c14fd3f20, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  contactSource: 05000000
-  contactEffects: []
+  <ContactSources>k__BackingField: 05000000
+  <ContactEffects>k__BackingField: []
 --- !u!65 &2032899389
 BoxCollider:
   m_ObjectHideFlags: 0

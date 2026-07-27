@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Aetherborn.Core.Events
 {
-    public class EventBus : MonoBehaviour, IEventBus
+    public class EventBus : IEventBus
     {
         private readonly Dictionary<Type, List<Subscription>> _subscriptions = new();
 

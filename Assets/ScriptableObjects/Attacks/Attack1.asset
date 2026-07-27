@@ -41,5 +41,5 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   <Effects>k__BackingField:
-  - {fileID: 11400000, guid: e87e3a2b9028b9f43837ea4c6565a102, type: 2}
+  - {fileID: 11400000, guid: 5c9ec1c5b2955ad4293bc4c96fa5567c, type: 2}
   - {fileID: 11400000, guid: 9f26b8777b468c94cbc0b6fcd2c02909, type: 2}

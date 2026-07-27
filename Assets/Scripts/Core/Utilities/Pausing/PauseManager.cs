@@ -8,16 +8,15 @@ namespace Aetherborn.Core.Utilities
     /// Central pause service that toggles Time.timeScale and publishes state changes.
     /// Can be driven by input handlers or UI buttons.
     /// </summary>
-    public sealed class PauseManager  : EventBus
+    public sealed class PauseManager  : MonoBehaviour
     {
-        public static IEventBus Bus {get; private set;}
+        public static IEventBus Bus { get; } = new EventBus();
         
         private IEventBus _inputBus;
         private bool _isPaused;
 
         private void Awake()
         {
-            Bus = this;
             _inputBus = InputManager.Bus;
         }
 

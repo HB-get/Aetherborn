@@ -12,7 +12,6 @@ namespace Aetherborn.Entities.Common
         [SerializeField] private float power;
         [SerializeField] private Vector3 direction;
         [SerializeField] private float duration;
-        [SerializeField] private float cooldown;
 
         public override void Apply(GameObject gameObject, ContactHit hit)
         {
@@ -20,7 +19,7 @@ namespace Aetherborn.Entities.Common
             {
                 return;
             }
-
+            
             Vector3 dir = direction == Vector3.zero ? hit.Normal : direction;
             eventBus.Publish(new ImpulseAppliedEvent(
                 gameObject,
