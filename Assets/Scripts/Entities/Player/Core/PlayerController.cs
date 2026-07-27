@@ -40,7 +40,7 @@ namespace Aetherborn.Entities.Player
             noReaction.Configure(reactionRoot, null);
             knockbackState.Configure(reactionRoot, null);
             reaction.transitionManager.AddTransition(noReaction, knockbackState,
-                (ctx, input, state) => input.Impulse.power > 0);
+                (ctx, input, state) => input.Impulse.Power > 0);
             reaction.transitionManager.AddTransition(knockbackState, noReaction,
                 (ctx, input, state) => state.RequestExit);
 
@@ -73,30 +73,30 @@ namespace Aetherborn.Entities.Player
             airIdle.Configure(airborne, null);
             airMoving.Configure(airborne, null);
             motion.transitionManager.AddTransition(airIdle, airMoving,
-                (ctx, input, state) => input.inputDirection != Vector2.zero);
+                (ctx, input, state) => input.InputDirection != Vector2.zero);
             motion.transitionManager.AddTransition(airMoving, airIdle,
-                (ctx, input, state) => input.inputDirection == Vector2.zero);
+                (ctx, input, state) => input.InputDirection == Vector2.zero);
 
             idle.Configure(grounded, null);
             moving.Configure(grounded, walking);
             startJump.Configure(grounded, null);
             motion.transitionManager.AddTransition(idle, moving,
-                (ctx, input, state) => input.inputDirection != Vector2.zero);
+                (ctx, input, state) => input.InputDirection != Vector2.zero);
             motion.transitionManager.AddTransition(moving, idle,
-                (ctx, input, state) => input.inputDirection == Vector2.zero);
+                (ctx, input, state) => input.InputDirection == Vector2.zero);
             motion.transitionManager.AddTransition(idle, startJump,
-                (ctx, input, state) => input.jumpTrigger);
+                (ctx, input, state) => input.JumpTrigger);
             motion.transitionManager.AddTransition(moving, startJump,
-                (ctx, input, state) => input.jumpTrigger);
+                (ctx, input, state) => input.JumpTrigger);
             motion.transitionManager.AddTransition(startJump, idle,
-                (ctx, input, state) => !input.jumpTrigger);
+                (ctx, input, state) => !input.JumpTrigger);
 
             walking.Configure(moving, null);
             sprinting.Configure(moving, null);
             motion.transitionManager.AddTransition(walking, sprinting,
-                (ctx, input, state) => input.sprinting);
+                (ctx, input, state) => input.Sprinting);
             motion.transitionManager.AddTransition(sprinting, walking,
-                (ctx, input, state) => !input.sprinting);
+                (ctx, input, state) => !input.Sprinting);
 
             motion.Initialize(context, inp, idle);
             return motion;
@@ -123,11 +123,11 @@ namespace Aetherborn.Entities.Player
             attacking.Configure(actionRoot, attackStart);
             interacting.Configure(actionRoot, interactStart);
             action.transitionManager.AddTransition(noAction, attacking,
-                (ctx, input, state) => input.attackTrigger);
+                (ctx, input, state) => input.AttackTrigger);
             action.transitionManager.AddTransition(attacking, noAction,
                 (ctx, input, state) => ctx.Status.Attack == null);
             action.transitionManager.AddTransition(noAction, interacting,
-                (ctx, input, state) => input.interactTrigger);
+                (ctx, input, state) => input.InteractTrigger);
             action.transitionManager.AddTransition(interacting, noAction,
                 (ctx, input, state) => !ctx.Status.InteractTarget);
 
@@ -148,7 +148,7 @@ namespace Aetherborn.Entities.Player
             action.transitionManager.AddTransition(interactStart, interactActive,
                 (ctx, input, state) => ctx.Status.InteractTarget);
             action.transitionManager.AddTransition(interactActive, interactEnd,
-                (ctx, input, state) => input.interactTrigger);
+                (ctx, input, state) => input.InteractTrigger);
 
             action.Initialize(context, inp, actionRoot);
             return action;

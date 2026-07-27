@@ -88,9 +88,9 @@ namespace Aetherborn.Entities.Common
 
             Vector3 newVVelocity = ctx.Status.VVelocity - Vector3.up * ctx.Frame.MotionIntent.Gravity;
             
-            if (newVVelocity.magnitude > ctx.Config.maxFallSpeed)
+            if (newVVelocity.magnitude > ctx.Config.MaxFallSpeed)
             {
-                newVVelocity = -Vector3.up * ctx.Config.maxFallSpeed;
+                newVVelocity = -Vector3.up * ctx.Config.MaxFallSpeed;
             }
 
             return newVVelocity;
@@ -115,22 +115,22 @@ namespace Aetherborn.Entities.Common
         private Vector3 EvaluateMovement(CharacterContext ctx,
             Vector3 position, Vector3 currentVelocity, bool gravityPass, int depth = 0)
         {
-            if (depth == ctx.Config.maxDepenetrationRecursions)
+            if (depth == ctx.Config.MaxDepenetrationRecursions)
             {
                 return Vector3.zero;
             }
 
-            float dist = currentVelocity.magnitude + ctx.Config.skinWidth;
+            float dist = currentVelocity.magnitude + ctx.Config.SkinWidth;
 
-            Vector3 point1 = position + Vector3.up * ctx.Config.radius;
-            Vector3 point2 = position + Vector3.up * (ctx.Config.height - ctx.Config.radius);
-            if (Physics.CapsuleCast(point1, point2, ctx.Config.radius, currentVelocity.normalized,
+            Vector3 point1 = position + Vector3.up * ctx.Config.Radius;
+            Vector3 point2 = position + Vector3.up * (ctx.Config.Height - ctx.Config.Radius);
+            if (Physics.CapsuleCast(point1, point2, ctx.Config.Radius, currentVelocity.normalized,
                     out RaycastHit hit, dist, GameLayers.PenetrationMask))
             {
-                Vector3 toSurface = currentVelocity.normalized * (hit.distance - ctx.Config.skinWidth);
+                Vector3 toSurface = currentVelocity.normalized * (hit.distance - ctx.Config.SkinWidth);
 
                 // If entity is within skinWidth of the surface it's hitting, treat it as touching
-                if (toSurface.magnitude <= ctx.Config.skinWidth)
+                if (toSurface.magnitude <= ctx.Config.SkinWidth)
                 {
                     toSurface = Vector3.zero;
                 }
@@ -146,7 +146,7 @@ namespace Aetherborn.Entities.Common
                 float surfaceAngle = Vector3.Angle(Vector3.up, hit.normal);
                 
                 // For the gravity pass; if the surface is shallow enough to stand on, move to its surface and don't slide
-                if (gravityPass && ctx.Status.IsGrounded && surfaceAngle <= ctx.Config.slideAngle)
+                if (gravityPass && ctx.Status.IsGrounded && surfaceAngle <= ctx.Config.SlideAngle)
                 {
                     return toSurface;
                 }
@@ -175,7 +175,7 @@ namespace Aetherborn.Entities.Common
         private Vector3 GetRemainingVelocity(CharacterContext ctx, float surfaceAngle, 
             Vector3 remainingVelocity, Vector3 hitNormal, bool gravityPass)
         {
-            if (surfaceAngle > ctx.Config.slideAngle)
+            if (surfaceAngle > ctx.Config.SlideAngle)
             {
                 return ctx.Status.IsGrounded && !gravityPass
                     ? Vector3.ProjectOnPlane(Vector3.ProjectOnPlane(remainingVelocity, Vector3.up),

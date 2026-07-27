@@ -7,13 +7,13 @@ namespace Aetherborn.Core.Utilities
     {
         public Object Source { get; }
         
-        public readonly bool isPaused;
+        public bool IsPaused { get; }
         
         public PauseGameEvent(Object source, bool isPaused)
         {
             Source = source;
             
-            this.isPaused = isPaused;
+            IsPaused = isPaused;
         }
     }
 }

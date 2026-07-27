@@ -7,13 +7,13 @@ namespace Aetherborn.Entities.Common
     /// </summary>
     public class Health : MonoBehaviour
     {
-        public float maximum = 100;
-        public float current = 100;
+        [field: SerializeField] public float Maximum { get; set; } = 100;
+        [field: SerializeField] public float Current { get; set; } = 100;
 
         public void TakeDamage(float amount)
         {
-            current -= amount;
-            if (current > 0)
+            Current -= amount;
+            if (Current > 0)
             {
                 return;
             }

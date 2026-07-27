@@ -24,7 +24,7 @@ namespace Aetherborn.Entities.Player
             GetNextJumpState(ctx);
             SetGravity(ctx);
 
-            ctx.Frame.MotionIntent.MaxDecel = ctx.Config.airBrake;
+            ctx.Frame.MotionIntent.MaxDecel = ctx.Config.AirBrake;
         }
 
         private void GetNextJumpState(CharacterContext ctx)
@@ -32,7 +32,7 @@ namespace Aetherborn.Entities.Player
             float verticalSpeed = Vector3.Dot(ctx.Status.Velocity, Vector3.up);
             if (ctx.Status.IsGrounded && ctx.Status.JumpState != JumpState.Up)
             {
-                if (verticalSpeed <= ctx.Config.tolerance)
+                if (verticalSpeed <= ctx.Config.Tolerance)
                 {
                     ctx.Status.JumpState = JumpState.None;
                 }
@@ -41,8 +41,8 @@ namespace Aetherborn.Entities.Player
             
             ctx.Status.JumpState = ctx.Status.JumpState switch
             {
-                JumpState.Up when Mathf.Abs(verticalSpeed) < ctx.Config.jumpApexYSpeed => JumpState.Apex,
-                JumpState.Apex when verticalSpeed < -ctx.Config.jumpApexYSpeed => JumpState.Down,
+                JumpState.Up when Mathf.Abs(verticalSpeed) < ctx.Config.JumpApexYSpeed => JumpState.Apex,
+                JumpState.Apex when verticalSpeed < -ctx.Config.JumpApexYSpeed => JumpState.Down,
                 _ => ctx.Status.JumpState,
             };
         }
@@ -51,10 +51,10 @@ namespace Aetherborn.Entities.Player
         {
             ctx.Frame.MotionIntent.Gravity = ctx.Status.JumpState switch
             {
-                JumpState.Up => ctx.Config.gravityJumpUp,
-                JumpState.Apex => ctx.Config.gravityJumpApex,
-                JumpState.Down => ctx.Config.gravityJumpDown,
-                _ => ctx.Config.gravityFall,
+                JumpState.Up => ctx.Config.GravityJumpUp,
+                JumpState.Apex => ctx.Config.GravityJumpApex,
+                JumpState.Down => ctx.Config.GravityJumpDown,
+                _ => ctx.Config.GravityFall,
             };
         }
     }

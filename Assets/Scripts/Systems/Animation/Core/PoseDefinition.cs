@@ -11,8 +11,8 @@ namespace Aetherborn.Systems.Animation
     public class PoseDefinition<TPoses> : ScriptableObject
         where TPoses : Enum
     {
-        public TPoses key;
-        public AnimationClip pose;
-        public PoseSpace space;
+        [field: SerializeField] public TPoses Key { get; private set; }
+        [field: SerializeField] public AnimationClip Pose { get; private set; }
+        [field: SerializeField] public PoseSpace Space { get; private set; }
     }
 }

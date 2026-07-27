@@ -15,7 +15,7 @@ namespace Aetherborn.Entities.Player
         {
             _time = 0f;
             _impulse = input.Impulse;
-            _duration = _impulse.duration;
+            _duration = _impulse.Duration;
         }
 
         protected override void OnExit(CharacterContext ctx, PlayerInput input)
@@ -32,7 +32,7 @@ namespace Aetherborn.Entities.Player
                 return;
             }
 
-            ctx.Frame.MotionIntent.OverrideVelocity = _impulse.direction * _impulse.power;
+            ctx.Frame.MotionIntent.OverrideVelocity = _impulse.Direction * _impulse.Power;
             ctx.Frame.MotionIntent.OverrideVelocityLerp = 1 - Mathf.Clamp01(_time/_duration);
         }
     }

@@ -10,7 +10,7 @@ namespace Aetherborn.Entities.Player
     {
         protected override void OnEnter(CharacterContext ctx, PlayerInput input)
         {
-            input.buffer.ConsumeInput(InputTypes.Attack);
+            input.Buffer.ConsumeInput(InputTypes.Attack);
             
             ctx.Frame.ActionIntent.Type = ActionType.AttackStart;
 

@@ -20,7 +20,7 @@ namespace Aetherborn.Entities.Player
 
         protected override void OnUpdate(CharacterContext ctx, PlayerInput input)
         {
-            ctx.Frame.MotionIntent.MaxDecel = ctx.Config.groundBrake;
+            ctx.Frame.MotionIntent.MaxDecel = ctx.Config.GroundBrake;
         }
     }
 

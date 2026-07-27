@@ -11,13 +11,13 @@ namespace Aetherborn.Entities.Player
 
         protected override void OnEnter(CharacterContext ctx, PlayerInput input)
         {
-            input.buffer.ConsumeInput(InputTypes.Jump);
+            input.Buffer.ConsumeInput(InputTypes.Jump);
         }
 
         protected override void OnExit(CharacterContext ctx, PlayerInput input)
         {
             ctx.Status.JumpState = JumpState.Up;
-            ctx.Frame.MotionIntent.VerticalImpulse = ctx.Config.jumpImpulse;
+            ctx.Frame.MotionIntent.VerticalImpulse = ctx.Config.JumpImpulse;
             
         }
 

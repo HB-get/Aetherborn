@@ -27,7 +27,7 @@ namespace Aetherborn.Entities.Player
         {
             _inputBuffer = new InputBuffer();
 
-            _localEvents = GetComponent<EntityEventBus>();
+            _localEvents = GetComponent<IEventBus>();
             _inputBus = InputManager.Bus;
         }
         
@@ -60,14 +60,14 @@ namespace Aetherborn.Entities.Player
             var input = new PlayerInput
             {
                 Impulse = _impulse,
-                buffer = _inputBuffer,
-                inputDirection = _inputDirection,
-                cameraTransform = cameraTransform,
-                sprinting = _sprinting,
-                jumpTrigger = _inputBuffer.IsInputActive(InputTypes.Jump),
-                dashTrigger = _inputBuffer.IsInputActive(InputTypes.Dash),
-                attackTrigger = _inputBuffer.IsInputActive(InputTypes.Attack),
-                interactTrigger = _inputBuffer.IsInputActive(InputTypes.Interact),
+                Buffer = _inputBuffer,
+                InputDirection = _inputDirection,
+                CameraTransform = cameraTransform,
+                Sprinting = _sprinting,
+                JumpTrigger = _inputBuffer.IsInputActive(InputTypes.Jump),
+                DashTrigger = _inputBuffer.IsInputActive(InputTypes.Dash),
+                AttackTrigger = _inputBuffer.IsInputActive(InputTypes.Attack),
+                InteractTrigger = _inputBuffer.IsInputActive(InputTypes.Interact),
             };
 
             _impulse = Impulse.Default;
@@ -77,18 +77,18 @@ namespace Aetherborn.Entities.Player
         
         private void OnImpulseApplied(ImpulseAppliedEvent e)
         {
-            _impulse = e.impulse;
+            _impulse = e.Impulse;
         }
 
         
         private void OnMoveInput(MoveInputEvent e)
         {
-            _inputDirection = e.moveInput;
+            _inputDirection = e.MoveInput;
         }
 
         private void OnSprintInput(SprintInputEvent e)
         {
-            _sprinting = e.isSprinting;
+            _sprinting = e.IsSprinting;
         }
 
         private void OnJumpInput(JumpInputEvent e)

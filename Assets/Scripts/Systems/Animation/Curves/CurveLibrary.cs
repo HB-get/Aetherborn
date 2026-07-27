@@ -8,17 +8,18 @@ namespace Aetherborn.Systems.Animation
     [CreateAssetMenu(fileName = "CurveLibrary", menuName = "Misc/CurveLibrary", order = 0)]
     public class CurveLibrary : ScriptableObject
     {
+
         [Header("Blend Curves")]
-        public AnimationCurve linear;
-        public AnimationCurve easeInOut;
-        public AnimationCurve fastStart;
-        public AnimationCurve fastEnd;
-        public AnimationCurve overshoot;
+        [field: SerializeField] public AnimationCurve Linear { get; private set; }
+        [field: SerializeField] public AnimationCurve EaseInOut { get; private set; }
+        [field: SerializeField] public AnimationCurve FastStart { get; private set; }
+        [field: SerializeField] public AnimationCurve FastEnd { get; private set; }
+        [field: SerializeField] public AnimationCurve Overshoot { get; private set; }
 
         [Header("Impact Curves")]
-        public AnimationCurve softImpact;
-        public AnimationCurve heavyImpact;
-        public AnimationCurve recoil;
+        [field: SerializeField] public AnimationCurve SoftImpact { get; private set; }
+        [field: SerializeField] public AnimationCurve HeavyImpact { get; private set; }
+        [field: SerializeField] public AnimationCurve Recoil { get; private set; }
 
     }
 

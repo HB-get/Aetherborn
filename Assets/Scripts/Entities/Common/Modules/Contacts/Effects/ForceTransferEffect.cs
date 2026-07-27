@@ -17,13 +17,13 @@ namespace Aetherborn.Entities.Common
                 return;
             }
 
-            if (hit.velocity == Vector3.zero)
+            if (hit.Velocity == Vector3.zero)
             {
                 Debug.Log("No velocity");
                 return;
             }
 
-            Vector3 impulse = hit.velocity * pushForce;
+            Vector3 impulse = hit.Velocity * pushForce;
             rb.AddForce(impulse, ForceMode.Impulse);
         }
     }

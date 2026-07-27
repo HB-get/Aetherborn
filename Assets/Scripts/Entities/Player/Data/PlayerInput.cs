@@ -10,14 +10,17 @@ namespace Aetherborn.Entities.Player
     /// </summary>
     public struct PlayerInput : IInput
     {
+        // From IInput
         public Impulse Impulse { get; set; }
-        public InputBuffer buffer;
-        public Vector2 inputDirection;
-        public Transform cameraTransform;
-        public bool sprinting;
-        public bool jumpTrigger;
-        public bool dashTrigger;
-        public bool attackTrigger;
-        public bool interactTrigger;
+        
+        // Specific to Player
+        public InputBuffer Buffer { get; set; }
+        public Vector2 InputDirection { get; set; }
+        public Transform CameraTransform { get; set; }
+        public bool Sprinting { get; set; }
+        public bool JumpTrigger { get; set; }
+        public bool DashTrigger { get; set; }
+        public bool AttackTrigger { get; set; }
+        public bool InteractTrigger { get; set; }
     }
 }

@@ -10,11 +10,11 @@ namespace Aetherborn.Entities.Props
     [RequireComponent(typeof(ContactResolver))]
     public abstract class PropRoot : MonoBehaviour
     {
-        public ContactResolver contacts;
+        private ContactResolver _contacts;
 
         private void Awake()
         {
-            contacts = GetComponent<ContactResolver>();
+            _contacts = GetComponent<ContactResolver>();
         }
     }
 }

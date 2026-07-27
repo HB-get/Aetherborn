@@ -24,16 +24,16 @@ namespace Aetherborn.Entities.Player
         {
             UpdateLocomotionType(ctx);
 
-            switch (_locomotion.locomotionType)
+            switch (_locomotion.LocomotionType)
             {
                 case LocomotionType.Idle:
                 {
                     UpdateIdlePhase();
-                    AnimationClip clip = (int)_locomotion.phase == 0 ?
-                        poseDictionary[PlayerPoses.Idle].pose :
-                        poseDictionary[PlayerPoses.Idle2].pose;
+                    AnimationClip clip = (int)_locomotion.Phase == 0 ?
+                        poseDictionary[PlayerPoses.Idle].Pose :
+                        poseDictionary[PlayerPoses.Idle2].Pose;
 
-                    SetLayerTarget(0, clip, curves.linear);
+                    SetLayerTarget(0, clip, curves.Linear);
                     break;
                 }
                 case LocomotionType.Walk:
@@ -41,16 +41,16 @@ namespace Aetherborn.Entities.Player
                     UpdateStridePhase(ctx.Status.HVelocity.magnitude, ctx.Status.IsGrounded, 
                         ctx.Frame.AnimationIntent.LocomotionSpeed);
 
-                    AnimationClip clip = (int)_locomotion.phase switch
+                    AnimationClip clip = (int)_locomotion.Phase switch
                     {
-                        0 => poseDictionary[PlayerPoses.Walk1].pose,
-                        1 => poseDictionary[PlayerPoses.Walk2].pose,
-                        2 => poseDictionary[PlayerPoses.Walk3].pose,
-                        3 => poseDictionary[PlayerPoses.Walk4].pose,
+                        0 => poseDictionary[PlayerPoses.Walk1].Pose,
+                        1 => poseDictionary[PlayerPoses.Walk2].Pose,
+                        2 => poseDictionary[PlayerPoses.Walk3].Pose,
+                        3 => poseDictionary[PlayerPoses.Walk4].Pose,
                         _ => throw new ArgumentOutOfRangeException(),
                     };
 
-                    SetLayerTarget(0, clip, curves.linear);
+                    SetLayerTarget(0, clip, curves.Linear);
                     break;
                 }
                 case LocomotionType.Air:
@@ -62,17 +62,17 @@ namespace Aetherborn.Entities.Player
 
         private void UpdateLocomotionType(CharacterContext ctx)
         {
-            _locomotion.speed = ctx.Frame.AnimationIntent.LocomotionSpeed;
+            _locomotion.Speed = ctx.Frame.AnimationIntent.LocomotionSpeed;
 
-            LocomotionType newType = _locomotion.speed == 0 ? LocomotionType.Idle : LocomotionType.Walk;
+            LocomotionType newType = _locomotion.Speed == 0 ? LocomotionType.Idle : LocomotionType.Walk;
 
-            if (_locomotion.locomotionType == newType)
+            if (_locomotion.LocomotionType == newType)
             {
                 return;
             }
 
-            _locomotion.locomotionType = newType;
-            _locomotion.phase = 0;
+            _locomotion.LocomotionType = newType;
+            _locomotion.Phase = 0;
         }
 
         private void UpdateIdlePhase()
@@ -81,10 +81,10 @@ namespace Aetherborn.Entities.Player
             
             float increment = Time.fixedDeltaTime * frequency;
 
-            _locomotion.phase += increment;
-            if (_locomotion.phase > 2)
+            _locomotion.Phase += increment;
+            if (_locomotion.Phase > 2)
             {
-                _locomotion.phase -= 2;
+                _locomotion.Phase -= 2;
             }
 
             UpdateT(0, increment);
@@ -95,10 +95,10 @@ namespace Aetherborn.Entities.Player
             float frequency = Mathf.Lerp(2f, 4f, speed / maxRunSpeed);
             float increment = Time.fixedDeltaTime * frequency;
 
-            _locomotion.phase += increment;
-            if (_locomotion.phase > 4)
+            _locomotion.Phase += increment;
+            if (_locomotion.Phase > 4)
             {
-                _locomotion.phase -= 4;
+                _locomotion.Phase -= 4;
             }
 
             UpdateT(0, increment);

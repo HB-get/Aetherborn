@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8b263e0b56bb7024294202c2be44b258, type: 3}
   m_Name: CurveLibrary
   m_EditorClassIdentifier: 
-  linear:
+  <Linear>k__BackingField:
     serializedVersion: 2
     m_Curve:
     - serializedVersion: 3
@@ -36,43 +36,43 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  easeInOut:
+  <EaseInOut>k__BackingField:
     serializedVersion: 2
     m_Curve: []
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  fastStart:
+  <FastStart>k__BackingField:
     serializedVersion: 2
     m_Curve: []
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  fastEnd:
+  <FastEnd>k__BackingField:
     serializedVersion: 2
     m_Curve: []
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  overshoot:
+  <Overshoot>k__BackingField:
     serializedVersion: 2
     m_Curve: []
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  softImpact:
+  <SoftImpact>k__BackingField:
     serializedVersion: 2
     m_Curve: []
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  heavyImpact:
+  <HeavyImpact>k__BackingField:
     serializedVersion: 2
     m_Curve: []
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  recoil:
+  <Recoil>k__BackingField:
     serializedVersion: 2
     m_Curve: []
     m_PreInfinity: 2

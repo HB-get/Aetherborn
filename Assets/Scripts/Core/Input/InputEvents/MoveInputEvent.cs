@@ -7,13 +7,13 @@ namespace Aetherborn.Core.Input
     {
         public Object Source { get; }
         
-        public Vector2 moveInput;
+        public Vector2 MoveInput { get; }
         
         public MoveInputEvent(Object source, Vector2 moveInput)
         {
             Source = source;
             
-            this.moveInput = moveInput;
+            MoveInput = moveInput;
         }
     }
 }

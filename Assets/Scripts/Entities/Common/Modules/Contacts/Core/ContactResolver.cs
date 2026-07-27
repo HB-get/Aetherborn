@@ -9,12 +9,14 @@ namespace Aetherborn.Entities.Common
     /// </summary>
     public class ContactResolver : MonoBehaviour, IContactResolver
     {
-        public List<ContactSourceTypes> contactSource;
+        [SerializeField] private List<ContactSourceTypes> contactSource;
+        public List<ContactSourceTypes> ContactSource => contactSource;
 
         /// <summary>
         /// What this object does to others when they contact
         /// </summary>
-        public List<ContactEffect> contactEffects;
+        [SerializeField] private List<ContactEffect> contactEffects;
+        public List<ContactEffect> ContactEffects => contactEffects;
 
         private readonly HashSet<Collider> _touchingThisFrame = new();
         private HashSet<Collider> _wasTouching = new();
@@ -34,9 +36,9 @@ namespace Aetherborn.Entities.Common
             // Process all contacts detected this frame
             foreach (ContactHit hit in ctx.Frame.ContactHits)
             {
-                if (hit.col)
+                if (hit.Col)
                 {
-                    _touchingThisFrame.Add(hit.col);
+                    _touchingThisFrame.Add(hit.Col);
                 }
 
                 RaiseContact(hit);
@@ -49,12 +51,12 @@ namespace Aetherborn.Entities.Common
         /// </summary>
         private void RaiseContact(ContactHit hit)
         {
-            if (!hit.col || !hit.col.TryGetComponent(out ContactResolver other))
+            if (!hit.Col || !hit.Col.TryGetComponent(out ContactResolver other))
             {
                 return;
             }
 
-            switch (hit.type)
+            switch (hit.Type)
             {
                 case ContactType.SweepContact:
                     ApplyEffects(hit, other.contactEffects);
@@ -66,7 +68,7 @@ namespace Aetherborn.Entities.Common
                 case ContactType.AttackEvent:
                     if (other.GetIsAttackNew(hit, this))
                     {
-                        other.ApplyEffects(hit, hit.attack.Effects);
+                        other.ApplyEffects(hit, hit.Attack.Effects);
                     }
                     break;
 
@@ -80,17 +82,17 @@ namespace Aetherborn.Entities.Common
         /// </summary>
         private bool GetIsAttackNew(ContactHit hit, ContactResolver other)
         {
-            if (hit.attack == null)
+            if (hit.Attack == null)
             {
                 return false;
             }
 
-            if (_consumedAttackIds.Contains((other, hit.attack.InstanceId)))
+            if (_consumedAttackIds.Contains((other, hit.Attack.InstanceId)))
             {
                 return false;
             }
 
-            _consumedAttackIds.Enqueue((other, hit.attack.InstanceId));
+            _consumedAttackIds.Enqueue((other, hit.Attack.InstanceId));
             if (_consumedAttackIds.Count > MaxAttackIds)
             {
                 _consumedAttackIds.Dequeue();

@@ -14,7 +14,7 @@ namespace Aetherborn.Entities.Common
         private readonly Dictionary<AttackKey, IAttack> _attackDictionary = new ();
         private readonly Transform _attackParent;
 
-        public AttackController(Transform attackParent, List<Attack> attackList)
+        public AttackController(Transform attackParent, IEnumerable<IAttack> attackList)
         {
             _attackParent = attackParent;
             foreach (IAttack attack in attackList)
@@ -124,12 +124,12 @@ namespace Aetherborn.Entities.Common
                 
                 ctx.Frame.ContactHits.Add(new ContactHit
                 {
-                    col = col,
-                    point = Vector3.zero,
-                    velocity = ctx.Status.Forward.normalized,
-                    normal = Vector3.zero,
-                    type = ContactType.AttackEvent,
-                    attack = ctx.Status.Attack,
+                    Col = col,
+                    Point = Vector3.zero,
+                    Velocity = ctx.Status.Forward.normalized,
+                    Normal = Vector3.zero,
+                    Type = ContactType.AttackEvent,
+                    Attack = ctx.Status.Attack,
                 });
             }
         }

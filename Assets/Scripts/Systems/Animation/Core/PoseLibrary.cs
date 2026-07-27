@@ -17,7 +17,7 @@ namespace Aetherborn.Systems.Animation
 
         private void Awake()
         {
-            _poses = poseList.ToDictionary(a => a.key);
+            _poses = poseList.ToDictionary(a => a.Key);
         }
 
         public PoseDefinition<TPoses> Get(TPoses pose)

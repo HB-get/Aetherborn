@@ -8,19 +8,19 @@ namespace Aetherborn.Systems.Cameras
     [CreateAssetMenu(fileName = "CameraConfig", menuName = "Config/CameraConfig", order = 0)]
     public class CameraConfig : ScriptableObject
     {
-        public float zoomSpeed = 120f;
-        public float minZoom = 4f;
-        public float maxZoom = 10f;
-        public float movementSpeedV = 8f;
-        public float movementSpeedH = 20f;
-        public float minHeight;
-        public float maxHeight = 10f;
-        public float followClearRotationAdjustment = 2f;
-        public float obstructionCheckRadius = 2f;
-        public float obstructionCheckStartDistance = 2f;
-        public float collisionRadius = 1f;
-        public int maxCollisionDepth = 2;
-        public float freeSmoothTime = 0.2f;
-        public float followSmoothTime = 0.5f;
+        [field: SerializeField] public float ZoomSpeed {get; private set; } = 120f;
+        [field: SerializeField] public float MinZoom {get; private set; } = 4f;
+        [field: SerializeField] public float MaxZoom {get; private set; } = 10f;
+        [field: SerializeField] public float MovementSpeedV {get; private set; } = 8f;
+        [field: SerializeField] public float MovementSpeedH {get; private set; } = 20f;
+        [field: SerializeField] public float MinHeight { get; private set; } = 0f;
+        [field: SerializeField] public float MaxHeight {get; private set; } = 10f;
+        [field: SerializeField] public float FollowClearRotationAdjustment {get; private set; } = 2f;
+        [field: SerializeField] public float ObstructionCheckRadius {get; private set; } = 2f;
+        [field: SerializeField] public float ObstructionCheckStartDistance {get; private set; } = 2f;
+        [field: SerializeField] public float CollisionRadius {get; private set; } = 1f;
+        [field: SerializeField] public int MaxCollisionDepth {get; private set; } = 2;
+        [field: SerializeField] public float FreeSmoothTime {get; private set; } = 0.2f;
+        [field: SerializeField] public float FollowSmoothTime {get; private set; } = 0.5f;
     }
 }

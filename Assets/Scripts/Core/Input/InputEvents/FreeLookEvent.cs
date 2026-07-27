@@ -7,13 +7,13 @@ namespace Aetherborn.Core.Input
     {
         public Object Source { get; }
         
-        public readonly bool isFreeLook;
+        public bool IsFreeLook { get; }
 
         public FreeLookEvent(Object source, bool isFreeLook)
         {
             Source = source;
             
-            this.isFreeLook = isFreeLook;
+            IsFreeLook = isFreeLook;
         }
     }
 }

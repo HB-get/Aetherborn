@@ -161,7 +161,7 @@ namespace Aetherborn.Systems.Cameras
             Vector3 lookDirection =
                 Vector3.ProjectOnPlane(Quaternion.AngleAxis(followRotation, Vector3.up) * follow.forward, Vector3.up);
             Vector3 targetPosition = _lookPoint + Vector3.up * _freeDistanceUp - lookDirection * distanceAway;
-            transform.position = CollisionRepel(Vector3.SmoothDamp(transform.position, targetPosition, ref _velocity, cameraConfig.freeSmoothTime));
+            transform.position = CollisionRepel(Vector3.SmoothDamp(transform.position, targetPosition, ref _velocity, cameraConfig.FreeSmoothTime));
             transform.LookAt(_lookPoint, Vector3.up);
         }
 
@@ -190,7 +190,7 @@ namespace Aetherborn.Systems.Cameras
                 targetPosition = _lookPoint + Vector3.up * distanceUp - lookDirection * distanceAway;
             }
             FollowClearObstructions(targetPosition);
-            transform.position = Vector3.SmoothDamp(transform.position, targetPosition, ref _velocity, cameraConfig.followSmoothTime);
+            transform.position = Vector3.SmoothDamp(transform.position, targetPosition, ref _velocity, cameraConfig.FollowSmoothTime);
             transform.LookAt(_lookPoint, Vector3.up);
         }
 
@@ -202,15 +202,15 @@ namespace Aetherborn.Systems.Cameras
             Vector3 lookPointToCamera = (newPosition - _lookPoint).normalized;
             if (!Physics.Raycast(_lookPoint, lookPointToCamera, out RaycastHit hit, distanceAway, _collisionMask)
                 && !Physics.SphereCast(
-                    new Ray(_lookPoint + lookPointToCamera * cameraConfig.obstructionCheckStartDistance,
+                    new Ray(_lookPoint + lookPointToCamera * cameraConfig.ObstructionCheckStartDistance,
                         lookPointToCamera),
-                    cameraConfig.obstructionCheckRadius, out hit, distanceAway, _collisionMask))
+                    cameraConfig.ObstructionCheckRadius, out hit, distanceAway, _collisionMask))
             {
                 return;
             }
 
             Vector3 normalLine = Vector3.Project(hit.point - _lookPoint, -hit.normal);
-            normalLine -= normalLine.normalized * cameraConfig.followClearRotationAdjustment;
+            normalLine -= normalLine.normalized * cameraConfig.FollowClearRotationAdjustment;
             normalLine = Vector3.ProjectOnPlane(normalLine, Vector3.up);
             if (normalLine == Vector3.zero)
             {
@@ -235,7 +235,7 @@ namespace Aetherborn.Systems.Cameras
         {
             bool hasMoved = false;
             // ReSharper disable once Unity.PreferNonAllocApi
-            Collider[] colliders = Physics.OverlapSphere(position, cameraConfig.collisionRadius, _collisionMask);
+            Collider[] colliders = Physics.OverlapSphere(position, cameraConfig.CollisionRadius, _collisionMask);
 
             foreach (Collider col in colliders)
             {
@@ -258,7 +258,7 @@ namespace Aetherborn.Systems.Cameras
                 hasMoved = true;
             }
 
-            if (hasMoved && depth < cameraConfig.maxCollisionDepth)
+            if (hasMoved && depth < cameraConfig.MaxCollisionDepth)
             {
                 CollisionRepel(position, depth + 1);
             }
@@ -273,17 +273,17 @@ namespace Aetherborn.Systems.Cameras
         {
             float delta = Time.fixedDeltaTime;
 
-            if (e.lookDirection.x != 0f)
+            if (e.LookDirection.x != 0f)
             {
-                followRotation += e.lookDirection.x * (cameraConfig.movementSpeedH * delta) + 360f;
+                followRotation += e.LookDirection.x * (cameraConfig.MovementSpeedH * delta) + 360f;
                 followRotation %= 360;
             }
 
-            if (e.lookDirection.y != 0f)
+            if (e.LookDirection.y != 0f)
             {
                 _freeDistanceUp = Mathf.Clamp(
-                    _freeDistanceUp + e.lookDirection.y * (cameraConfig.movementSpeedV * delta),
-                    cameraConfig.minHeight, cameraConfig.maxHeight);
+                    _freeDistanceUp + e.LookDirection.y * (cameraConfig.MovementSpeedV * delta),
+                    cameraConfig.MinHeight, cameraConfig.MaxHeight);
             }
         }
 
@@ -294,17 +294,17 @@ namespace Aetherborn.Systems.Cameras
         {
             float delta = Time.fixedDeltaTime;
 
-            switch (e.zoomAmount)
+            switch (e.ZoomAmount)
             {
                 case > 0:
-                    distanceAway -= cameraConfig.zoomSpeed * delta;
+                    distanceAway -= cameraConfig.ZoomSpeed * delta;
                     break;
                 case < 0:
-                    distanceAway += cameraConfig.zoomSpeed * delta;
+                    distanceAway += cameraConfig.ZoomSpeed * delta;
                     break;
             }
 
-            distanceAway = Mathf.Clamp(distanceAway, cameraConfig.minZoom, cameraConfig.maxZoom);
+            distanceAway = Mathf.Clamp(distanceAway, cameraConfig.MinZoom, cameraConfig.MaxZoom);
         }
 
         /// <summary>
@@ -314,7 +314,7 @@ namespace Aetherborn.Systems.Cameras
         {
             if (canFreeLook)
             {
-                ChangeMode(e.isFreeLook ? CameraModes.Free : CameraModes.Follow);
+                ChangeMode(e.IsFreeLook ? CameraModes.Free : CameraModes.Follow);
             }
         }
         #endregion

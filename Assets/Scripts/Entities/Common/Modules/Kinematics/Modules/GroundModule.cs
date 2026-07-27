@@ -33,8 +33,8 @@ namespace Aetherborn.Entities.Common
 
             // No ground detected
             if (!Physics.SphereCast(
-                    new Ray(ctx.Frame.NextPosition + Vector3.up * ctx.Config.radius, -Vector3.up),
-                    ctx.Config.radius, out RaycastHit groundHit, ctx.Config.groundClampLimit, 
+                    new Ray(ctx.Frame.NextPosition + Vector3.up * ctx.Config.Radius, -Vector3.up),
+                    ctx.Config.Radius, out RaycastHit groundHit, ctx.Config.GroundClampLimit, 
                     GameLayers.EnvironmentMask))
             {
                 ctx.Status.Ground.SetGround(ctx);
@@ -46,23 +46,23 @@ namespace Aetherborn.Entities.Common
             // Check if pressed against a non-vertical wall where spherecast is mistakenly hitting it before ground
             // Perform a raycast to calculate the ground you would have at the wall's base (i.e. if the wall were true vertical)
             // This will also trigger at the very base of a slide which prevents judder trying to walk up one
-            if (groundAngle >= ctx.Config.slideAngle && ctx.Status.LedgeStatus != LedgeStatus.SteppingUp)
+            if (groundAngle >= ctx.Config.SlideAngle && ctx.Status.LedgeStatus != LedgeStatus.SteppingUp)
             {
                 Vector3 acrossWallVector = Vector3.Cross(groundHit.normal, -Vector3.up);
                 Vector3 downWallVector = Vector3.Cross(acrossWallVector, groundHit.normal);
-                if (Physics.Raycast(ctx.Frame.NextPosition - downWallVector * ctx.Config.tolerance, downWallVector,
+                if (Physics.Raycast(ctx.Frame.NextPosition - downWallVector * ctx.Config.Tolerance, downWallVector,
                         out RaycastHit slopeBaseHit, Mathf.Infinity, GameLayers.EnvironmentMask) &&
-                    slopeBaseHit.distance - ctx.Config.tolerance < ctx.Config.groundClampLimit)
+                    slopeBaseHit.distance - ctx.Config.Tolerance < ctx.Config.GroundClampLimit)
                 {
                     ctx.Status.Ground.SetGround(ctx, slopeBaseHit.collider,
-                        Mathf.Max(ctx.Config.skinWidth, slopeBaseHit.distance - ctx.Config.tolerance),
+                        Mathf.Max(ctx.Config.SkinWidth, slopeBaseHit.distance - ctx.Config.Tolerance),
                         slopeBaseHit.normal, downWallVector);
                     return;
                 }
             }
 
             // NoAction of the other options; standing on some ground
-            ctx.Status.Ground.SetGround(ctx, groundHit.collider, groundHit.distance - ctx.Config.skinWidth, 
+            ctx.Status.Ground.SetGround(ctx, groundHit.collider, groundHit.distance - ctx.Config.SkinWidth, 
                 groundHit.normal, -Vector3.up);
         }
 

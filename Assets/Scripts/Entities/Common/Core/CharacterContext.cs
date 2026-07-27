@@ -7,9 +7,9 @@ namespace Aetherborn.Entities.Common
     /// </summary>
     public sealed class CharacterContext
     {
-        public GameObject GameObject { get; private set; }
-        public Transform Transform { get; private set; }
-        public Collider Collider { get; private set; }
+        public GameObject GameObject { get; }
+        public Transform Transform { get; }
+        public Collider Collider { get; }
         
         public CharacterConfig Config { get; }
         public CharacterStatus Status { get; } = new();

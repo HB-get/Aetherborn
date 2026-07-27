@@ -7,22 +7,17 @@ namespace Aetherborn.Entities.Common
     /// </summary>
     public struct Impulse
     {
-        public static Impulse Default => new ()
-        {
-            power = 0,
-            direction = Vector3.zero,
-            duration = 0,
-        };
-
-        public float power;
-        public Vector3 direction;
-        public float duration;
+        public static Impulse Default => new(0, Vector3.zero, 0);
+        
+        public float Power { get; }
+        public Vector3 Direction { get; }
+        public float Duration { get; }
 
         public Impulse(float power, Vector3 direction, float duration)
         {
-            this.power = power;
-            this.direction = direction;
-            this.duration = duration;
+            Power = power;
+            Direction = direction;
+            Duration = duration;
         }
     }
 }

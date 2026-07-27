@@ -10,9 +10,15 @@ namespace Aetherborn.Core.Events
 
         private sealed class Subscription
         {
-            public UnityEngine.Object subscriber;
-            public Delegate handler;
-            public bool IsAlive => subscriber;  
+            public UnityEngine.Object Subscriber { get; }
+            public Delegate Handler { get; }
+            public bool IsAlive => Subscriber;
+
+            public Subscription(UnityEngine.Object subscriber, Delegate handler)
+            {
+                Subscriber = subscriber;
+                Handler = handler;
+            }
         }
         
         public void Publish<TEvent>(TEvent e) where TEvent : struct
@@ -35,7 +41,7 @@ namespace Aetherborn.Core.Events
 
             foreach (Subscription sub in snapshot)
             {
-                if (sub.IsAlive && sub.handler is Action<TEvent> typedHandler)
+                if (sub.IsAlive && sub.Handler is Action<TEvent> typedHandler)
                 {
                     typedHandler(e);
                 }
@@ -67,13 +73,13 @@ namespace Aetherborn.Core.Events
                 // Check for duplicate
                 foreach (Subscription sub in handlers)
                 {
-                    if (sub.subscriber == subscriber && ReferenceEquals(sub.handler, handler))
+                    if (sub.Subscriber == subscriber && ReferenceEquals(sub.Handler, handler))
                     {
                         return; // already subscribed
                     }
                 }
 
-                handlers.Add(new Subscription { subscriber = subscriber, handler = handler });
+                handlers.Add(new Subscription (subscriber, handler));
             }
         }
 
@@ -86,7 +92,7 @@ namespace Aetherborn.Core.Events
                     return;
                 }
 
-                handlers.RemoveAll(sub => ReferenceEquals(sub.handler, handler));
+                handlers.RemoveAll(sub => ReferenceEquals(sub.Handler, handler));
             }
         }
 

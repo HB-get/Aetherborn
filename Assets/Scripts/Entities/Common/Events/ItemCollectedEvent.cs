@@ -7,15 +7,15 @@ namespace Aetherborn.Entities.Common
     {
         public Object Source { get; }
         
-        public string itemName;
-        public int quantity;
+        public string ItemName { get; }
+        public int Quantity { get; }
         
         public ItemCollectedEvent(Object source, string itemName, int quantity)
         {
             Source = source;
             
-            this.itemName = itemName;
-            this.quantity = quantity;
+            ItemName = itemName;
+            Quantity = quantity;
         }
     }
 }

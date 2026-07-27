@@ -7,13 +7,13 @@ namespace Aetherborn.Core.Input
     {
         public Object Source { get; }
         
-        public readonly bool isSprinting;
+        public bool IsSprinting { get; }
 
         public SprintInputEvent(Object source, bool isSprinting)
         {
             Source = source;
             
-            this.isSprinting = isSprinting;
+            IsSprinting = isSprinting;
         }
     }
 }

@@ -1,3 +1,4 @@
+using Aetherborn.Core.Events;
 using UnityEngine;
 
 namespace Aetherborn.Entities.Common
@@ -15,12 +16,12 @@ namespace Aetherborn.Entities.Common
 
         public override void Apply(GameObject gameObject, ContactHit hit)
         {
-            if (!gameObject.TryGetComponent(out EntityEventBus eventBus))
+            if (!gameObject.TryGetComponent(out IEventBus eventBus))
             {
                 return;
             }
 
-            Vector3 dir = direction == Vector3.zero ? hit.normal : direction;
+            Vector3 dir = direction == Vector3.zero ? hit.Normal : direction;
             eventBus.Publish(new ImpulseAppliedEvent(
                 gameObject,
                 new Impulse(power, dir, duration)

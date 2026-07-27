@@ -7,15 +7,15 @@ namespace Aetherborn.Entities.Common
     {
         public Object Source { get; }
         
-        public ContactHit hit;
-        public ContactEffect effect;
+        public ContactHit Hit { get; }
+        public ContactEffect Effect { get; }
         
         public ContactAppliedEvent(Object source, ContactHit hit, ContactEffect effect)
         {
             Source = source;
             
-            this.hit = hit;
-            this.effect = effect;
+            Hit = hit;
+            Effect = effect;
         }
     }
 }

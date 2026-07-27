@@ -9,58 +9,58 @@ namespace Aetherborn.Entities.Common
     public class CharacterConfig : ScriptableObject
     {
         [Header("Entity Settings")]
-        public float radius = 0.5f;
-        public float height = 1.6f;
+        [field: SerializeField] public float Radius {get; private set; } = 0.5f;
+        [field: SerializeField] public float Height {get; private set; } = 1.6f;
 
         [Header("Jump")]
-        public float jumpImpulse = 20f;
-        public float wallJumpYPower = 12f;
+        [field: SerializeField] public float JumpImpulse {get; private set; } = 20f;
+        [field: SerializeField] public float WallJumpYPower {get; private set; } = 12f;
 
         [Header("Locomotion")]
-        public float walkAccel = 2f;
-        public float sprintAccel = 6f;
-        public float airAccel = 0.2f;
-        public float maxWalkSpeed = 10f;
-        public float maxSprintSpeed = 16f;
-        public float maxAirSpeed = 8f;
+        [field: SerializeField] public float WalkAccel {get; private set; } = 2f;
+        [field: SerializeField] public float SprintAccel {get; private set; } = 6f;
+        [field: SerializeField] public float AirAccel {get; private set; } = 0.2f;
+        [field: SerializeField] public float MaxWalkSpeed {get; private set; } = 10f;
+        [field: SerializeField] public float MaxSprintSpeed {get; private set; } = 16f;
+        [field: SerializeField] public float MaxAirSpeed {get; private set; } = 8f;
         
         [Header("Tweaks")]
-        public float tolerance = 0.05f;
-        public float skinWidth = 0.01f;
-        public int maxDepenetrationRecursions = 4;
-        public float earlyInputAllowance = 0.1f;
-        public float wallAngle = 80f;
-        public float slideAngle = 60f;
-        public float roofAngle = 60f;
+        [field: SerializeField] public float Tolerance {get; private set; } = 0.05f;
+        [field: SerializeField] public float SkinWidth {get; private set; } = 0.01f;
+        [field: SerializeField] public int MaxDepenetrationRecursions {get; private set; } = 4;
+        [field: SerializeField] public float EarlyInputAllowance {get; private set; } = 0.1f;
+        [field: SerializeField] public float WallAngle {get; private set; } = 80f;
+        [field: SerializeField] public float SlideAngle {get; private set; } = 60f;
+        [field: SerializeField] public float RoofAngle {get; private set; } = 60f;
 
         [Header("Gravity")]
-        public float gravityFall = 1f;
-        public float gravityJumpUp = 1f;
-        public float gravityJumpApex = .5f;
-        public float gravityJumpDown = 1f;
-        public float maxFallSpeed = 30f;
-        public float jumpApexYSpeed = 2f;
+        [field: SerializeField] public float GravityFall {get; private set; } = 1f;
+        [field: SerializeField] public float GravityJumpUp {get; private set; } = 1f;
+        [field: SerializeField] public float GravityJumpApex {get; private set; } = .5f;
+        [field: SerializeField] public float GravityJumpDown {get; private set; } = 1f;
+        [field: SerializeField] public float MaxFallSpeed {get; private set; } = 30f;
+        [field: SerializeField] public float JumpApexYSpeed {get; private set; } = 2f;
 
         [Header("Ground")]
-        public float groundClampLimit = 0.2f;
-        public float virtualLedgeWidthRatio = 0.5f;
+        [field: SerializeField] public float GroundClampLimit {get; private set; } = 0.2f;
+        [field: SerializeField] public float VirtualLedgeWidthRatio {get; private set; } = 0.5f;
 
         [Header("Turning")]
-        public float pivotSpeed = 1f;
-        public float turnFaceSpeed = 30f;
-        public float airTurnFaceSpeed = 5f;
-        public float maxAccelerationTilt = 20f;
-        public float maxTiltSpeed = 16f;
-        public float minTiltSpeed = 8f;
+        [field: SerializeField] public float PivotSpeed {get; private set; } = 1f;
+        [field: SerializeField] public float TurnFaceSpeed {get; private set; } = 30f;
+        [field: SerializeField] public float AirTurnFaceSpeed {get; private set; } = 5f;
+        [field: SerializeField] public float MaxAccelerationTilt {get; private set; } = 20f;
+        [field: SerializeField] public float MaxTiltSpeed {get; private set; } = 16f;
+        [field: SerializeField] public float MinTiltSpeed {get; private set; } = 8f;
 
         [Header("Stepping")]
-        public float maxStepUpHeightRatio = 0.3f;
-        public float maxStepDownHeightRatio = 0.5f;
-        public float stepUpSpeed = 10f;
-        public float stepDownSpeed = 10f;
+        [field: SerializeField] public float MaxStepUpHeightRatio {get; private set; } = 0.3f;
+        [field: SerializeField] public float MaxStepDownHeightRatio {get; private set; } = 0.5f;
+        [field: SerializeField] public float StepUpSpeed {get; private set; } = 10f;
+        [field: SerializeField] public float StepDownSpeed {get; private set; } = 10f;
 
         [Header("Braking")]
-        public float airBrake = 0.3f;
-        public float groundBrake = 2f;
+        [field: SerializeField] public float AirBrake {get; private set; } = 0.3f;
+        [field: SerializeField] public float GroundBrake {get; private set; } = 2f;
     }
 }

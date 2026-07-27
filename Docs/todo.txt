@@ -1,21 +1,11 @@
-15. Attack Deduplication Optimization
-ContactResolver._consumedAttackIds scans a Queue for duplicates (O(n)). A HashSet with timed eviction would be O(1).
-
- - Where have I missed using an interface where I should (SM?)
- - Where have I used an interface where I shouldn't bother (only accessed within itself)
-
-
-bughunt
-inconsistent style or syntax
-public fields that should be properties
-order should be public fields/properties -> private fields/properties -> unity lifecycle methods -> public methods -> private methods
-anywhere I should be validating (e.g. missing references in inspector or anything else should tell you what object and what's missing)
-
 = Bugs =
+Interactions not working
 
 = Todo =
-Rework attack "have hit this"
+Rework attack "have hit this"; Attack Deduplication Optimization - ContactResolver._consumedAttackIds scans a Queue for duplicates (O(n)). A HashSet with timed eviction would be O(1).
+
 _wasTouching in ContactResolver
+anywhere I should be validating (e.g. missing references in inspector or anything else should tell you what object and what's missing)
 
 
 More animation

@@ -37,13 +37,13 @@ namespace Aetherborn.Entities.Common
                 }
 
                 // Ignore if the slope is steep enough - entity should just skate up it
-                if (Vector3.Angle(segment.Hit.normal, -Vector3.up) > ctx.Config.roofAngle)
+                if (Vector3.Angle(segment.Hit.normal, -Vector3.up) > ctx.Config.RoofAngle)
                 {
                     continue;
                 }
 
                 // Ignore if the point where the entity hit is below their center
-                Vector3 center = ctx.Frame.StartPosition + Vector3.up * (ctx.Config.height / 2);
+                Vector3 center = ctx.Frame.StartPosition + Vector3.up * (ctx.Config.Height / 2);
                 if (Vector3.Dot(segment.Hit.point - center, Vector3.up) < 0)
                 {
                     continue;
@@ -68,12 +68,12 @@ namespace Aetherborn.Entities.Common
         /// </summary>
         private void Depenetrate(CharacterContext ctx, Vector3 finalPosition)
         {
-            for (int depth = 0; depth < ctx.Config.maxDepenetrationRecursions; depth++)
+            for (int depth = 0; depth < ctx.Config.MaxDepenetrationRecursions; depth++)
             {
                 bool hasMoved = false;
 
                 Collider[] overlappedCols = KinematicsHelpers.OverlapCharacter(
-                    ctx.Config.radius, ctx.Config.height, finalPosition, GameLayers.PenetrationMask);
+                    ctx.Config.Radius, ctx.Config.Height, finalPosition, GameLayers.PenetrationMask);
 
                 // Negate penetration for any overlapped colliders
                 foreach (Collider col in overlappedCols)
@@ -97,7 +97,7 @@ namespace Aetherborn.Entities.Common
                         continue;
                     }
 
-                    finalPosition += direction * (distance + ctx.Config.skinWidth);
+                    finalPosition += direction * (distance + ctx.Config.SkinWidth);
                     hasMoved = true;
                 }
 
@@ -118,13 +118,13 @@ namespace Aetherborn.Entities.Common
         private void CollectContacts(CharacterContext ctx)
         {
             Collider[] volumeEvents = KinematicsHelpers.OverlapCharacter(
-                ctx.Config.radius, ctx.Config.height, ctx.Frame.NextPosition, GameLayers.VirtualMask);
+                ctx.Config.Radius, ctx.Config.Height, ctx.Frame.NextPosition, GameLayers.VirtualMask);
             foreach (Collider collider in volumeEvents)
             {
                 ctx.Frame.ContactHits.Add(new ContactHit
                 {
-                    col = collider,
-                    type = ContactType.VolumeEvent,
+                    Col = collider,
+                    Type = ContactType.VolumeEvent,
                 });
             }
             
@@ -134,11 +134,11 @@ namespace Aetherborn.Entities.Common
                 {
                     ctx.Frame.ContactHits.Add(new ContactHit
                     {
-                        col = segment.Hit.collider,
-                        point = segment.Hit.point,
-                        velocity = ctx.Frame.RealVelocity,
-                        normal = segment.Hit.normal,
-                        type = ContactType.SweepContact,
+                        Col = segment.Hit.collider,
+                        Point = segment.Hit.point,
+                        Velocity = ctx.Frame.RealVelocity,
+                        Normal = segment.Hit.normal,
+                        Type = ContactType.SweepContact,
                     });
                 }
             }

@@ -9,13 +9,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a8c56dfa9823fcf48bca1c699add2825, type: 3}
-  m_Name: GameLayersConfig
+  m_Script: {fileID: 11500000, guid: 7fd2a9d5713732e4d82dcd74656953e2, type: 3}
+  m_Name: JumpPad
   m_EditorClassIdentifier: 
-  InteractionMask: 8640
-  PenetrationMask: 8128
-  EnvironmentMask: 7680
-  TempMask: 8192
-  WallLayer: 9
-  YLayer: 11
-  XyLayer: 12
+  <Type>k__BackingField: 2
+  <ContactCooldown>k__BackingField: 0
+  <ValidTargets>k__BackingField: 00000000
+  power: 50
+  direction: {x: 0, y: 1, z: 0}
+  duration: 0.5
+  cooldown: 0.1

@@ -26,7 +26,7 @@ namespace Aetherborn.Entities.Common
             
             foreach (PoseDefinition<TPoses> pose in poses)
             {
-                poseDictionary[pose.key] = pose;
+                poseDictionary[pose.Key] = pose;
             }
         }
 
@@ -45,16 +45,16 @@ namespace Aetherborn.Entities.Common
 
         protected void UpdateT(int layer, float value = 0)
         {
-            _layers[layer].T += value;
+            _layers[layer].Time += value;
 
-            if (_layers[layer].T <= 1)
+            if (_layers[layer].Time <= 1)
             {
                 return;
             }
 
-            _layers[layer].T -= 1;
+            _layers[layer].Time -= 1;
             _playables.CompleteBlend(layer);
-            _layers[layer].active = false;
+            _layers[layer].Active = false;
         }
 
         protected void SetLayerTarget(int layer, AnimationClip target, 
@@ -62,15 +62,15 @@ namespace Aetherborn.Entities.Common
         {
             ref PoseTarget state = ref _layers[layer];
 
-            if (state.target == target)
+            if (state.Target == target)
             {
                 return;
             }
 
-            state.target = target;
-            state.curve = curve;
-            state.T = 0f;
-            state.active = true;
+            state.Target = target;
+            state.Curve = curve;
+            state.Time = 0f;
+            state.Active = true;
 
             _playables.StartBlendTo(layer, target, applyFootIK);
         }
@@ -82,13 +82,13 @@ namespace Aetherborn.Entities.Common
             {
                 ref PoseTarget layer = ref _layers[i];
 
-                if (!layer.active || !layer.target)
+                if (!layer.Active || !layer.Target)
                 {
                     _playables.SetLayerWeight(i, 0f);
                     continue;
                 }
 
-                // Assume T is set earlier and this just applies it
+                // Assume Time is set earlier and this just applies it
                 _playables.SetTransitionWeight(i, layer.Weight);
                 _playables.SetLayerWeight(i, 1f);
             }

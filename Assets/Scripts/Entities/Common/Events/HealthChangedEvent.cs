@@ -7,13 +7,13 @@ namespace Aetherborn.Entities.Common
     {
         public Object Source { get; }
         
-        public int healthChange;
+        public int HealthChange { get; }
 
         public HealthChangedEvent(Object source, int healthChange)
         {
             Source = source;
             
-            this.healthChange = healthChange;
+            HealthChange = healthChange;
         }
     }
 }

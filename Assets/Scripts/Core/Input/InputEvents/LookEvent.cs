@@ -7,13 +7,13 @@ namespace Aetherborn.Core.Input
     {
         public Object Source { get; }
 
-        public Vector2 lookDirection;
+        public Vector2 LookDirection { get; }
 
         public LookEvent(Object source, Vector2 lookDirection)
         {
             Source = source;
 
-            this.lookDirection = lookDirection;
+            LookDirection = lookDirection;
         }
     }
 }

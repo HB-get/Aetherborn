@@ -7,13 +7,13 @@ namespace Aetherborn.Entities.Common
     {
         public Object Source { get; }
 
-        public Impulse impulse;
+        public Impulse Impulse { get; }
         
         public ImpulseAppliedEvent(Object source, Impulse impulse)
         {
             Source = source;
             
-            this.impulse = impulse;
+            Impulse = impulse;
         }
     }
 }

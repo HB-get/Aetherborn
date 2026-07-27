@@ -44,7 +44,7 @@ namespace Aetherborn.Core.Utilities
                 return;
             }
 
-            if (e.isPaused)
+            if (e.IsPaused)
             {
                 _wasEnabled = target.enabled;
                 target.enabled = false;

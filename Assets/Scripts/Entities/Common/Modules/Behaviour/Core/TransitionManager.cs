@@ -9,7 +9,7 @@ namespace Aetherborn.Entities.Common
     public class TransitionManager<TInput>
         where TInput : IInput
     {
-        private readonly Dictionary<IState<TInput>, List<StateTransition<TInput>>> _transitions = new();
+        private Dictionary<IState<TInput>, List<StateTransition<TInput>>> Transitions { get; }= new();
 
         /// <summary>
         /// Create a new transition between two states that will occur when the condition is true
@@ -17,12 +17,12 @@ namespace Aetherborn.Entities.Common
         public void AddTransition(IState<TInput> from, IState<TInput> to, 
             Func<CharacterContext, TInput, IState<TInput>, bool> condition, int weight = 0)
         {
-            if (!_transitions.ContainsKey(from))
+            if (!Transitions.ContainsKey(from))
             {
-                _transitions.Add(from, new List<StateTransition<TInput>>());
+                Transitions.Add(from, new List<StateTransition<TInput>>());
             }
 
-            _transitions[from].Add(new StateTransition<TInput>
+            Transitions[from].Add(new StateTransition<TInput>
             {
                 ToState = to,
                 Condition = condition,
@@ -42,7 +42,7 @@ namespace Aetherborn.Entities.Common
             {
                 resolved = current;
                 // Check for transitions from the current state
-                if (_transitions.TryGetValue(current, out List<StateTransition<TInput>> possibleTransitions))
+                if (Transitions.TryGetValue(current, out List<StateTransition<TInput>> possibleTransitions))
                 {
                     IState<TInput> bestState = null;
                     int bestWeight = 0;

@@ -7,13 +7,13 @@ namespace Aetherborn.Entities.Common
     [System.Serializable]
     public abstract class ContactEffect : ScriptableObject
     {
-        public ContactType type;
-        public float contactCooldown;
-        public List<ContactSourceTypes> validTargets;
+        [field: SerializeField] public ContactType Type {get; private set;}
+        [field: SerializeField] public float ContactCooldown {get; private set;}
+        [field: SerializeField] public List<ContactSourceTypes> ValidTargets {get; private set;}
 
         public virtual bool CanApply(List<ContactSourceTypes> other)
         {
-            return validTargets != null && validTargets.Any(other.Contains);
+            return ValidTargets != null && ValidTargets.Any(other.Contains);
         }
         public abstract void Apply(GameObject gameObject, ContactHit hit);
     }

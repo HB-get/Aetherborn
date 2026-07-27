@@ -53,14 +53,14 @@ namespace Aetherborn.Entities.Common
         {
             // Character's centre is over the step (reached the top)
             if (!Physics.SphereCast(
-                    new Ray(ctx.Frame.NextPosition + Vector3.up * ctx.Config.radius, -Vector3.up),
-                    ctx.Config.radius, out RaycastHit sphereHit, ctx.Config.tolerance,
+                    new Ray(ctx.Frame.NextPosition + Vector3.up * ctx.Config.Radius, -Vector3.up),
+                    ctx.Config.Radius, out RaycastHit sphereHit, ctx.Config.Tolerance,
                     GameLayers.EnvironmentMask)
                 // The character is supported by a different collider
                 || sphereHit.collider != ctx.Status.Ground.Collider
                 // If character's centre is over the step (reached the top)
                 || ctx.Status.Ground.Collider.Raycast(
-                    new Ray(ctx.Frame.NextPosition, -Vector3.up), out _, ctx.Config.tolerance))
+                    new Ray(ctx.Frame.NextPosition, -Vector3.up), out _, ctx.Config.Tolerance))
             {
                 return false;
             }
@@ -88,7 +88,7 @@ namespace Aetherborn.Entities.Common
             }
 
             float forward = ctx.Frame.RealVelocity.magnitude - segment.Length
-                + ctx.Config.skinWidth * 2;
+                + ctx.Config.SkinWidth * 2;
 
             if (!TryComputeStepUp(ctx, segment, forward, out _, out Vector3 nextPos, out _))
             {
@@ -119,7 +119,7 @@ namespace Aetherborn.Entities.Common
                     continue;
                 }
 
-                float forwardDistance = remainingVelocity + ctx.Config.skinWidth * 2;
+                float forwardDistance = remainingVelocity + ctx.Config.SkinWidth * 2;
                 if (!TryComputeStepUp(ctx, segment, forwardDistance, out Vector3 forwardPos,
                         out Vector3 nextPos, out RaycastHit castHit)
                     || !IsValidStepUpLedge(ctx, segment, castHit, forwardPos))
@@ -155,12 +155,12 @@ namespace Aetherborn.Entities.Common
             nextPosition = default;
             castHit = default;
 
-            float maxStepUpHeight = ctx.Config.maxStepUpHeightRatio * ctx.Config.height;
+            float maxStepUpHeight = ctx.Config.MaxStepUpHeightRatio * ctx.Config.Height;
 
             forwardPosition = segment.End
                 + forwardDistance * Vector3.ProjectOnPlane(ctx.Status.Velocity, Vector3.up).normalized;
             Vector3 castPoint = forwardPosition
-                                + Vector3.up * (maxStepUpHeight + ctx.Config.radius);
+                                + Vector3.up * (maxStepUpHeight + ctx.Config.Radius);
 
             int originalLayer = segment.Hit.collider.gameObject.layer;
             bool hit;
@@ -169,7 +169,7 @@ namespace Aetherborn.Entities.Common
             {
                 segment.Hit.collider.gameObject.layer = GameLayers.TempMaskLayer;
 
-                hit = Physics.SphereCast(new Ray(castPoint, -Vector3.up), ctx.Config.radius,
+                hit = Physics.SphereCast(new Ray(castPoint, -Vector3.up), ctx.Config.Radius,
                     out castHit, Mathf.Infinity, GameLayers.TempMask);
             }
             finally
@@ -182,7 +182,7 @@ namespace Aetherborn.Entities.Common
                 return false;
             }
 
-            float distance = MathF.Max(0, maxStepUpHeight - castHit.distance + ctx.Config.skinWidth);
+            float distance = MathF.Max(0, maxStepUpHeight - castHit.distance + ctx.Config.SkinWidth);
 
             nextPosition = forwardPosition + Vector3.up * distance;
             return true;
@@ -197,23 +197,23 @@ namespace Aetherborn.Entities.Common
             Vector3 entityToEdge = Vector3.ProjectOnPlane(
                     castHit.point - ctx.Frame.StartPosition, Vector3.up).normalized;
 
-            Vector3 frontOrigin = castHit.point - (entityToEdge + Vector3.up) * ctx.Config.tolerance;
+            Vector3 frontOrigin = castHit.point - (entityToEdge + Vector3.up) * ctx.Config.Tolerance;
             if (!segment.Hit.collider.Raycast(new Ray(frontOrigin, entityToEdge), 
                     out RaycastHit frontHit, Mathf.Infinity)
-                || Vector3.Angle(frontHit.normal, Vector3.up) <= ctx.Config.slideAngle)
+                || Vector3.Angle(frontHit.normal, Vector3.up) <= ctx.Config.SlideAngle)
             {
                 return false;
             }
 
-            Vector3 topOrigin = castHit.point + (entityToEdge + Vector3.up) * ctx.Config.tolerance;
+            Vector3 topOrigin = castHit.point + (entityToEdge + Vector3.up) * ctx.Config.Tolerance;
             if (!segment.Hit.collider.Raycast(new Ray(topOrigin, -Vector3.up), 
-                    out RaycastHit topHit, ctx.Config.tolerance * 2)
-                || Vector3.Angle(topHit.normal, Vector3.up) > ctx.Config.slideAngle)
+                    out RaycastHit topHit, ctx.Config.Tolerance * 2)
+                || Vector3.Angle(topHit.normal, Vector3.up) > ctx.Config.SlideAngle)
             {
                 return false;
             }
 
-            float maxStepUpHeight = ctx.Config.maxStepUpHeightRatio * ctx.Config.height;
+            float maxStepUpHeight = ctx.Config.MaxStepUpHeightRatio * ctx.Config.Height;
 
             return Vector3.Dot(topHit.point - newPoint, Vector3.up) <= maxStepUpHeight;
         }
@@ -226,9 +226,9 @@ namespace Aetherborn.Entities.Common
             sphereHit = default;
             rayHit = default;
 
-            return Physics.SphereCast(new Ray(ctx.Frame.NextPosition + Vector3.up * ctx.Config.radius, -Vector3.up),
-                    ctx.Config.radius, out sphereHit,
-                    ctx.Config.groundClampLimit, GameLayers.EnvironmentMask)
+            return Physics.SphereCast(new Ray(ctx.Frame.NextPosition + Vector3.up * ctx.Config.Radius, -Vector3.up),
+                    ctx.Config.Radius, out sphereHit,
+                    ctx.Config.GroundClampLimit, GameLayers.EnvironmentMask)
                 && Physics.Raycast(ctx.Frame.NextPosition, -Vector3.up,
                     out rayHit, Mathf.Infinity, GameLayers.EnvironmentMask)
                 && rayHit.collider != sphereHit.collider;
@@ -247,13 +247,13 @@ namespace Aetherborn.Entities.Common
 
             // No ledge/step down if entity's center is on solid ground, or is below or too high above the ledge
             float heightAboveLedge = Vector3.Dot(ctx.Frame.NextPosition - sphereHit.point, Vector3.up);
-            if (heightAboveLedge < 0 || heightAboveLedge > ctx.Config.groundClampLimit)
+            if (heightAboveLedge < 0 || heightAboveLedge > ctx.Config.GroundClampLimit)
             {
                 return false;
             }
 
             // No ledge if the entity is too far away from the ledge horizontally
-            float virtualLedgeWidth = ctx.Config.virtualLedgeWidthRatio * ctx.Config.radius;
+            float virtualLedgeWidth = ctx.Config.VirtualLedgeWidthRatio * ctx.Config.Radius;
             Vector3 edgeToEntity = Vector3.ProjectOnPlane(ctx.Frame.NextPosition - sphereHit.point, Vector3.up);
             if (edgeToEntity.magnitude > virtualLedgeWidth)
             {
@@ -262,8 +262,8 @@ namespace Aetherborn.Entities.Common
 
             // Get normal on top of ledge
             Vector3 topCheckOrigin = sphereHit.point 
-                - edgeToEntity.normalized * ctx.Config.tolerance
-                + Vector3.up * ctx.Config.skinWidth;
+                - edgeToEntity.normalized * ctx.Config.Tolerance
+                + Vector3.up * ctx.Config.SkinWidth;
             if (!sphereHit.collider.Raycast(
                     new Ray(topCheckOrigin, -Vector3.up), out RaycastHit ledgeTopHit, Mathf.Infinity))
             {
@@ -272,7 +272,7 @@ namespace Aetherborn.Entities.Common
 
             float currentHeight = Vector3.Dot(ctx.Frame.NextPosition - ledgeTopHit.point, Vector3.up);
             float targetHeight = KinematicsHelpers.GetSphereBaseHeightOnSlope(
-                ctx.Config.radius, ledgeTopHit.normal) + ctx.Config.skinWidth;
+                ctx.Config.Radius, ledgeTopHit.normal) + ctx.Config.SkinWidth;
 
             ctx.Frame.NextPosition += Vector3.up * (targetHeight - currentHeight);
             ctx.Status.Ground.SetGround(ctx, sphereHit.collider, 0, ledgeTopHit.normal, -Vector3.up);
@@ -288,7 +288,7 @@ namespace Aetherborn.Entities.Common
             // Character is over ledge
             if (!TryGetLedgeContacts(ctx, out RaycastHit sphereHit, out RaycastHit rayHit)
             // When close enough to floor, leave to ground clamping
-                || rayHit.distance < ctx.Config.tolerance)
+                || rayHit.distance < ctx.Config.Tolerance)
             {
                 return false;
             }
@@ -297,9 +297,9 @@ namespace Aetherborn.Entities.Common
             Vector3 edgeToEntity = Vector3.ProjectOnPlane(ctx.Frame.NextPosition - sphereHit.point, Vector3.up).normalized;
             
             if (!sphereHit.collider.Raycast(
-                    new Ray(sphereHit.point - (Vector3.up - edgeToEntity) * ctx.Config.tolerance, -edgeToEntity),
+                    new Ray(sphereHit.point - (Vector3.up - edgeToEntity) * ctx.Config.Tolerance, -edgeToEntity),
                     out RaycastHit ledgeSideHit, Mathf.Infinity)
-                || Vector3.Angle(ledgeSideHit.normal, Vector3.up) < ctx.Config.slideAngle)
+                || Vector3.Angle(ledgeSideHit.normal, Vector3.up) < ctx.Config.SlideAngle)
             {
                 return false;
             }

@@ -22,10 +22,10 @@ namespace Aetherborn.Entities.Player
         protected override void OnUpdate(CharacterContext ctx, PlayerInput input)
         {
             ctx.Frame.MotionIntent.TargetHorizontal = 
-                Vector3.ProjectOnPlane(input.cameraTransform.forward, 
-                    Vector3.up).normalized * input.inputDirection.y +
-                (Vector3.ProjectOnPlane(input.cameraTransform.right,
-                    Vector3.up).normalized * input.inputDirection.x).normalized;
+                Vector3.ProjectOnPlane(input.CameraTransform.forward, 
+                    Vector3.up).normalized * input.InputDirection.y +
+                (Vector3.ProjectOnPlane(input.CameraTransform.right,
+                    Vector3.up).normalized * input.InputDirection.x).normalized;
         }
     }
 }

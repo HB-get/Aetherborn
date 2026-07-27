@@ -121,7 +121,7 @@ namespace Aetherborn.Entities.Common
             
             transform.SetPositionAndRotation(_ctx.Frame.NextPosition, Quaternion.Slerp(
                 transform.rotation, _ctx.Frame.NextRotation,
-                _ctx.Config.turnFaceSpeed * Time.fixedDeltaTime));
+                _ctx.Config.TurnFaceSpeed * Time.fixedDeltaTime));
 
             _ctx.FrameReset();
         }

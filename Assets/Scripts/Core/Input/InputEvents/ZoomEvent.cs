@@ -7,13 +7,13 @@ namespace Aetherborn.Core.Input
     {
         public Object Source { get; }
 
-        public readonly float zoomAmount;
+        public float ZoomAmount { get; }
         
         public ZoomEvent(Object source, float zoomAmount)
         {
             Source = source;
             
-            this.zoomAmount = zoomAmount;
+            ZoomAmount = zoomAmount;
         }
     }
 }

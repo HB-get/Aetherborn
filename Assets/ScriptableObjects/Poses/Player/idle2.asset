@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f3b98691a9ce79458b0abfbd178e1c1, type: 3}
   m_Name: idle2
   m_EditorClassIdentifier: 
-  key: 1
-  pose: {fileID: 4781951162920444690, guid: 7c2d069be9244e344b4daec2b0e75c39, type: 3}
-  space: 0
+  <Key>k__BackingField: 1
+  <Pose>k__BackingField: {fileID: 4781951162920444690, guid: 7c2d069be9244e344b4daec2b0e75c39, type: 3}
+  <Space>k__BackingField: 0
