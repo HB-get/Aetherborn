@@ -167,7 +167,7 @@ namespace Aetherborn.Entities.Common
 
             try
             {
-                segment.Hit.collider.gameObject.layer = GameLayers.TempMaskLayer;
+                segment.Hit.collider.gameObject.layer = GameLayers.Temp;
 
                 hit = Physics.SphereCast(new Ray(castPoint, -Vector3.up), ctx.Config.Radius,
                     out castHit, Mathf.Infinity, GameLayers.TempMask);

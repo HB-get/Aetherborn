@@ -3,6 +3,9 @@ using UnityEngine;
 
 namespace Aetherborn.Entities.Common
 {
+    /// <summary>
+    /// Event raised when something has its health changed
+    /// </summary>
     public struct HealthChangedEvent : IEvent
     {
         public Object Source { get; }

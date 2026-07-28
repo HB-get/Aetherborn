@@ -3,12 +3,13 @@ using System;
 namespace Aetherborn.Core.Events
 {
     /// <summary>
-    /// A typed event bus that supports publish/subscribe with automatic
-    /// unsubscription when the subscriber is destroyed
+    /// Interface used for EventBuses
     /// </summary>
     public interface IEventBus
     {
-        /// <summary>Publish an event to all current subscribers</summary>
+        /// <summary>
+        /// Publish an event to all current subscribers
+        /// </summary>
         void Publish<TEvent>(TEvent evt) where TEvent : struct;
 
         /// <summary>

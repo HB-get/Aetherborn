@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.Animations;
 using UnityEngine.Playables;
@@ -33,6 +34,10 @@ namespace Aetherborn.Systems.Animation
 
         public PlayablesAnimationController(Animator animator, int maxLayers)
         {
+            if (!animator)
+            {
+                throw new NullReferenceException("Animator is null");
+            }
             _graph = PlayableGraph.Create("Playables Data Controller");
             _graph.SetTimeUpdateMode(DirectorUpdateMode.GameTime);
             _layerMixer = AnimationLayerMixerPlayable.Create(_graph, maxLayers);

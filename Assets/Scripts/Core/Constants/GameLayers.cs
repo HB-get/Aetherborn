@@ -1,3 +1,4 @@
+// ReSharper disable MemberCanBePrivate.Global
 namespace Aetherborn.Core.Constants
 {
     /// <summary>
@@ -5,18 +6,35 @@ namespace Aetherborn.Core.Constants
     /// </summary>
     public static class GameLayers
     {
-        public const int WallLayer = 9;
+        public const int Player = 6;
+        public const int PlayerMask = 1 << Player;
+        public const int Entities = 7;
+        public const int EntitiesMask = 1 << Entities;
+        public const int Objects = 8;
+        public const int ObjectsMask = 1 << Objects;
+        public const int Wall = 9;
+        public const int WallMask = 1 << Wall;
         public const int YLayer = 11;
+        public const int YLayerMask = 1 << YLayer;
         public const int XyLayer = 12;
+        public const int XyLayerMask = 1 << XyLayer;
+        public const int Virtual = 13;
+        public const int VirtualMask = 1 << Virtual;
+        public const int Attack = 14;
+        public const int AttackMask = 1 << Attack;
+        public const int Interact = 15;
+        public const int InteractMask = 1 << Interact;
+        public const int Temp = 16;
+        public const int TempMask = 1 << Temp;
 
-        public const int VirtualMask = 1 << 13;
-        public const int PenetrationMask = 1 << 6 | 1 << 7 | 1 << 8 | 1 << 9 | 1 << 10 | 1 << 11 | 1 << 12;
-        public const int EnvironmentMask = 1 << 9 | 1 << 10 | 1 << 11 | 1 << 12;
-
-        public const int InteractionLayer = 15;
-        public static int InteractionMask => 1 << 15;
+        public const int EnvironmentMask = WallMask |
+                                           YLayerMask |
+                                           XyLayerMask;
+        public const int PenetrationMask = PlayerMask |
+                                           EntitiesMask |
+                                           ObjectsMask |
+                                           EnvironmentMask;
         
-        public const int TempMaskLayer = 16;
-        public static int TempMask => 1 << TempMaskLayer;
+        
     }
 }

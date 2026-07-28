@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c55d87d90b0ed164d891e9c73c293b5e, type: 3}
   m_Name: BodyPush
   m_EditorClassIdentifier: 
-  <Type>k__BackingField: 0
   <ContactCooldown>k__BackingField: 0
+  <Type>k__BackingField: 0
   <ValidTargets>k__BackingField: 05000000
-  pushForce: 0.5
+  pushForce: 2

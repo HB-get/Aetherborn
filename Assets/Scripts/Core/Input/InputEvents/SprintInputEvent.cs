@@ -3,6 +3,9 @@ using UnityEngine;
 
 namespace Aetherborn.Core.Input
 {
+    /// <summary>
+    /// Event for when user presses sprint input
+    /// </summary>
     public struct SprintInputEvent : IEvent
     {
         public Object Source { get; }

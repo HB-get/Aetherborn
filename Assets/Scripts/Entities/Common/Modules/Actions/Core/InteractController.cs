@@ -42,7 +42,7 @@ namespace Aetherborn.Entities.Common
                 CastRadius,
                 out RaycastHit hitInfo,
                 MaxRange,
-                GameLayers.InteractionMask
+                GameLayers.InteractMask
                 ))
             {
                 if (!_interactionCandidate)

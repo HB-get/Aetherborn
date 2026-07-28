@@ -100,6 +100,12 @@ namespace Aetherborn.Entities.Common
             int targetId = GetInstanceID();
             foreach (ContactEffect effect in effects)
             {
+                if (!effect)
+                {
+                    Debug.LogError($"{name}: received null effect");
+                    continue;
+                }
+                
                 if (!effect.CanApply(ContactSources) || type != effect.Type)
                 {   
                     continue;

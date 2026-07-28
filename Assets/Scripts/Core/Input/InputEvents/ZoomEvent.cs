@@ -3,6 +3,9 @@ using UnityEngine;
 
 namespace Aetherborn.Core.Input
 {
+    /// <summary>
+    /// Event for when user scrolls mouse wheel to zoom
+    /// </summary>
     public struct ZoomEvent : IEvent
     {
         public Object Source { get; }

@@ -5,7 +5,8 @@ using UnityEngine.SceneManagement;
 namespace Aetherborn.Core.Bootstrap
 {
     /// <summary>
-    /// Initialize the game services and load the initial level
+    /// Run any necessary initialisation and
+    /// Load the initial scene
     /// </summary>
     public class Bootstrapper : MonoBehaviour 
     {

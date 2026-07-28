@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: AttackPush
   m_EditorClassIdentifier: 
   <ContactCooldown>k__BackingField: 0
-  <Type>k__BackingField: 0
+  <Type>k__BackingField: 1
   <ValidTargets>k__BackingField: 05000000
-  pushForce: 3
+  pushForce: 5

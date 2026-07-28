@@ -3,6 +3,9 @@ using UnityEngine;
 
 namespace Aetherborn.Entities.Common
 {
+    /// <summary>
+    /// Event raised when an impulse is applied to a character
+    /// </summary>
     public struct ImpulseAppliedEvent : IEvent
     {
         public Object Source { get; }

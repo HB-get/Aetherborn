@@ -4,6 +4,10 @@ using UnityEngine;
 
 namespace Aetherborn.Core.Events
 {
+    /// <summary>
+    /// A typed event bus that supports publish/subscribe with automatic
+    /// unsubscription when the subscriber is destroyed
+    /// </summary>
     public class EventBus : IEventBus
     {
         private readonly Dictionary<Type, List<Subscription>> _subscriptions = new();
@@ -23,21 +27,14 @@ namespace Aetherborn.Core.Events
         
         public void Publish<TEvent>(TEvent e) where TEvent : struct
         {
-            List<Subscription> handlers;
-            lock (_subscriptions)
+            if (!_subscriptions.TryGetValue(typeof(TEvent), out List<Subscription> handlers))
             {
-                if (!_subscriptions.TryGetValue(typeof(TEvent), out handlers))
-                {
-                    return; // no subscribers
-                }
+                // No subscribers to this event
+                return;
             }
 
             // Copy to array to allow handlers to unsubscribe during invoke
-            Subscription[] snapshot;
-            lock (handlers)
-            {
-                snapshot = handlers.ToArray();
-            }
+            Subscription[] snapshot = handlers.ToArray();
 
             foreach (Subscription sub in snapshot)
             {
@@ -62,38 +59,33 @@ namespace Aetherborn.Core.Events
                 throw new ArgumentNullException(nameof(handler));
             }
 
-            lock (_subscriptions)
+            if (!_subscriptions.TryGetValue(typeof(TEvent), out List<Subscription> handlers))
             {
-                if (!_subscriptions.TryGetValue(typeof(TEvent), out List<Subscription> handlers))
-                {
-                    handlers = new List<Subscription>();
-                    _subscriptions[typeof(TEvent)] = handlers;
-                }
-
-                // Check for duplicate
-                foreach (Subscription sub in handlers)
-                {
-                    if (sub.Subscriber == subscriber && ReferenceEquals(sub.Handler, handler))
-                    {
-                        return; // already subscribed
-                    }
-                }
-
-                handlers.Add(new Subscription (subscriber, handler));
+                handlers = new List<Subscription>();
+                _subscriptions[typeof(TEvent)] = handlers;
             }
+            
+            foreach (Subscription sub in handlers)
+            {
+                if (sub.Subscriber == subscriber && ReferenceEquals(sub.Handler, handler))
+                {
+                    // Already subscribed
+                    return;
+                }
+            }
+
+            handlers.Add(new Subscription (subscriber, handler));
         }
 
         public void Unsubscribe<TEvent>(Action<TEvent> handler) where TEvent : struct
         {
-            lock (_subscriptions)
+            if (!_subscriptions.TryGetValue(typeof(TEvent), out List<Subscription> handlers))
             {
-                if (!_subscriptions.TryGetValue(typeof(TEvent), out List<Subscription> handlers))
-                {
-                    return;
-                }
-
-                handlers.RemoveAll(sub => ReferenceEquals(sub.Handler, handler));
+                // Not subscribed
+                return;
             }
+
+            handlers.RemoveAll(sub => ReferenceEquals(sub.Handler, handler));
         }
 
         private void CleanupDeadSubscriptions(List<Subscription> handlers)

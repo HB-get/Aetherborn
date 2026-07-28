@@ -4,6 +4,9 @@ using UnityEngine;
 
 namespace Aetherborn.Entities.Common
 {
+    /// <summary>
+    /// Module controlling actions for a character
+    /// </summary>
     public class ActionController : MonoBehaviour,  IActionController
     {
         [SerializeField] protected Transform attackParent;
@@ -14,6 +17,13 @@ namespace Aetherborn.Entities.Common
 
         private void Awake()
         {
+            if (!attackParent)
+            {
+                Debug.LogError("{name} ActionController has no attack parent assigned.");
+                enabled = false;
+                return;
+            }
+            
             _attackController = new AttackController(attackParent, attacks);
             
             _interactController = new InteractController();

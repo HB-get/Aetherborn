@@ -3,6 +3,9 @@ using UnityEngine;
 
 namespace Aetherborn.Core.Input
 {
+    /// <summary>
+    /// Event for when user moves mouse to look
+    /// </summary>
     public struct LookEvent : IEvent
     {
         public Object Source { get; }

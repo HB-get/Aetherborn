@@ -27,8 +27,12 @@ namespace Aetherborn.Entities.Player
         {
             _inputBuffer = new InputBuffer();
 
-            _localEvents = GetComponent<IEventBus>();
             _inputBus = InputManager.Bus;
+            _localEvents = GetComponent<IEventBus>();
+            if (_localEvents == null)
+            {
+                Debug.LogError($"{name}: no IEventBus");
+            }
         }
         
         private void OnEnable()

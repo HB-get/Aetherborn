@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using Aetherborn.Core.Constants;
@@ -18,6 +19,10 @@ namespace Aetherborn.Entities.Common
             _attackParent = attackParent;
             foreach (IAttack attack in attackList)
             {
+                if (attack == null)
+                {
+                    throw new NullReferenceException("Attack not set");
+                }
                 _attackDictionary[attack.Key] = attack;
             }
         }
@@ -64,6 +69,12 @@ namespace Aetherborn.Entities.Common
                 return;
             }
             
+            if (ctx.Status.Attack == null)
+            {
+                Debug.LogError($"{ctx.GameObject.name} error: Attack is null");
+                return;
+            }
+            
             ctx.Status.Attack.InstanceId++;
         }
 
@@ -72,7 +83,13 @@ namespace Aetherborn.Entities.Common
         /// </summary>
         private void WindupAttack(CharacterContext ctx)
         {
+            if (ctx.Status.Attack == null)
+            {
+                Debug.LogError($"{ctx.GameObject.name} error: Attack is null");
+                return;
+            }
             
+            // Perform windup
         }
         
         /// <summary>
@@ -80,7 +97,13 @@ namespace Aetherborn.Entities.Common
         /// </summary>
         private void RecoverAttack(CharacterContext ctx)
         {
+            if (ctx.Status.Attack == null)
+            {
+                Debug.LogError($"{ctx.GameObject.name} error: Attack is null");
+                return;
+            }
             
+            // Perform recover
         }
 
         /// <summary>
@@ -96,6 +119,12 @@ namespace Aetherborn.Entities.Common
         /// </summary>
         private void ProgressAttack(CharacterContext ctx)
         {
+            if (ctx.Status.Attack == null)
+            {
+                Debug.LogError($"{ctx.GameObject.name} error: Attack is null");
+                return;
+            }
+            
             _attackParent.transform.SetLocalPositionAndRotation(
                 ctx.Status.Attack.GetWeaponLocalOffset(ctx.Frame.ActionIntent.Progress), 
                 ctx.Status.Attack.GetWeaponLocalRotation(ctx.Frame.ActionIntent.Progress));
@@ -127,7 +156,7 @@ namespace Aetherborn.Entities.Common
                 {
                     Col = col,
                     Point = Vector3.zero,
-                    Velocity = ctx.Status.Forward.normalized,
+                    Velocity = rot * Vector3.forward,
                     Normal = Vector3.zero,
                     Type = ContactType.AttackEvent,
                     Attack = ctx.Status.Attack,

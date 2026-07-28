@@ -3,6 +3,9 @@ using UnityEngine;
 
 namespace Aetherborn.Entities.Common
 {
+    /// <summary>
+    /// Contains dynamic data for characters that is reset each frame
+    /// </summary>
     public class CharacterFrame
     {
         // --- Intent ---

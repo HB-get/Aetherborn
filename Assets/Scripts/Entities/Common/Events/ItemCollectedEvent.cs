@@ -3,6 +3,9 @@ using UnityEngine;
 
 namespace Aetherborn.Entities.Common
 {
+    /// <summary>
+    /// Event raised when an item is collected
+    /// </summary>
     public struct ItemCollectedEvent : IEvent
     {
         public Object Source { get; }

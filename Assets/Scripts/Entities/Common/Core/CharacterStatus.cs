@@ -2,6 +2,9 @@ using UnityEngine;
 
 namespace Aetherborn.Entities.Common
 {
+    /// <summary>
+    /// Contains persistent state data for characters
+    /// </summary>
     public class CharacterStatus
     {
         // --- Spatial ---

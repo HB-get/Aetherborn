@@ -21,11 +21,33 @@ namespace Aetherborn.Entities.Common
         private void Awake()
         {
             _animator = GetComponentInChildren<Animator>();
+            if (!_animator)
+            {
+                Debug.LogError($"{name}: No animator attached.");
+                gameObject.SetActive(false);
+                return;
+            }
+
+            if (!curves)
+            {
+                Debug.LogError($"{name}: No curves attached.");
+                gameObject.SetActive(false);
+                return;
+            }
+
+            poses ??= new List<PoseDefinition<TPoses>>();
+            
             _playables = new PlayablesAnimationController(_animator, MaxLayers);
             _layers = new PoseTarget[MaxLayers];
             
             foreach (PoseDefinition<TPoses> pose in poses)
             {
+                if (!pose)
+                {
+                    Debug.LogError($"{name} error: Pose is null");
+                    gameObject.SetActive(false);
+                    return;
+                }
                 poseDictionary[pose.Key] = pose;
             }
         }
@@ -41,8 +63,14 @@ namespace Aetherborn.Entities.Common
             _playables.OnDestroy();
         }
 
+        /// <summary>
+        /// Find the current pose
+        /// </summary>
         protected abstract void SolvePose(CharacterContext ctx);
 
+        /// <summary>
+        /// Update time for a given layer
+        /// </summary>
         protected void UpdateT(int layer, float value = 0)
         {
             _layers[layer].Time += value;
@@ -57,6 +85,9 @@ namespace Aetherborn.Entities.Common
             _layers[layer].Active = false;
         }
 
+        /// <summary>
+        /// Set a target pose for a given layer
+        /// </summary>
         protected void SetLayerTarget(int layer, AnimationClip target, 
             AnimationCurve curve, bool applyFootIK = true)
         {
@@ -75,7 +106,9 @@ namespace Aetherborn.Entities.Common
             _playables.StartBlendTo(layer, target, applyFootIK);
         }
 
-
+        /// <summary>
+        /// Update the character with the solved pose
+        /// </summary>
         private void ApplyPose()
         {
             for (int i = 0; i < _layers.Length; i++)

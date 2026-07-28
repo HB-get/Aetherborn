@@ -6,6 +6,10 @@ namespace Aetherborn.Entities.Common
     /// <summary>
     /// Abstract parent for all kinematic entities
     /// </summary>
+    [RequireComponent(typeof(IInputProvider<IInput>))]
+    [RequireComponent(typeof(IActionController))]
+    [RequireComponent(typeof(ICharacterAnimationController))]
+    [RequireComponent(typeof(IContactResolver))]
     [RequireComponent(typeof(Collider))]
     [RequireComponent(typeof(PausableObject))]
     public abstract class CharacterController<TInput> : MonoBehaviour 
