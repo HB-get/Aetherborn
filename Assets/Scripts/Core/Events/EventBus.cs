@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-using UnityEngine;
+using System.Linq;
 
 namespace Aetherborn.Core.Events
 {
@@ -25,7 +25,7 @@ namespace Aetherborn.Core.Events
             }
         }
         
-        public void Publish<TEvent>(TEvent e) where TEvent : struct
+        public void Publish<TEvent>(TEvent e) where TEvent : IEvent
         {
             if (!_subscriptions.TryGetValue(typeof(TEvent), out List<Subscription> handlers))
             {
@@ -48,7 +48,7 @@ namespace Aetherborn.Core.Events
         }
 
         public void Subscribe<TEvent>(UnityEngine.Object subscriber, Action<TEvent> handler)
-            where TEvent : struct
+            where TEvent : IEvent
         {
             if (!subscriber)
             {
@@ -65,19 +65,15 @@ namespace Aetherborn.Core.Events
                 _subscriptions[typeof(TEvent)] = handlers;
             }
             
-            foreach (Subscription sub in handlers)
+            if (handlers.Any(sub => sub.Subscriber == subscriber && ReferenceEquals(sub.Handler, handler)))
             {
-                if (sub.Subscriber == subscriber && ReferenceEquals(sub.Handler, handler))
-                {
-                    // Already subscribed
-                    return;
-                }
+                return;
             }
 
             handlers.Add(new Subscription (subscriber, handler));
         }
 
-        public void Unsubscribe<TEvent>(Action<TEvent> handler) where TEvent : struct
+        public void Unsubscribe<TEvent>(Action<TEvent> handler) where TEvent : IEvent
         {
             if (!_subscriptions.TryGetValue(typeof(TEvent), out List<Subscription> handlers))
             {

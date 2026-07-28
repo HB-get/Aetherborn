@@ -45,12 +45,12 @@ namespace Aetherborn.Entities.Common
                 if (Transitions.TryGetValue(current, out List<StateTransition<TInput>> possibleTransitions))
                 {
                     IState<TInput> bestState = null;
-                    int bestWeight = 0;
+                    int bestWeight = int.MinValue;
 
                     foreach (StateTransition<TInput> transition in possibleTransitions)
                     {
                         if (!transition.Condition(ctx, input, current)
-                            || (transition.TransitionWeight <= bestWeight && bestWeight != 0))
+                            || (transition.TransitionWeight <= bestWeight))
                         {
                             continue;
                         }

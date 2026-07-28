@@ -65,12 +65,6 @@ namespace Aetherborn.Entities.Common
             
             if (ctx.Status.Attack == null)
             {
-                Debug.LogError($"Attempted a nonexistent attack {ctx.Frame.ActionIntent.Attack}.");
-                return;
-            }
-            
-            if (ctx.Status.Attack == null)
-            {
                 Debug.LogError($"{ctx.GameObject.name} error: Attack is null");
                 return;
             }

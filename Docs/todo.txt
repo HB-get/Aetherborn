@@ -1,13 +1,8 @@
-My code is missing a lot of validation; if I've forgotten to assign something in the inspector, or if I've made an error somewhere, it will just crash and often give me an obscure error. I want to add validation everywhere useful so that any error or crash will be using my assigned Debug.LogError message. Go through my codebase and list each instance I need to add.
-
 = Bugs =
 Interactions not working
 Sometimes player forward is set to zero, figure that out (maybe just only set it if you're not setting to zero)
 
 = Todo =
-anywhere I should be validating (e.g. missing references in inspector or anything else should tell you what object and what's missing)
-
-Validation!
 Testing!
 More animation
 Documentation

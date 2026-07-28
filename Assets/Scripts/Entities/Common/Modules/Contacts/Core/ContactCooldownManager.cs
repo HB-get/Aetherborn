@@ -43,22 +43,24 @@ namespace Aetherborn.Entities.Common
         }
 
         private readonly Dictionary<CooldownKey, float> _expiryTimes = new();
-        private List<CooldownKey> _expired = new();
+        private readonly List<CooldownKey> _expired = new();
         private float _lastCleanupTime;
         private const float CleanupInterval = 0.5f;
 
         public bool IsOnCooldown(int targetId, int sourceId, ContactType type, int effectId, float currentTime)
         {
             var key = new CooldownKey(targetId, sourceId, type, effectId);
-            if (_expiryTimes.TryGetValue(key, out float expiry))
+            if (!_expiryTimes.TryGetValue(key, out float expiry))
             {
-                if (currentTime < expiry)
-                {
-                    return true;
-                }
-
-                _expiryTimes.Remove(key);
+                return false;
             }
+
+            if (currentTime < expiry)
+            {
+                return true;
+            }
+
+            _expiryTimes.Remove(key);
             return false;
         }
 

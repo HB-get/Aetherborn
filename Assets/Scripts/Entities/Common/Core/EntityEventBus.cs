@@ -12,17 +12,17 @@ namespace Aetherborn.Entities.Common
     {
         private readonly IEventBus _bus = new EventBus();
         
-        public void Publish<TEvent>(TEvent evt) where TEvent : struct
+        public void Publish<TEvent>(TEvent evt) where TEvent : IEvent
         {
             _bus.Publish(evt);
         }
 
-        public void Subscribe<TEvent>(Object subscriber, Action<TEvent> handler) where TEvent : struct
+        public void Subscribe<TEvent>(Object subscriber, Action<TEvent> handler) where TEvent : IEvent
         {
             _bus.Subscribe(subscriber, handler);
         }
 
-        public void Unsubscribe<TEvent>(Action<TEvent> handler) where TEvent : struct
+        public void Unsubscribe<TEvent>(Action<TEvent> handler) where TEvent : IEvent
         {
             _bus.Unsubscribe(handler);
         }

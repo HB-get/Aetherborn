@@ -10,17 +10,17 @@ namespace Aetherborn.Core.Events
         /// <summary>
         /// Publish an event to all current subscribers
         /// </summary>
-        void Publish<TEvent>(TEvent evt) where TEvent : struct;
+        void Publish<TEvent>(TEvent evt) where TEvent : IEvent;
 
         /// <summary>
         /// Subscribe to an event type
         /// </summary>
         void Subscribe<TEvent>(UnityEngine.Object subscriber, Action<TEvent> handler)
-            where TEvent : struct;
+            where TEvent : IEvent;
 
         /// <summary>
         /// Unsubscribe from an event type.
         /// </summary>
-        void Unsubscribe<TEvent>(Action<TEvent> handler) where TEvent : struct;
+        void Unsubscribe<TEvent>(Action<TEvent> handler) where TEvent : IEvent;
     }
 }
